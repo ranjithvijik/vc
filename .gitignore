@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+
+# Raw proprietary datasets (never committed)
+data/raw/
+
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+venv/
+.env
+
+# LaTeX build scratch files & advisory lockfiles (keep .tex, .bib, .bbl, and top-level results/*.pdf)
+results/*.lock*
+results/.*.lock*
+results/latex/*.aux
+results/latex/*.log
+results/latex/*.out
+results/latex/*.blg
+results/latex/*.fls
+results/latex/*.fdb_latexmk
+results/latex/*.synctex.gz
+results/latex/*.toc
+results/latex/VC_Valuation_Financing_Replication_Report.pdf
