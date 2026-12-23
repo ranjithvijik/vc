@@ -1,27 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 756" width="1100" height="756" role="img" aria-label="End-to-End 10-Stage Econometric Replication Pipeline">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 756" width="1100" height="756" role="img" aria-label="End-to-End 12-Stage Econometric Replication Pipeline">
   <rect x="1" y="1" width="1098" height="754" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
   <rect x="2" y="2" width="1096" height="78" rx="13" fill="#f8fafc"/>
   <line x1="1" y1="80" x2="1099" y2="80" stroke="#e2e8f0" stroke-width="1.2"/>
-  <text x="26" y="30" font-family="'STIX Two Text', 'Palatino Linotype', Palatino, Georgia, serif" font-size="17.2" font-weight="700" fill="#0f172a">End-to-End 12-Stage Replication, SymPy, PDF &amp; Simulator Pipeline</text>
+  <text x="26" y="30" font-family="'STIX Two Text', 'Palatino Linotype', Palatino, Georgia, serif" font-size="16.4" font-weight="700" fill="#0f172a">End-to-End 12-Stage Replication &amp; Verification Pipeline</text>
   <text x="26" y="53" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3" fill="#475569">Single-command build (main.py / run_all.py) from SymPy proofs &amp; N = 129,965 panel to BibTeX PDF, HTML simulator &amp; 46 tests</text>
-  <rect x="977.3" y="14.0" width="98.7" height="20" rx="10" fill="#008B65" fill-opacity="0.12" stroke="#008B65" stroke-width="1"/>
-  <circle cx="986.3" cy="24.0" r="3.5" fill="#008B65"/>
-  <text x="994.3" y="27.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#0f172a">46-Test Audit</text>
-  <rect x="890.3" y="14.0" width="81.0" height="20" rx="10" fill="#be123c" fill-opacity="0.12" stroke="#be123c" stroke-width="1"/>
-  <circle cx="899.3" cy="24.0" r="3.5" fill="#be123c"/>
-  <text x="907.3" y="27.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#0f172a">PDF &amp; HTML</text>
-  <rect x="779.7" y="14.0" width="104.6" height="20" rx="10" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="1"/>
-  <circle cx="788.7" cy="24.0" r="3.5" fill="#d97706"/>
-  <text x="796.7" y="27.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#0f172a">JSON State Bus</text>
-  <rect x="675.0" y="14.0" width="98.7" height="20" rx="10" fill="#9333ea" fill-opacity="0.12" stroke="#9333ea" stroke-width="1"/>
-  <circle cx="684.0" cy="24.0" r="3.5" fill="#9333ea"/>
-  <text x="692.0" y="27.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#0f172a">MProbit &amp; Ext</text>
-  <rect x="588.0" y="14.0" width="81.0" height="20" rx="10" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1"/>
-  <circle cx="597.0" cy="24.0" r="3.5" fill="#0072B2"/>
-  <text x="605.0" y="27.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#0f172a">OLS &amp; 2SLS</text>
-  <rect x="495.1" y="14.0" width="86.9" height="20" rx="10" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-width="1"/>
-  <circle cx="504.1" cy="24.0" r="3.5" fill="#059669"/>
-  <text x="512.1" y="27.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#0f172a">SymPy &amp; ETL</text>
+  <rect x="1006.8" y="14.0" width="69.2" height="20" rx="10" fill="#008B65" fill-opacity="0.12" stroke="#008B65" stroke-width="1"/>
+  <circle cx="1015.8" cy="24.0" r="3.5" fill="#008B65"/>
+  <text x="1023.8" y="27.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#0f172a">46 Tests</text>
+  <rect x="931.6" y="14.0" width="69.2" height="20" rx="10" fill="#be123c" fill-opacity="0.12" stroke="#be123c" stroke-width="1"/>
+  <circle cx="940.6" cy="24.0" r="3.5" fill="#be123c"/>
+  <text x="948.6" y="27.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#0f172a">PDF/HTML</text>
+  <rect x="856.4" y="14.0" width="69.2" height="20" rx="10" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="1"/>
+  <circle cx="865.4" cy="24.0" r="3.5" fill="#d97706"/>
+  <text x="873.4" y="27.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#0f172a">JSON Bus</text>
+  <rect x="763.5" y="14.0" width="86.9" height="20" rx="10" fill="#9333ea" fill-opacity="0.12" stroke="#9333ea" stroke-width="1"/>
+  <circle cx="772.5" cy="24.0" r="3.5" fill="#9333ea"/>
+  <text x="780.5" y="27.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#0f172a">MProbit/Ext</text>
+  <rect x="688.3" y="14.0" width="69.2" height="20" rx="10" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1"/>
+  <circle cx="697.3" cy="24.0" r="3.5" fill="#0072B2"/>
+  <text x="705.3" y="27.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#0f172a">OLS/2SLS</text>
+  <rect x="607.2" y="14.0" width="75.1" height="20" rx="10" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-width="1"/>
+  <circle cx="616.2" cy="24.0" r="3.5" fill="#059669"/>
+  <text x="624.2" y="27.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#0f172a">SymPy/ETL</text>
   <rect x="36" y="101" width="318" height="84" rx="10" fill="#0f172a" fill-opacity="0.055"/>
   <rect x="34" y="98" width="318" height="84" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
   <rect x="34" y="98" width="6" height="84" rx="3" fill="#0f172a"/>

@@ -39,7 +39,7 @@
   <path d="M 940.0 182.0 L 940.0 210.5" fill="none" stroke="#059669" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3"/>
   <polygon points="940.0,213.0 935.8,204.8 944.2,204.8" fill="#059669"/>
   <rect x="340" y="188" width="420" height="19" rx="9.5" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1"/>
-  <text x="366" y="201" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.9" font-weight="600" fill="#3730a3">Orchestrates all 10 empirical stages &amp; validates every specification</text>
+  <text x="366" y="201" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.9" font-weight="600" fill="#3730a3">Orchestrates all 12 pipeline stages &amp; validates every specification</text>
   <rect x="24" y="214" width="1052" height="198" rx="12" fill="#f0f9ff" fill-opacity="0.75" stroke="#0284c7" stroke-width="1.5"/>
   <text x="40" y="233" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#075985">TIER 2 — PAPER-SECTION ECONOMETRIC ESTIMATORS, HYPOTHESIS DIAGNOSTICS &amp; FIGURE / SVG ENGINES</text>
   <rect x="40" y="245" width="244" height="74" rx="10" fill="#0f172a" fill-opacity="0.055"/>

@@ -888,7 +888,7 @@
   "data_mode_note": "Calibrated synthetic microdata (N = 129,965, seed = 42, mode = replicate). Validates every econometric specification, fixed-effect structure, and inference routine.",
   "provenance": {
     "git_available": true,
-    "git_commit": "4838f8311c562ba91480c5086c6c47b53c89da21",
+    "git_commit": "82ebdfaa20c00a4150a20674d7200abcbe9d716b",
     "git_status_state": "clean_checkout",
     "simulator_template_code_sha256": "a137df09760cc50d9e584e74af3d46af9b164f1f32e98c844648128c6734a7c8",
     "source_file_sha256": {
@@ -913,7 +913,7 @@
       "src/pdf_report.py": "5c2fc0a53fdb602621dd1cbc1cdb7babf86c90eef4fdaacf5fec242a88b50d13",
       "src/plotting.py": "579adfa33c498487f330fa2ba81373a3f87a23091944339d2f013d9fffa93726",
       "src/provenance.py": "b7cda0f43e10aeff3d99a57480eadbe2200b9a217678d7b0103ca741eab4db55",
-      "src/readme_diagrams.py": "b8ae878b042602068e97ca750dc518e5b32b2b78191f4249ffc65fc449b0a934",
+      "src/readme_diagrams.py": "77914068b04165b2ae56eba4d4c5fa9b096ecbe99cc25ddfabf7a7c3312607cb",
       "src/robustness.py": "0a2d5c0444b584f8b811dedf66c5ac205d8c3aa2a50a2819586a06c98bd1a260",
       "src/section_diagnostics.py": "41a489254a4228532db744035a547b10f24db3c315743e010aa22b89ed6d4bc2",
       "src/simulator_export.py": "a2329715d54982c4b45a0fcbf408ce1276c08d4e328e777eba019b33776e469d",
@@ -922,7 +922,7 @@
       "src/visualizations.py": "10d7dc9e542799db9ebbc5a2dbb633992625afb7e15ffbc583c1f9d7de5d001d"
     },
     "source_git_dirty": false,
-    "source_tree_sha256": "d4ed5638670bfe3978e19a3bc989eee975b0f3dff3fd44a3e0591001245e3da6",
+    "source_tree_sha256": "6f08e92b0291e8b447c8f31c38e80b0cf530692bc0cad5f2a62b3d0fad142b49",
     "tracked_file_count": 28
   },
   "section_diagnostics": {
