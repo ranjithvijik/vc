@@ -454,6 +454,33 @@ class TestSectionBySectionReplication(unittest.TestCase):
             self.assertEqual(actual_content, expected_content, msg=f"Stale SVG diagram on disk: {fname}")
             self.assertIn(f"results/diagrams/{fname}", readme)
 
+        # 6. Verify GitHub MathJax / cmark-gfm compatibility across all README.md math blocks
+        readme_no_fences = re.sub(r"```.*?```", "", readme, flags=re.S)
+        readme_no_code = re.sub(r"`[^`\n]+`", "", readme_no_fences)
+
+        disallowed_macros = [r"\operatorname", r"\mathbb{1}", r"\DeclareMathOperator", r"\newcommand", r"\def"]
+        for macro in disallowed_macros:
+            self.assertNotIn(macro, readme_no_code, msg=f"GitHub-disallowed LaTeX macro in README.md: {macro}")
+
+        display_blocks = re.findall(r"\$\$(.*?)\$\$", readme_no_code, flags=re.S)
+        without_display = re.sub(r"\$\$.*?\$\$", "", readme_no_code, flags=re.S)
+        inline_blocks = re.findall(r"\$([^$\n]+)\$", without_display)
+        remaining_text = re.sub(r"\$[^$\n]+\$", "", without_display)
+        self.assertNotIn("$", remaining_text, msg="Unmatched or unescaped '$' outside code/math in README.md")
+
+        cmark_punct_escapes = [r"\,", r"\;", r"\!", r"\:", r"\|", r"\{", r"\}"]
+        for blk in display_blocks + inline_blocks:
+            for esc in cmark_punct_escapes:
+                self.assertNotIn(
+                    esc, blk,
+                    msg=f"CommonMark unescapes '{esc}' before MathJax in README.md math block: {blk.strip()}",
+                )
+        for iblk in inline_blocks:
+            self.assertLess(
+                iblk.count("}_{"), 2,
+                msg=f"Paired '}}_{{' in inline math triggers CommonMark <em> before MathJax: ${iblk}$",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

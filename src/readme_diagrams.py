@@ -283,7 +283,7 @@ def build_theoretical_mechanism_svg() -> str:
 
 
 def build_pipeline_process_flow_svg() -> str:
-    """Diagram 2: End-to-End 10-Stage Econometric Execution & Audit Pipeline."""
+    """Diagram 2: End-to-End 12-Stage Econometric Execution & Audit Pipeline."""
     W, H = 1100, 756
     colors = {
         "navy": "#0f172a",
@@ -302,22 +302,22 @@ def build_pipeline_process_flow_svg() -> str:
 
     p = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
-        f'aria-label="End-to-End 10-Stage Econometric Replication Pipeline">',
+        f'aria-label="End-to-End 12-Stage Econometric Replication Pipeline">',
         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>',
         f'<rect x="2" y="2" width="{W - 4}" height="78" rx="13" fill="#f8fafc"/>',
         f'<line x1="1" y1="80" x2="{W - 1}" y2="80" stroke="#e2e8f0" stroke-width="1.2"/>',
-        f'<text x="26" y="30" font-family="{FONT_SERIF}" font-size="17.2" font-weight="700" fill="#0f172a">'
-        'End-to-End 12-Stage Replication, SymPy, PDF &amp; Simulator Pipeline</text>',
+        f'<text x="26" y="30" font-family="{FONT_SERIF}" font-size="16.4" font-weight="700" fill="#0f172a">'
+        'End-to-End 12-Stage Replication &amp; Verification Pipeline</text>',
         f'<text x="26" y="53" font-family="{FONT_SANS}" font-size="11.3" fill="#475569">'
         'Single-command build (main.py / run_all.py) from SymPy proofs &amp; N = 129,965 panel to BibTeX PDF, HTML simulator &amp; 46 tests</text>',
     ]
     p.extend(_legend_pills(W, [
-        ("SymPy & ETL", "#059669"),
-        ("OLS & 2SLS", "#0072B2"),
-        ("MProbit & Ext", "#9333ea"),
-        ("JSON State Bus", "#d97706"),
-        ("PDF & HTML", "#be123c"),
-        ("46-Test Audit", "#008B65"),
+        ("SymPy/ETL", "#059669"),
+        ("OLS/2SLS", "#0072B2"),
+        ("MProbit/Ext", "#9333ea"),
+        ("JSON Bus", "#d97706"),
+        ("PDF/HTML", "#be123c"),
+        ("46 Tests", "#008B65"),
     ]))
 
     # Row 1 (y = 98, h = 84)
@@ -510,7 +510,7 @@ def build_architecture_tiers_svg() -> str:
         ax = 38 + i * 260 + 122
         p.append(_poly_arrow([(ax, 182), (ax, 213)], "#4338ca" if i == 0 else "#059669", dashed=(i > 0)))
     p.append('<rect x="340" y="188" width="420" height="19" rx="9.5" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1"/>')
-    p.append(f'<text x="366" y="201" font-family="{FONT_SANS}" font-size="9.9" font-weight="600" fill="#3730a3">Orchestrates all 10 empirical stages &amp; validates every specification</text>')
+    p.append(f'<text x="366" y="201" font-family="{FONT_SANS}" font-size="9.9" font-weight="600" fill="#3730a3">Orchestrates all 12 pipeline stages &amp; validates every specification</text>')
 
     # TIER 2 CONTAINER (y = 214, h = 198)
     p.append(f'<rect x="24" y="214" width="{W - 48}" height="198" rx="12" fill="#f0f9ff" fill-opacity="0.75" stroke="#0284c7" stroke-width="1.5"/>')
