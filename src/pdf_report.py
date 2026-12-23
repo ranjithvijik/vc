@@ -17,6 +17,7 @@ Embeds self-verifying SHA-256 & Git provenance into PDF ``/Info`` ``/Keywords`` 
 
 from __future__ import annotations
 
+import math
 import os
 import shutil
 import subprocess
@@ -114,6 +115,19 @@ def _tex_escape(text: Any) -> str:
     return s
 
 
+def _fmt_num(val: Any, spec: str = ".4f", suffix: str = "", na: str = "N/A") -> str:
+    """Format finite numeric values safely, returning `na` when `val` is None or non-finite."""
+    if val is None:
+        return na
+    try:
+        fval = float(val)
+    except (TypeError, ValueError):
+        return na
+    if not math.isfinite(fval):
+        return na
+    return format(fval, spec) + suffix
+
+
 def _emit_generated_macros(manifest: Dict[str, Any], latex_dir: str) -> str:
     """Write ``generated_macros.tex`` strictly from live ``replication_results.json``."""
     diag = manifest["section_diagnostics"]
@@ -135,9 +149,7 @@ def _emit_generated_macros(manifest: Dict[str, Any], latex_dir: str) -> str:
     cfg = manifest["config"]
 
     def _fmt(val: Any, spec: str, suffix: str = "", na: str = "N/A") -> str:
-        if val is None:
-            return na
-        return format(float(val), spec) + suffix
+        return _fmt_num(val, spec, suffix=suffix, na=na)
 
     macros = [
         ("TotalObs", f"{int(s3.get('total_obs') or 0):,}"),
@@ -250,9 +262,9 @@ def _emit_booktabs_tables(manifest: Dict[str, Any], latex_dir: str) -> List[str]
         stars = _tex_escape(r.get("Stars", ""))
         lines_core.append(
             f"{_tex_escape(r['Table'])} & {_tex_escape(r['Specification'])} & "
-            f"{float(r['Paper_Coef']):.4f} & {float(r['Replicated_Coef']):.4f}{stars} & "
-            f"({float(r['Replicated_SE']):.4f}) & {float(r['p_value']):.4f} & {int(r['N']):,} & "
-            f"{'Yes' if r['Sign_Match'] else 'No'} \\\\"
+            f"{_fmt_num(r.get('Paper_Coef'), '.4f')} & {_fmt_num(r.get('Replicated_Coef'), '.4f')}{stars} & "
+            f"({_fmt_num(r.get('Replicated_SE'), '.4f')}) & {_fmt_num(r.get('p_value'), '.4f')} & {int(r.get('N') or 0):,} & "
+            f"{'Yes' if r.get('Sign_Match') else 'No'} \\\\"
         )
     lines_core.extend([r"\bottomrule", r"\end{tabular}}", r"\end{table}"])
     p2 = os.path.join(latex_dir, "table_core_benchmarks.tex")
@@ -277,9 +289,9 @@ def _emit_booktabs_tables(manifest: Dict[str, Any], latex_dir: str) -> List[str]
         stars = _tex_escape(r.get("Stars", ""))
         lines_t10.append(
             f"{_tex_escape(r['Specification'])} & {_tex_escape(r['Parameter'])} & "
-            f"{float(r['Paper_Coef']):.4f} & {float(r['Replicated_Coef']):.4f}{stars} & "
-            f"({float(r['Replicated_SE']):.4f}) & {float(r['p_value']):.4f} & {int(r['N']):,} & "
-            f"{'Yes' if r['Sign_Match'] else 'No'} \\\\"
+            f"{_fmt_num(r.get('Paper_Coef'), '.4f')} & {_fmt_num(r.get('Replicated_Coef'), '.4f')}{stars} & "
+            f"({_fmt_num(r.get('Replicated_SE'), '.4f')}) & {_fmt_num(r.get('p_value'), '.4f')} & {int(r.get('N') or 0):,} & "
+            f"{'Yes' if r.get('Sign_Match') else 'No'} \\\\"
         )
     lines_t10.extend([r"\bottomrule", r"\end{tabular}}", r"\end{table}"])
     p3 = os.path.join(latex_dir, "table_10_robustness.tex")
@@ -344,8 +356,8 @@ def _emit_booktabs_tables(manifest: Dict[str, Any], latex_dir: str) -> List[str]
     ]
     for r in e1_rows:
         lines_ext.append(
-            f"{_tex_escape(r['era'])} & {float(r['empirical_dDebt_dV']):+.5f} & "
-            f"{float(r['implied_founder_gamma']):.4f} & {_tex_escape(r['dominant_hypothesis'])} \\\\"
+            f"{_tex_escape(r['era'])} & {_fmt_num(r.get('empirical_dDebt_dV'), '+.5f')} & "
+            f"{_fmt_num(r.get('implied_founder_gamma'), '.4f')} & {_tex_escape(r['dominant_hypothesis'])} \\\\"
         )
     lines_ext.extend([
         r"\midrule",
@@ -556,16 +568,16 @@ def _compile_fallback_matplotlib_pdf(manifest: Dict[str, Any], out_dir: str, fin
             "Complete Replication, SymPy Symbolic Proofs & Structural Extensions (Fallback PDF Mode)",
             "Reference: Tykvova, Nguyen, and Nguyen (November 2026)",
             "-" * 86,
-            f"Build Mode: {cfg['mode']}   |   N = {int(s3['total_obs']):,}   |   Benchmarks Matched: {aud['matched_count']}/{aud['total_count']} ({aud['sign_match_pct']:.1f}%)",
+            f"Build Mode: {cfg['mode']}   |   N = {int(s3.get('total_obs') or 0):,}   |   Benchmarks Matched: {aud['matched_count']}/{aud['total_count']} ({_fmt_num(aud.get('sign_match_pct'), '.1f', '%')})",
             f"Source Tree SHA-256: {prov['source_tree_sha256']}",
             f"Git Provenance State: {prov['git_status_state']}",
             "",
             "1. CORE EMPIRICAL & HYPOTHESIS AUDIT",
-            f"   - Table 2 Baseline OLS + FE: Debt round = {s411['beta_col2_debt_round']:.4f} (SE {s411['se_col2_debt_round']:.4f}), Adj R2 = {s411['adj_r2_col2']:.3f}",
-            f"   - Footnote 1 Binary Probit AME = {s411.get('footnote1_probit_col2_ame') or 0.0:.4f} vs. OLS = {s411['beta_col2_debt_round']:.4f}",
-            f"   - Table 7 Historical Regimes: 1996-2005 = {s42['table7_implied_slope_1996_2005_round']:+.4f} | 2006-2015 = {s42['table7_implied_slope_2006_2015_round']:+.4f} | 2016-2023 = {s42['table7_implied_slope_2016_2023_round']:+.4f}",
-            f"   - Table 7 Seed VC Ownership Zero-Crossing Stake: {s42['table7_vc_ownership_zero_crossing_round']:.2f} (Paper: ~0.34)",
-            f"   - Table 8 Multinomial Probit: Pure Debt ({s43['coef_pure_debt']:.4f}) < Hybrid ({s43['coef_hybrid']:.4f}) < Insider ({s43['coef_insider_equity']:.4f}) < 0",
+            f"   - Table 2 Baseline OLS + FE: Debt round = {_fmt_num(s411.get('beta_col2_debt_round'), '.4f')} (SE {_fmt_num(s411.get('se_col2_debt_round'), '.4f')}), Adj R2 = {_fmt_num(s411.get('adj_r2_col2'), '.3f')}",
+            f"   - Footnote 1 Binary Probit AME = {_fmt_num(s411.get('footnote1_probit_col2_ame'), '.4f')} vs. OLS = {_fmt_num(s411.get('beta_col2_debt_round'), '.4f')}",
+            f"   - Table 7 Historical Regimes: 1996-2005 = {_fmt_num(s42.get('table7_implied_slope_1996_2005_round'), '+.4f')} | 2006-2015 = {_fmt_num(s42.get('table7_implied_slope_2006_2015_round'), '+.4f')} | 2016-2023 = {_fmt_num(s42.get('table7_implied_slope_2016_2023_round'), '+.4f')}",
+            f"   - Table 7 Seed VC Ownership Zero-Crossing Stake: {_fmt_num(s42.get('table7_vc_ownership_zero_crossing_round'), '.2f')} (Paper: ~0.34)",
+            f"   - Table 8 Multinomial Probit: Pure Debt ({_fmt_num(s43.get('coef_pure_debt'), '.4f')}) < Hybrid ({_fmt_num(s43.get('coef_hybrid'), '.4f')}) < Insider ({_fmt_num(s43.get('coef_insider_equity'), '.4f')}) < 0",
             "",
             f"2. SYMPY COMPUTER-ALGEBRA SYMBOLIC PROOFS ({sym['proof_count']}/8 VERIFIED TO 0 RESIDUAL)",
         ]
@@ -575,8 +587,11 @@ def _compile_fallback_matplotlib_pdf(manifest: Dict[str, Any], out_dir: str, fin
         lines.append("")
         lines.append("3. BENCHMARK SUMMARY SAMPLE (FIRST 24 SPECIFICATIONS)")
         for b in manifest["benchmarks"][:24]:
+            stars_str = str(b.get("Stars") or "")
             lines.append(
-                f"   {b['Table']:<16} {b['Specification'][:34]:<34} Paper={b['Paper_Coef']:+.4f}  Est={b['Replicated_Coef']:+.4f}{b['Stars']:<3} (N={b['N']:,})"
+                f"   {str(b.get('Table', '')):<16} {str(b.get('Specification', ''))[:34]:<34} "
+                f"Paper={_fmt_num(b.get('Paper_Coef'), '+.4f')}  Est={_fmt_num(b.get('Replicated_Coef'), '+.4f')}{stars_str:<3} "
+                f"(N={int(b.get('N') or 0):,})"
             )
 
         fig.text(0.06, 0.95, "\n".join(lines), va="top", ha="left", family="monospace", fontsize=7.6, color="#0f172a")

@@ -309,7 +309,7 @@ def build_pipeline_process_flow_svg() -> str:
         f'<text x="26" y="30" font-family="{FONT_SERIF}" font-size="16.4" font-weight="700" fill="#0f172a">'
         'End-to-End 12-Stage Replication &amp; Verification Pipeline</text>',
         f'<text x="26" y="53" font-family="{FONT_SANS}" font-size="11.3" fill="#475569">'
-        'Single-command build (main.py / run_all.py) from SymPy proofs &amp; N = 129,965 panel to BibTeX PDF, HTML simulator &amp; 46 tests</text>',
+        'Single-command build (main.py / run_all.py) from SymPy proofs &amp; N = 129,965 panel to BibTeX PDF, HTML simulator &amp; 57 tests</text>',
     ]
     p.extend(_legend_pills(W, [
         ("SymPy/ETL", "#059669"),
@@ -317,7 +317,7 @@ def build_pipeline_process_flow_svg() -> str:
         ("MProbit/Ext", "#9333ea"),
         ("JSON Bus", "#d97706"),
         ("PDF/HTML", "#be123c"),
-        ("46 Tests", "#008B65"),
+        ("57 Tests", "#008B65"),
     ]))
 
     # Row 1 (y = 98, h = 84)
@@ -431,12 +431,12 @@ def build_pipeline_process_flow_svg() -> str:
     # Row 5 (y = 602, h = 128)
     p.append(_card(
         82, 602, 936, 128, "#008B65", "#ecfdf5",
-        "AUTOMATED VERIFICATION SUITE · 46 UNIT, PROPERTY, PROVENANCE & INTEGRATION TESTS",
+        "AUTOMATED VERIFICATION SUITE · 57 UNIT, PROPERTY, EMPIRICAL ETL, DOM & PROVENANCE TESTS",
         "python3 -m unittest discover -v -s tests",
         [
-            "1. test_econometrics_engine.py (12) & test_real_data_loader.py (8): <1e-10 statsmodels parity, MProbit & zero-lookahead ETL",
-            "2. test_replication.py (17): Tables 1-10 & A.2-A.3, H1-H4 verdicts, artifacts & programmatic README/CLI/symbol/SVG guards",
-            "3. test_extensions_and_artifacts.py (9): AST 0-asserts, SymPy 8/8, 500 property draws, dual-mode PyMuPDF & SHA-256 parity",
+            "1. test_econometrics_engine.py (12) & test_real_data_loader.py (18): <1e-10 statsmodels parity, EV, sector funds, lagged IV & loans",
+            "2. test_replication.py (17): Tables 1-10 & A.2-A.3, H1-H4 verdicts, artifacts & programmatic README/MathJax/CLI/SVG guards",
+            "3. test_extensions_and_artifacts.py (10): AST 0-asserts, SymPy 8/8, 500 property draws, dual PyMuPDF, Node DOM & SHA-256 parity",
         ],
         title_mono=True,
         line_step=15.0,
@@ -488,18 +488,18 @@ def build_architecture_tiers_svg() -> str:
         f'<text x="26" y="27" font-family="{FONT_SERIF}" font-size="17.2" font-weight="700" fill="#0f172a">'
         'Three-Tier Modular Codebase Architecture &amp; Package Dependency Graph</text>',
         f'<text x="26" y="46" font-family="{FONT_SANS}" font-size="11.3" fill="#475569">'
-        'Strict top-down decoupling: CLI &amp; 46-Test Suite (Tier 1)  →  Estimators, Extensions, PDF &amp; Simulator (Tier 2)  →  Core &amp; Bus (Tier 3)</text>',
+        'Strict top-down decoupling: CLI &amp; 57-Test Suite (Tier 1)  →  Estimators, Extensions, PDF &amp; Simulator (Tier 2)  →  Core &amp; Bus (Tier 3)</text>',
     ]
 
     # TIER 1 CONTAINER (y = 72, h = 110)
     p.append(f'<rect x="24" y="72" width="{W - 48}" height="110" rx="12" fill="#eef2ff" fill-opacity="0.65" stroke="#6366f1" stroke-width="1.5"/>')
-    p.append(f'<text x="40" y="91" font-family="{FONT_SANS}" font-size="10.8" font-weight="700" fill="#3730a3">TIER 1 — CLI ORCHESTRATORS (main.py / run_all.py) &amp; 46-TEST AUTOMATED VERIFICATION SUITE</text>')
+    p.append(f'<text x="40" y="91" font-family="{FONT_SANS}" font-size="10.8" font-weight="700" fill="#3730a3">TIER 1 — CLI ORCHESTRATORS (main.py / run_all.py) &amp; 57-TEST AUTOMATED VERIFICATION SUITE</text>')
 
     t1_cards = [
         ("main.py / run_all.py", ["12-stage runner, replicate vs", "scenario CLI & SHA-256 audit"], "#4338ca"),
-        ("test_econometrics + loader", ["20 tests: <1e-10 statsmodels", "parity & zero-lookahead ETL"], "#008B65"),
+        ("test_econometrics + loader", ["30 tests: <1e-10 statsmodels,", "EV, lagged IV, SIC4 & loans"], "#008B65"),
         ("test_replication.py", ["17 tests: Tables 1-10, A.2-A.3,", "H1-H4 & README/SVG guards"], "#059669"),
-        ("test_extensions_artifacts", ["9 tests: AST 0-assert, SymPy,", "500 draws, PyMuPDF & HTML"], "#0d9488"),
+        ("test_extensions_artifacts", ["10 tests: AST 0-assert, SymPy,", "500 draws, DOM JS & PyMuPDF"], "#0d9488"),
     ]
     for i, (nm, desc, col) in enumerate(t1_cards):
         cx = 38 + i * 260

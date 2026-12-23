@@ -134,4 +134,73 @@ class IV2SLSEstimator:
                 "Second_Stage_DebtRatio_Inst2": ss2_ratio,
             })
 
+        lagged_rob = self.run_lagged_iv_robustness()
+        if lagged_rob:
+            results["lagged_iv_robustness"] = lagged_rob
+
         return results
+
+    def run_lagged_iv_robustness(self) -> Dict[str, Any]:
+        """
+        Independent zero-lookahead 2SLS robustness checks complementing the annual Table 3 baseline:
+          1. Prior-Year Lagged IV (`avg_mf_sales_number_lag1y`, `log_avg_mf_sales_volume_lag1y` from year t-1)
+             with Year FE + SIC4 Industry FE.
+          2. Strictly Lagged Quarterly IV (`avg_mf_sales_number_lag1q`, `log_avg_mf_sales_volume_lag1q` from quarter q-1)
+             with Quarter-Year FE (if available, else Year FE) + SIC4 Industry FE.
+        """
+        rob: Dict[str, Any] = {}
+        cluster_col = "cluster_id" if self.cov_type == "cluster" else None
+
+        specs = [
+            ("Lag1Y_SalesNumber", "avg_mf_sales_number_lag1y", ["year", self.ind_fe_col]),
+            ("Lag1Y_LogSalesVolume", "log_avg_mf_sales_volume_lag1y", ["year", self.ind_fe_col]),
+            (
+                "Lag1Q_SalesNumber",
+                "avg_mf_sales_number_lag1q",
+                ["year_quarter" if "year_quarter" in self.data.columns else "year", self.ind_fe_col],
+            ),
+            (
+                "Lag1Q_LogSalesVolume",
+                "log_avg_mf_sales_volume_lag1q",
+                ["year_quarter" if "year_quarter" in self.data.columns else "year", self.ind_fe_col],
+            ),
+        ]
+
+        for tag, inst_col, fe_cols in specs:
+            if inst_col not in self.data.columns:
+                continue
+            valid = self.data[inst_col].dropna()
+            if len(valid) < 25 or valid.nunique() < 2:
+                continue
+            try:
+                fs, ss_round = fit_iv_2sls_fe(
+                    df=self.data,
+                    dep_var="debt_round",
+                    endog_var="valuation_sales_multiple",
+                    instrument_vars=[inst_col],
+                    exog_vars=BASELINE_CONTROLS,
+                    fe_vars=fe_cols,
+                    cluster_var=cluster_col,
+                    cov_type=self.cov_type,
+                )
+                _, ss_ratio = fit_iv_2sls_fe(
+                    df=self.data,
+                    dep_var="debt_ratio",
+                    endog_var="valuation_sales_multiple",
+                    instrument_vars=[inst_col],
+                    exog_vars=BASELINE_CONTROLS,
+                    fe_vars=fe_cols,
+                    cluster_var=cluster_col,
+                    cov_type=self.cov_type,
+                )
+                rob[tag] = {
+                    "instrument_col": inst_col,
+                    "fe_vars": fe_cols,
+                    "first_stage": fs,
+                    "second_stage_debt_round": ss_round,
+                    "second_stage_debt_ratio": ss_ratio,
+                    "first_stage_f": float(fs.first_stage_f),
+                }
+            except Exception:
+                continue
+        return rob

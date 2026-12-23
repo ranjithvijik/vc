@@ -15,7 +15,7 @@ Complete symbolic (`SymPy`), multi-way fixed-effects (`FWL`), instrumental-varia
 5. [Shared JSON State Bus, SHA-256 Provenance & Code-to-PDF Sequence](#5-shared-json-state-bus-sha-256-provenance--code-to-pdf-sequence)
 6. [File-by-File Interaction & Dataflow Reference](#6-file-by-file-interaction--dataflow-reference)
 7. [Paper-to-Code Econometric Mapping, Structural Extensions & Results (`N = 129,965`)](#7-paper-to-code-econometric-mapping-structural-extensions--results-n--129965)
-8. [Interactive HTML Simulator Guide, 46-Test Suite & Real-Data ETL](#8-interactive-html-simulator-guide-46-test-suite--real-data-etl)
+8. [Interactive HTML Simulator Guide, 57-Test Suite & Real-Data ETL](#8-interactive-html-simulator-guide-57-test-suite--real-data-etl)
 9. [Complete Repository Layout & Output Catalog](#9-complete-repository-layout--output-catalog)
 
 ---
@@ -116,13 +116,13 @@ flowchart LR
    - **Non-Dilutive Runway Bridge Real Options (`Proposition E3`):** Closed-form Bachelier option valuation of using a $\tau$-quarter venture debt loan to bridge to a higher valuation multiple (cross-checked against 50,000 antithetic Monte Carlo draws within `0.0024`).
    - **Growth-Shock Confounding Contours & Weak-IV Anderson–Rubin Sets (`Proposition E4`):** Maps bias-corrected causal slopes across $(\rho_{VZ}, \rho_{YZ})$ contours alongside bounded negative 95% Anderson–Rubin confidence intervals (`[-0.0287, -0.0137]`).
 3. **Zero-Lookahead Real-Data PitchBook/WRDS ETL & Full-Scale (`N = 129,965`) Calibrated Validator ([src/data_sources/](src/data_sources/), [src/data_generator.py](src/data_generator.py)):**
-   - Enforces strict `q - 1` exit-multiple lagging across year boundaries (`2020Q4 -> 2021Q1`) with $\ge 10$ exits, Table A.2 Step 4 VC-backed company filtering, prior-deal `Total equity raised`, `y - 1` `VC ownership` shifting, and CRSP/Thomson S12 quarterly outflow (>5% TNA) `MFFlow` aggregation.
+   - Enforces strict `q - 1` exit-multiple lagging across year boundaries (`2020Q4 -> 2021Q1`) with $\ge 10$ exits, Table A.2 Step 4 VC-backed company filtering, preserved `Enterprise Value` multiples for Table 10 Panel B (with explicit unavailability flagging if omitted), prior-deal `Total equity raised`, `y - 1` `VC ownership` shifting, unified CRSP/Thomson S12 quarterly outflow (>5% TNA) `MFFlow` aggregation with preserved sector-fund exclusions, canonical 4-digit SIC normalization, deduplicated facility-to-deal loan spread matching, and independent strictly lagged `y - 1` / `q - 1` 2SLS robustness checks.
 4. **Automated Native BibTeX Code-to-PDF Pipeline & Self-Verifying SHA-256 Provenance ([src/pdf_report.py](src/pdf_report.py), [src/provenance.py](src/provenance.py)):**
-   - Compiles the 11-page journal-formatted [results/VC_Valuation_Financing_Replication_Report.pdf](results/VC_Valuation_Financing_Replication_Report.pdf) dynamically from strict RFC-8259 [results/replication_results.json](results/replication_results.json) + 32-entry [results/latex/references.bib](results/latex/references.bib) via 4-pass `pdflatex + bibtex` (with automatic pure-Python Matplotlib `PdfPages` fallback), stamping identical `source_tree_sha256` and Git provenance across JSON, HTML, and PDF `/Info` `/Keywords`.
-5. **Standalone Interactive HTML5/SVG Simulator & 46-Test Verification Harness ([results/vc_financing_simulator.html](results/vc_financing_simulator.html), [tests/](tests/)):**
-   - Exports a zero-server `#ffffff` academic browser explorer with **8 calibrated scenarios**, **7 real-time sliders**, **6 live KPI cards**, **6 accessible `hidden="until-found"` tabs**, **10 interactive SVG charts**, and a **searchable 71-benchmark audit table**, verified by **46 unit, property-based (500 draws), `PyMuPDF`, AST zero-assert (`python3 -O`), and README/SVG parity tests**.
+   - Compiles the 11-page journal-formatted [results/VC_Valuation_Financing_Replication_Report.pdf](results/VC_Valuation_Financing_Replication_Report.pdf) dynamically from strict RFC-8259 [results/replication_results.json](results/replication_results.json) + 32-entry [results/latex/references.bib](results/latex/references.bib) via 4-pass `pdflatex + bibtex` (with automatic `None`-safe pure-Python Matplotlib `PdfPages` fallback), stamping identical `source_tree_sha256` and Git provenance across JSON, HTML, and PDF `/Info` `/Keywords`.
+5. **Standalone Interactive HTML5/SVG Simulator & 57-Test Verification Harness ([results/vc_financing_simulator.html](results/vc_financing_simulator.html), [tests/](tests/)):**
+   - Exports a zero-server `#ffffff` academic browser explorer synchronized automatically with active Python `--mode scenario` overrides, featuring **8 calibrated scenarios**, **7 real-time sliders**, **6 live KPI cards**, **6 accessible `hidden="until-found"` tabs**, **10 interactive SVG charts**, and a **searchable 71-benchmark audit table**, verified by **57 unit, property-based (500 draws), empirical ETL anti-leakage, `PyMuPDF`, Node/DOM simulator, AST zero-assert (`python3 -O`), and README/SVG parity tests**.
 
-> **Important Note on Data Scope.** The underlying manuscript analyzes proprietary **PitchBook**, **WRDS (CRSP Mutual Funds & Thomson Reuters S12)**, **Crunchbase**, **NVCA**, and **Preqin** microdata that cannot be redistributed. Out of the box, `python3 main.py` runs on a **full-scale (`N = 129,965`) calibrated synthetic sample** engineered to match the paper's summary statistics, 28-year annual deal counts, exact subsample sizes, and structural identification design. Synthetic runs validate code correctness, fixed-effect projections, and inference routines rather than testing empirical claims about real-world firms; pass licensed raw exports via CLI flags (see [Section 8](#8-interactive-html-simulator-guide-46-test-suite--real-data-etl) and [DATA_SOURCES.md](DATA_SOURCES.md)) to execute the identical pipeline on empirical microdata.
+> **Important Note on Data Scope.** The underlying manuscript analyzes proprietary **PitchBook**, **WRDS (CRSP Mutual Funds & Thomson Reuters S12)**, **Crunchbase**, **NVCA**, and **Preqin** microdata that cannot be redistributed. Out of the box, `python3 main.py` runs on a **full-scale (`N = 129,965`) calibrated synthetic sample** engineered to match the paper's summary statistics, 28-year annual deal counts, exact subsample sizes, and structural identification design. Matching 71/71 directional signs on synthetic data demonstrates computational reproducibility and estimator correctness rather than numerical equivalence with unavailable licensed microdata; pass licensed raw exports via CLI flags (see [Section 8](#8-interactive-html-simulator-guide-57-test-suite--real-data-etl) and [DATA_SOURCES.md](DATA_SOURCES.md)) to execute the identical pipeline on empirical microdata.
 
 ---
 
@@ -138,7 +138,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-- **Python & Scientific Stack:** Python `3.10–3.12` with `numpy>=1.24`, `pandas>=2.0`, `scipy>=1.10`, `statsmodels>=0.14`, `matplotlib>=3.7`, `seaborn>=0.12`, `sympy>=1.12`, and `PyMuPDF>=1.23` ([requirements.txt](requirements.txt)).
+- **Python & Scientific Stack:** Python `3.10–3.12` with `numpy>=1.24`, `pandas>=2.0`, `scipy>=1.10`, `statsmodels>=0.14`, `matplotlib>=3.7`, `seaborn>=0.12`, `sympy>=1.12`, `PyMuPDF>=1.23`, and `tabulate>=0.9` ([requirements.txt](requirements.txt)).
 - **LaTeX (Auto-Detected Dual Build Contract):** When **both** `pdflatex` and `bibtex` pass `probe_functional_latex_toolchain()`, `src/pdf_report.py` compiles the native journal PDF (`pdf_build_mode = "latex"`). If either binary is absent—or `--force-pdf-fallback` is passed—it records `pdf_build_mode = "fallback"` and renders a pure-Python multi-page Matplotlib PDF carrying identical SHA-256 provenance metadata.
 
 ### Run Everything with One Command
@@ -156,7 +156,7 @@ python3 main.py --mode scenario --founder-gamma 0.72 --warrant-coverage 0.18 --r
 # 3. Open the standalone interactive HTML5/SVG simulator directly in your browser (no server needed)
 open results/vc_financing_simulator.html      # macOS (xdg-open on Linux, start on Windows)
 
-# 4. Run the complete 46-test verification suite (including under python3 -O)
+# 4. Run the complete 57-test verification suite (including under python3 -O)
 python3 -O -m unittest discover -v -s tests
 ```
 
@@ -186,6 +186,7 @@ python3 -O -m unittest discover -v -s tests
 | `--companies` / `--founders` | `None` | Optional PitchBook company master & Crunchbase founder CSV/XLSX (`Table 5`) |
 | `--vc-supply` | `None` | Optional annual aggregate VC supply CSV (`PitchBook`, `NVCA`, `Preqin` for `Table 6A`) |
 | `--mfflow` / `--sic-xwalk` | `None` | Optional WRDS `4-digit SIC × Year` mutual-fund fire-sales CSV & SIC crosswalk (`Table 3`) |
+| `--iv-timing` | `annual` | Empirical `MFFlow` timing (`annual` paper baseline, `lag1y` prior-year, `lag1q` strictly lagged quarter, `quarterly`) |
 | `--loans` | `None` | Optional PitchBook facility-level venture debt loan terms CSV/XLSX (`Table 9`) |
 
 ---
@@ -214,7 +215,7 @@ flowchart TD
     BUS --> PDF["Stage 12A: src/pdf_report.py<br/>11-Page BibTeX + pdflatex Journal PDF"]
     BUS --> HTML["Stage 12B: src/simulator_export.py<br/>results/vc_financing_simulator.html"]
 
-    PDF --> TEST["46-Test Verification Suite (tests/)<br/>AST 0-Asserts, 500 Property Draws, PyMuPDF & SHA-256 Parity"]
+    PDF --> TEST["57-Test Verification Suite (tests/)<br/>AST 0-Asserts, 500 Property Draws, ETL Anti-Leakage, PyMuPDF & SHA-256 Parity"]
     HTML --> TEST
     BUS --> TEST
 
@@ -266,7 +267,7 @@ Every subsample observation count across `Tables 1–10` and `Appendix Tables A.
 
 ```mermaid
 flowchart LR
-    subgraph Tier1["Tier 1: CLI Orchestrators & 46-Test Verification"]
+    subgraph Tier1["Tier 1: CLI Orchestrators & 57-Test Verification"]
         MAIN["main.py"]
         RUNALL["run_all.py"]
         T1["tests/test_econometrics_engine.py"]
@@ -346,7 +347,7 @@ Level 1 (Depends only on Level 0):
 Level 2 (Report & Simulator Compilers + Top-Level CLI):
   ├── src/pdf_report.py                     -> 4-pass pdflatex + bibtex (or fallback) PDF builder + /Keywords stamp
   ├── src/simulator_export.py               -> Injects live JSON manifest into results/vc_financing_simulator.html
-  └── main.py / run_all.py / tests/*        -> Master 12-stage orchestrators & 46-test verification suite
+  └── main.py / run_all.py / tests/*        -> Master 12-stage orchestrators & 57-test verification suite
 ```
 
 ---
@@ -405,9 +406,9 @@ sequenceDiagram
 | [main.py](main.py) | Master 12-stage CLI orchestrator (`main`, `run_pipeline`, `build_arg_parser`, `parse_args`, `TeeLogger`): validates `VCReplicationConfig`, runs `SymPy` proofs, 55+ regressions, `Propositions E1–E4`, vector PDF+PNG figures, JSON manifest, BibTeX PDF report, HTML simulator, and SHA-256 provenance verification | `src.*` | Populates all deliverables under `results/` including `VC_Valuation_Financing_Replication_Report.pdf` & `vc_financing_simulator.html` |
 | [run_all.py](run_all.py) | Backward-compatible CLI alias forwarding directly to `main.main()` (`python3 -O` safe) | `main.main` | Identical to `python3 main.py` |
 | [tests/test_econometrics_engine.py](tests/test_econometrics_engine.py) | Machine-precision (`< 1e-10`) equivalence vs. dummy-variable `statsmodels` OLS, 2SLS, Binary Probit AME & MProbit MLE recovery | `src.econometrics`, `statsmodels` | 12 unit tests covering 2-way/6-way FE, disconnected bipartite DOF, collinear absorption, Wald $F$-tests & MProbit |
-| [tests/test_real_data_loader.py](tests/test_real_data_loader.py) | Real-data PitchBook/WRDS ETL & zero-lookahead anti-leakage tests (`q - 1` exit lag, `y - 1` VC stake, Table A.2 VC filter, `MFFlow`, CLI E2E) | `src.data_sources.*`, `main.run_pipeline` | 8 unit & end-to-end integration tests on mock raw CSV exports |
-| [tests/test_replication.py](tests/test_replication.py) | Section-by-section paper replication (`Sections 1–5`, `Tables 1–10`, `A.2–A.3`), `H1–H4` verdicts, and programmatic `README.md` + SVG parity guards | `src.*`, `main` | 17 integration & live `importlib`/CLI/link/anchor/SVG tests |
-| [tests/test_extensions_and_artifacts.py](tests/test_extensions_and_artifacts.py) | AST zero-assert check, `--mode` separation, `SymPy` 8/8 audit, 500-draw property grid, dual-mode `PyMuPDF` PDF check, and SHA-256 tamper rejection | `src.*`, `main`, `fitz` | 9 unit, property-based & cross-artifact provenance suites (passes under `python3 -O`) |
+| [tests/test_real_data_loader.py](tests/test_real_data_loader.py) | Real-data PitchBook/WRDS ETL & zero-lookahead anti-leakage tests (`q - 1` exit lag, `y - 1` VC stake, EV preservation/flagging, sector-fund exclusion, unified `MFFlow`, lagged IV invariance, SIC4 normalization, loan deduplication, fallback PDF) | `src.data_sources.*`, `main.run_pipeline` | 18 unit & end-to-end integration tests on mock raw CSV exports |
+| [tests/test_replication.py](tests/test_replication.py) | Section-by-section paper replication (`Sections 1–5`, `Tables 1–10`, `A.2–A.3`), `H1–H4` verdicts, and programmatic `README.md` + GitHub MathJax + SVG parity guards | `src.*`, `main` | 17 integration & live `importlib`/CLI/link/anchor/SVG tests |
+| [tests/test_extensions_and_artifacts.py](tests/test_extensions_and_artifacts.py) | AST zero-assert check, `--mode` separation, `SymPy` 8/8 audit, 500-draw property grid, dual-mode `PyMuPDF` PDF check, Node/DOM scenario slider sync, and SHA-256 tamper rejection | `src.*`, `main`, `fitz` | 10 unit, property-based & cross-artifact provenance suites (passes under `python3 -O`) |
 
 ### Modular `src/` Domain Package & `src/data_sources/` ETL Subpackage
 
@@ -419,7 +420,7 @@ sequenceDiagram
 | [src/econometrics.py](src/econometrics.py) | `FERegressionResult`, `WaldTestResult`, `compute_fe_dof()`, `demean_multiway()`, `fit_ols_fe()`, `fit_iv_2sls_fe()`, `fit_binary_probit_fe()`, `fit_multinomial_probit_fe()` | `models_*.py`, `robustness.py`, `data_generator.py`, `tests/` |
 | [src/extensions.py](src/extensions.py) | `nash_marginal_valuation_slope()`, `critical_vc_stake_zero_crossing()`, `solve_nash_bargaining_frontier()`, `decompose_venture_debt_spread()`, `evaluate_spread_schedule()`, `evaluate_runway_extension_real_option()`, `evaluate_runway_option_grid()`, `analyze_endogeneity_and_confounding_bounds()`, `run_all_theoretical_extensions()` | `main.py`, `visualizations.py`, `tests/test_extensions_and_artifacts.py` |
 | [src/models_ols_fe.py](src/models_ols_fe.py) | `OLSFixedEffectsEstimator`, `compute_summary_stats_table1()`, `format_regression_table()`, `format_multicolumn_markdown()` | `main.py`, `tests/test_replication.py` |
-| [src/models_iv_2sls.py](src/models_iv_2sls.py) | `IV2SLSEstimator` (`run_iv_table3`: all 6 columns across `avg_mf_sales_number` & `log_avg_mf_sales_volume`) | `main.py`, `tests/test_replication.py` |
+| [src/models_iv_2sls.py](src/models_iv_2sls.py) | `IV2SLSEstimator` (`run_iv_table3`, `run_lagged_iv_robustness`: annual Table 3 + strictly lagged `y - 1` & `q - 1` 2SLS) | `main.py`, `tests/test_replication.py` |
 | [src/models_multinomial.py](src/models_multinomial.py) | `MultinomialDealChoiceEstimator` (`run_multinomial_table8`, `run_multinomial_robustness_table_a3`) | `main.py`, `tests/test_replication.py` |
 | [src/models_credit_spread.py](src/models_credit_spread.py) | `CreditSpreadEstimator` (`run_spread_table9`: 6-way FE `Log(Spread)` with `business_status` clustering) | `main.py`, `tests/test_replication.py` |
 | [src/robustness.py](src/robustness.py) | `RobustnessSuite` (`run_all_robustness_table10`: all 16 specifications across Panels A–D) | `main.py`, `tests/test_replication.py` |
@@ -433,7 +434,7 @@ sequenceDiagram
 | [src/simulator_template.html](src/simulator_template.html) | Offline white-theme HTML5/CSS/SVG/JS interactive explorer (8 scenarios, 7 sliders, 6 tabs, 10 SVG charts) | Consumed by `simulator_export.py` |
 | [src/data_generator.py](src/data_generator.py) | `generate_pitchbook_sample()` (`N = 129,965` rounds + `1,420` loan facilities) | `main.py`, `tests/test_replication.py` |
 | [src/data_sources/pitchbook_loader.py](src/data_sources/pitchbook_loader.py) | `industry_valuation_multiple()`, `build_sample()`, `attach_instrument()`, `build_loan_spread_sample()` | `main.py`, `tests/test_real_data_loader.py` |
-| [src/data_sources/wrds_instrument.py](src/data_sources/wrds_instrument.py) | `pull_from_wrds()`, `compute_quarterly_fund_flows()`, `compute_mfflow()`, `aggregate_mfflow_sic4_annual()` | `tests/test_real_data_loader.py` & WRDS ETL |
+| [src/data_sources/wrds_instrument.py](src/data_sources/wrds_instrument.py) | `normalize_sic4()`, `normalize_sic2()`, `pull_from_wrds()`, `compute_quarterly_fund_flows()`, `compute_mfflow()`, `aggregate_mfflow_panel()`, `aggregate_mfflow_sic4_annual()`, `aggregate_mfflow_sic4_prior_year()`, `aggregate_mfflow_sic4_quarterly_lagged()` | `pitchbook_loader.py`, `tests/test_real_data_loader.py` & WRDS ETL |
 | [src/data_sources/fetch_public_data.py](src/data_sources/fetch_public_data.py) | `fetch_fred()`, `fetch_damodaran()`, `fetch_form_d()` | Auxiliary public macro/valuation fetcher |
 
 ---
@@ -483,7 +484,7 @@ sequenceDiagram
 
 ---
 
-## 8. Interactive HTML Simulator Guide, 46-Test Suite & Real-Data ETL
+## 8. Interactive HTML Simulator Guide, 57-Test Suite & Real-Data ETL
 
 ### Interactive Venture Financing Explorer ([results/vc_financing_simulator.html](results/vc_financing_simulator.html))
 
@@ -493,7 +494,7 @@ sequenceDiagram
 2. **7 Real-Time Parameter Sliders & 6 Live KPI Cards:** Scrub *Industry Multiple* $V_{j,q-1}$, *Seed VC Stake* $s_{\mathrm{VC}}$, *Founder Bargaining Weight* $\gamma$, *Prior Equity Raised*, *Warrant Coverage* $w_D$, *Bridge Runway* $\tau$, and *Multiple Volatility* $\sigma_V$ (or click directly on any $V$-axis SVG chart!) to recompute debt propensity, marginal slope $\partial P/\partial V$, zero-crossing stake $s^{\ast}(\gamma)$, 4-way syndicate mix, Merton+warrant loan spread, and Bachelier runway option NPV instantaneously.
 3. **6 Accessible `hidden="until-found"` Section Tabs + Full-Page Mode + Live Benchmark Filter:** Navigate with click, `ArrowLeft`/`ArrowRight`/`Home`/`End`, or native browser `Cmd/Ctrl+F` find-in-page (powered by `beforematch`), toggle **"Expand All 6 Sections"**, and filter all 71 audited econometric benchmarks live.
 
-### Automated 46-Test Verification Suite (`tests/`)
+### Automated 57-Test Verification Suite (`tests/`)
 
 ```bash
 python3 -m unittest discover -v -s tests
@@ -501,9 +502,9 @@ python3 -O -m unittest discover -v -s tests
 ```
 
 - **[tests/test_econometrics_engine.py](tests/test_econometrics_engine.py) (`12 tests`):** `< 1e-10` numerical equivalence against explicit dummy-variable `statsmodels` across 2-way FE, disconnected bipartite FE DOF, 6-way FE with status clustering, collinear absorption, Wald $F$-tests, 2SLS, Binary Probit AME, and MProbit analytic Hessian + Monte Carlo parameter recovery.
-- **[tests/test_real_data_loader.py](tests/test_real_data_loader.py) (`8 tests`):** Cross-year `q - 1` exit-multiple lagging (`2020Q4 -> 2021Q1`), `>= 10` exit threshold, Table A.2 VC-backed filtering, prior-deal equity, `y - 1` `VC ownership` anti-leakage, CRSP/S12 `MFFlow` construction, and end-to-end mock real-data CLI execution.
-- **[tests/test_replication.py](tests/test_replication.py) (`17 tests`):** Every empirical section and table (`Tables 1–10`, `Tables A.2–A.3`), `H1–H4` verdicts, artifact freshness, and programmatic `README.md` link, `#anchor`, CLI flag, `importlib` symbol, and byte-exact SVG verification.
-- **[tests/test_extensions_and_artifacts.py](tests/test_extensions_and_artifacts.py) (`9 tests`):** AST scan enforcing **zero `ast.Assert` statements**, `--mode replicate` vs. `--mode scenario` bounds, `SymPy` 8/8 zero-residual proof audit, **500-draw randomized property-based parameter grid**, `Propositions E1–E4` quadrature-vs-MC parity, lock-safe RFC-8259 JSON & XSS escaping, disposable Git provenance state isolation, 32-entry BibTeX citation coverage, dual-mode `PyMuPDF` (`fitz`) `??`-free PDF inspection, and cross-artifact SHA-256 tamper rejection.
+- **[tests/test_real_data_loader.py](tests/test_real_data_loader.py) (`18 tests`):** Cross-year `q - 1` exit-multiple lagging (`2020Q4 -> 2021Q1`), `>= 10` exit threshold, Table A.2 VC-backed filtering & `.attrs` preservation across merges, `Enterprise Value` preservation & unavailability flagging, prior-deal equity, `y - 1` `VC ownership` anti-leakage, sector-fund exclusion across quarterly aggregation, unified `MFFlow` parity (`2.00 == 2.00`), strictly lagged `q - 1` / `y - 1` IV zero-lookahead invariance, canonical SIC4 normalization, facility-to-deal deduplication, missing optional column safety, valid Form D ZIP archival, and fallback PDF + zero-`+nan` end-to-end empirical CLI execution.
+- **[tests/test_replication.py](tests/test_replication.py) (`17 tests`):** Every empirical section and table (`Tables 1–10`, `Tables A.2–A.3`), `H1–H4` verdicts, artifact freshness, and programmatic `README.md` link, `#anchor`, CLI flag, `importlib` symbol, GitHub MathJax compatibility, and byte-exact SVG verification.
+- **[tests/test_extensions_and_artifacts.py](tests/test_extensions_and_artifacts.py) (`10 tests`):** AST scan enforcing **zero `ast.Assert` statements**, `--mode replicate` vs. `--mode scenario` bounds, `SymPy` 8/8 zero-residual proof audit, **500-draw randomized property-based parameter grid**, `Propositions E1–E4` quadrature-vs-MC parity, lock-safe RFC-8259 JSON & XSS escaping, disposable Git provenance state isolation, 32-entry BibTeX citation coverage, dual-mode `PyMuPDF` (`fitz`) `??`-free PDF inspection, live Node.js DOM verification of simulator custom scenario slider initialization, and cross-artifact SHA-256 tamper rejection.
 
 ### Running on Licensed Real Data (PitchBook, WRDS, Crunchbase, NVCA, Preqin)
 
@@ -558,12 +559,12 @@ vc/
 │       ├── pitchbook_loader.py                               # Table A.2 waterfall, lagged q-1 multiples & loan loader
 │       ├── wrds_instrument.py                                # CRSP/S12 quarterly outflows (>5% TNA) & SIC4 MFFlow
 │       └── fetch_public_data.py                              # Public SEC EDGAR Form D, FRED & Damodaran utilities
-├── tests/                                                    # 46-test automated verification harness (python -O safe)
+├── tests/                                                    # 57-test automated verification harness (python -O safe)
 │   ├── __init__.py
 │   ├── test_econometrics_engine.py                           # 12 tests: <1e-10 statsmodels parity & MProbit recovery
-│   ├── test_real_data_loader.py                              # 8 tests: zero-lookahead lagging, WRDS MFFlow & CLI E2E
+│   ├── test_real_data_loader.py                              # 18 tests: EV, sector funds, lagged IV, SIC4, loans & E2E
 │   ├── test_replication.py                                   # 17 tests: Tables 1-10, A.2-A.3, H1-H4 & README/SVG guards
-│   └── test_extensions_and_artifacts.py                      # 9 tests: AST 0-assert, SymPy, 500 draws, PyMuPDF & SHA-256
+│   └── test_extensions_and_artifacts.py                      # 10 tests: AST 0-assert, SymPy, 500 draws, DOM JS & SHA-256
 └── results/
     ├── VC_Valuation_Financing_Replication_Report.pdf         # Compiled 11-page journal-formatted PDF report
     ├── vc_financing_simulator.html                           # Standalone zero-server interactive HTML5/SVG simulator

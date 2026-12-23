@@ -26,6 +26,12 @@ class RobustnessSuite:
 
     def __init__(self, data: pd.DataFrame):
         self.data = data.copy()
+        if "enterprise_value_available" in data.attrs:
+            self.ev_available = bool(data.attrs["enterprise_value_available"])
+        elif "enterprise_value_available" in data.columns:
+            self.ev_available = bool(pd.Series(data["enterprise_value_available"]).any())
+        else:
+            self.ev_available = True
         self.data["cluster_id"] = self.data["industry"].astype(str) + "_" + self.data["year_quarter"].astype(str)
 
     def _fit(self, df_sub: pd.DataFrame, dep_var: str, rhs_vars: list) -> FERegressionResult:
@@ -50,10 +56,20 @@ class RobustnessSuite:
 
         # Panel B: Alternative industry valuation measure — Enterprise value sales multiples
         v_ev = "enterprise_value_sales_multiple"
-        results["PanelB_Col1_DebtRound_NoControls"] = self._fit(self.data, "debt_round", [v_ev])
-        results["PanelB_Col2_DebtRound_Controls"] = self._fit(self.data, "debt_round", [v_ev] + BASELINE_CONTROLS)
-        results["PanelB_Col3_DebtRatio_NoControls"] = self._fit(self.data, "debt_ratio", [v_ev])
-        results["PanelB_Col4_DebtRatio_Controls"] = self._fit(self.data, "debt_ratio", [v_ev] + BASELINE_CONTROLS)
+        pb_keys = [
+            ("PanelB_Col1_DebtRound_NoControls", "debt_round", [v_ev]),
+            ("PanelB_Col2_DebtRound_Controls", "debt_round", [v_ev] + BASELINE_CONTROLS),
+            ("PanelB_Col3_DebtRatio_NoControls", "debt_ratio", [v_ev]),
+            ("PanelB_Col4_DebtRatio_Controls", "debt_ratio", [v_ev] + BASELINE_CONTROLS),
+        ]
+        for k, dep, rhs in pb_keys:
+            res_ev = self._fit(self.data, dep, rhs)
+            res_ev.enterprise_value_available = self.ev_available
+            if not self.ev_available:
+                res_ev.unavailable_warning = (
+                    "Enterprise Value column absent/empty in input dataset; Panel B reflects Value/Sales fallback proxy."
+                )
+            results[k] = res_ev
 
         # Panel C: Further firm-level controls estimated separately (matching Table 10 Panel C Cols 1-4)
         v_base = "valuation_sales_multiple"

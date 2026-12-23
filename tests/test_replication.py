@@ -425,7 +425,9 @@ class TestSectionBySectionReplication(unittest.TestCase):
                 "industry_valuation_multiple", "build_sample", "attach_instrument", "build_loan_spread_sample",
             ]),
             ("src.data_sources.wrds_instrument", [
-                "pull_from_wrds", "compute_quarterly_fund_flows", "compute_mfflow", "aggregate_mfflow_sic4_annual",
+                "normalize_sic4", "normalize_sic2", "pull_from_wrds", "compute_quarterly_fund_flows",
+                "compute_mfflow", "aggregate_mfflow_panel", "aggregate_mfflow_sic4_annual",
+                "aggregate_mfflow_sic4_prior_year", "aggregate_mfflow_sic4_quarterly_lagged",
             ]),
             ("src.data_sources.fetch_public_data", [
                 "fetch_fred", "fetch_damodaran", "fetch_form_d",

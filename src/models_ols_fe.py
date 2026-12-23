@@ -93,7 +93,27 @@ def compute_summary_stats_table1(df: pd.DataFrame) -> Dict[str, pd.DataFrame]:
     }])
     panel_b = pd.concat([yearly, total_row], ignore_index=True)
 
-    steps = df.attrs.get("table_a2_steps", list(TABLE_A2_SAMPLE_STEPS))
+    if "table_a2_steps" in df.attrs and df.attrs["table_a2_steps"]:
+        steps = list(df.attrs["table_a2_steps"])
+        # Ensure final step reflects actual estimation sample size if df was filtered downstream
+        if int(steps[-1][2]) != len(df):
+            n_pd = int((df["deal_type"] == 1).sum()) if "deal_type" in df.columns else int(df["debt_round"].sum())
+            n_hy = int((df["deal_type"] == 2).sum()) if "deal_type" in df.columns else 0
+            n_eq = int(len(df) - n_pd - n_hy)
+            steps.append((len(steps) + 1, f"Active estimation sample ({n_pd + n_hy} debt, {n_eq} equity)", int(len(df))))
+    elif bool(df.attrs.get("is_synthetic", False)) and len(df) == PaperSummaryStats.TOTAL_OBS:
+        steps = list(TABLE_A2_SAMPLE_STEPS)
+    else:
+        n_pd = int((df["deal_type"] == 1).sum()) if "deal_type" in df.columns else int(df["debt_round"].sum())
+        n_hy = int((df["deal_type"] == 2).sum()) if "deal_type" in df.columns else 0
+        n_eq = int(len(df) - n_pd - n_hy)
+        yr_min = int(df["year"].min()) if "year" in df.columns and len(df) > 0 else 1996
+        yr_max = int(df["year"].max()) if "year" in df.columns and len(df) > 0 else 2023
+        steps = [
+            (1, f"VC-classified equity & hybrid rounds in sample ({yr_min}–{yr_max})", int(n_eq + n_hy)),
+            (2, f"Pure venture debt rounds in sample ({yr_min}–{yr_max})", int(n_pd)),
+            (3, f"Final estimation sample ({n_pd + n_hy} combined debt deals, {n_eq} equity deals)", int(len(df))),
+        ]
     table_a2 = pd.DataFrame(steps, columns=["Step", "Data steps", "Number of observations"])
 
     return {

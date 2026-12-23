@@ -24,8 +24,8 @@ Save your exported CSV or Excel files under `data/raw/pitchbook/` (ignored by `.
 1. **`deals.csv`** — Financing rounds completed between 1996 and 2023 for North American companies founded in 1995 or later (Table A.2 Steps 1–5):
    - **Equity deals:** `Deal Class = Venture Capital` and `Deal Type` in `{Early Stage VC, Later Stage VC, Seed Round}`. Deals with `Debt Raised in Round > 0` are automatically reclassified as **hybrid deals** (and combined into `debt_round = 1` with `0 < debt_ratio < 1`).
    - **Debt deals:** `Deal Type = Debt` with purpose (`Deal Type 2`) in `{Convertible Debt, Merger & Acquisition, General, PPP, Debt Conversion, Refinancing, Repayment, Leveraged Recapitalization, Mezzanine}`.
-   - **Columns:** `Deal ID, Company ID, Deal Date, Deal Type, Deal Type 2, Deal Class, Deal Size, Debt Raised in Round, Primary Industry Sector, Primary Industry Code (SIC4), Revenue, Post Valuation, VC Raised, New Investors, Investors, Year Founded, Business Status`.
-   - `build_sample()` automatically enforces Table A.2 Step 4 (restricting to companies that receive at least one VC equity round), computes `total_equity_raised` as equity raised in the **prior deal** (Table A.1), and computes `log_revenue` and `log_prior_valuation` on positive values for Table 10 Panel C.
+   - **Columns:** `Deal ID, Company ID, Deal Date, Deal Type, Deal Type 2, Deal Class, Deal Size, Debt Raised in Round, Primary Industry Sector, Primary Industry Code (SIC4), Revenue, Post Valuation, Enterprise Value, VC Raised, New Investors, Investors, Year Founded, Business Status`.
+   - `build_sample()` automatically enforces Table A.2 Step 4 (restricting to companies that receive at least one VC equity round), preserves `Enterprise Value` across `deals.csv` and `exits.csv` for Table 10 Panel B (explicitly flagging Panel B if `Enterprise Value` is omitted), computes `total_equity_raised` as equity raised in the **prior deal** (Table A.1), and computes `log_revenue` and `log_prior_valuation` on positive values for Table 10 Panel C.
 2. **`exits.csv`** — Completed IPO and M&A deals with both `Post Valuation` and positive `Revenue`:
    - **Columns:** `Deal Date, Primary Industry Sector, Post Valuation, Revenue` (plus `Enterprise Value` if available for Table 10 Panel B).
    - `industry_valuation_multiple(..., min_obs=10, lag_quarters=1)` requires at least 10 observations per sector-quarter and matches each financing round in quarter $t$ to its sector's median multiple in quarter $t-1$.
@@ -53,9 +53,9 @@ Before running regressions on a full North American PitchBook extract, compare `
 
 Following Edmans, Goldstein & Jiang (2012) and Liu & Tian (2022), Table 3 instruments industry valuations with non-fundamental price pressure from distressed mutual funds experiencing quarterly net outflows of at least 5% of lagged TNA:
 
-1. `wrds_instrument.compute_quarterly_fund_flows()` converts CRSP monthly fund TNA and returns (`crsp.monthly_tna_ret_nav`) into quarterly net flows.
+1. `wrds_instrument.compute_quarterly_fund_flows()` converts CRSP monthly fund TNA and returns (`crsp.monthly_tna_ret_nav` joined with `crsp.fund_style` / `crsp.fund_hdr`) into quarterly net flows while strictly preserving sector-fund exclusions (`is_sector_fund`, `ES*` CRSP objective codes, Lipper sector codes, and sector fund names).
 2. `wrds_instrument.compute_mfflow()` merges distressed non-sector fund flows (`flow <= -0.05`) with lagged Thomson Reuters S12 holdings (`tfn.s12` linked via `MFLINKS`) and CRSP stock volume (`crsp.msf`).
-3. `wrds_instrument.aggregate_mfflow_sic4_annual()` aggregates stock-quarter shocks to the **4-digit SIC × Year** level (`avg_mf_sales_number` and `log_avg_mf_sales_volume`), matching Table 3 (`Year FE + SIC4 Industry FE`). If 4-digit SIC codes are unavailable on your PitchBook company export, pass a CSV crosswalk (`sic4, industry` or `sic2, industry`) to `attach_instrument()`.
+3. `wrds_instrument.aggregate_mfflow_panel()` (shared identically by `aggregate_mfflow_sic4_annual()` and `pitchbook_loader.attach_instrument()`) aggregates stock-quarter shocks to the **4-digit SIC × Year** level (`avg_mf_sales_number` and `log_avg_mf_sales_volume`) alongside strictly lagged zero-lookahead **prior-year (`y - 1`)** and **prior-quarter (`q - 1`)** instruments (`--iv-timing {annual,lag1y,lag1q,quarterly}`), preserving `sample.attrs["table_a2_steps"]` throughout.
 
 ---
 

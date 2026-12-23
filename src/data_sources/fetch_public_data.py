@@ -44,8 +44,15 @@ def fetch_form_d(email, start=2008, end=2023):
         if not m or not (start <= int(m.group(1)) <= end):
             continue
         url = link if link.startswith("http") else "https://www.sec.gov" + link
-        z = zipfile.ZipFile(io.BytesIO(_get(url, email)))
-        (out / Path(url).name).write_bytes(b"")  # marker that the quarter was downloaded
+        zip_path = out / Path(url).name
+        if zip_path.exists() and zip_path.stat().st_size > 0 and zipfile.is_zipfile(zip_path):
+            raw_zip = zip_path.read_bytes()
+        else:
+            raw_zip = _get(url, email)
+            if not raw_zip or not zipfile.is_zipfile(io.BytesIO(raw_zip)):
+                raise ValueError(f"Downloaded invalid or empty Form D ZIP payload from {url}")
+            zip_path.write_bytes(raw_zip)
+        z = zipfile.ZipFile(io.BytesIO(raw_zip))
         names = {Path(n).name.upper(): n for n in z.namelist()}
         if "OFFERING.TSV" in names and "FORMDSUBMISSION.TSV" in names:
             off = pd.read_csv(z.open(names["OFFERING.TSV"]), sep="\t", low_memory=False)

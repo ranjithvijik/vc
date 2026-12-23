@@ -298,6 +298,110 @@ class TestExtensionsSymbolicPdfAndSimulator(unittest.TestCase):
             with self.assertRaises(ValidationError):
                 verify_cross_artifact_provenance(mpath, html_path=hpath, pdf_path=ppath)
 
+    def test_10_simulator_synchronizes_custom_scenario_parameters_in_dom(self):
+        """Audit Issue #9: Custom --mode scenario parameters initialize simulator DOM sliders & labels."""
+        import shutil
+        from main import run_pipeline
+
+        with tempfile.TemporaryDirectory() as tmp_out:
+            cfg_sc = VCReplicationConfig(
+                mode="scenario",
+                n_obs=4_000,
+                seed=7,
+                founder_bargaining_gamma=0.72,
+                warrant_coverage=0.18,
+                runway_quarters=6.0,
+                multiple_volatility=3.10,
+                skip_pdf=True,
+            )
+            run_pipeline(n_obs=4_000, seed=7, output_dir=tmp_out, config=cfg_sc)
+            hpath = os.path.join(tmp_out, "vc_financing_simulator.html")
+            self.assertTrue(os.path.isfile(hpath))
+            with open(hpath, "r", encoding="utf-8") as f:
+                html = f.read()
+
+            self.assertIn('"founder_bargaining_gamma":0.72', html)
+            self.assertIn('"warrant_coverage":0.18', html)
+            self.assertIn('"runway_quarters":6.0', html)
+            self.assertIn("isCustomCliConfig", html)
+
+            node_bin = shutil.which("node")
+            if node_bin:
+                # Execute the simulator's embedded JS inside a minimal DOM stub in Node.js to verify live DOM initialization!
+                dom_harness = r"""
+const fs = require('fs');
+const html = fs.readFileSync(process.argv[2], 'utf8');
+const jsonMatch = html.match(/<script id="vc-manifest-data" type="application\/json">([\s\S]*?)<\/script>/);
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+const appJs = scripts[scripts.length - 1][1];
+
+const els = {};
+function makeEl(id) {
+  return {
+    id,
+    value: '',
+    min: '0',
+    max: '100',
+    textContent: '',
+    innerHTML: '',
+    className: '',
+    attrs: {},
+    children: [],
+    style: { setProperty(k, v) { this[k] = v; } },
+    setAttribute(k, v) { this.attrs[k] = String(v); },
+    getAttribute(k) { return this.attrs[k]; },
+    hasAttribute(k) { return Object.prototype.hasOwnProperty.call(this.attrs, k); },
+    removeAttribute(k) { delete this.attrs[k]; },
+    appendChild(c) { this.children.push(c); return c; },
+    addEventListener() {},
+    scrollIntoView() {},
+    focus() {},
+    getBoundingClientRect() { return { left: 0, width: 540 }; }
+  };
+}
+function getEl(id) {
+  if (!els[id]) els[id] = makeEl(id);
+  return els[id];
+}
+getEl('vc-manifest-data').textContent = jsonMatch[1];
+const tabs = [0,1,2,3,4,5].map(i => makeEl('tab-' + (i+1)));
+
+global.document = {
+  getElementById: getEl,
+  createElement: tag => makeEl(tag),
+  createElementNS: (_ns, tag) => makeEl(tag),
+  querySelectorAll: sel => {
+    if (sel === '[role="tab"]') return tabs;
+    if (sel === '.scenario-btn') return getEl('scenario-bar').children;
+    return [];
+  }
+};
+eval(appJs);
+console.log(JSON.stringify({
+  gamma: Number(getEl('sl-gamma').value),
+  lblGamma: getEl('lbl-gamma').textContent,
+  warrant: Number(getEl('sl-warrant').value),
+  lblWarrant: getEl('lbl-warrant').textContent,
+  tau: Number(getEl('sl-tau').value),
+  lblTau: getEl('lbl-tau').textContent,
+  sigv: Number(getEl('sl-sigv').value),
+  banner: getEl('scenario-banner').textContent
+}));
+"""
+                harness_p = os.path.join(tmp_out, "check_dom.js")
+                with open(harness_p, "w", encoding="utf-8") as f:
+                    f.write(dom_harness)
+                proc = subprocess.run([node_bin, harness_p, hpath], capture_output=True, text=True, check=True)
+                dom_state = json.loads(proc.stdout.strip())
+                self.assertAlmostEqual(dom_state["gamma"], 0.72, places=6)
+                self.assertEqual(dom_state["lblGamma"], "0.72")
+                self.assertAlmostEqual(dom_state["warrant"], 0.18, places=6)
+                self.assertEqual(dom_state["lblWarrant"], "18.0%")
+                self.assertAlmostEqual(dom_state["tau"], 6.0, places=6)
+                self.assertEqual(dom_state["lblTau"], "6.0 qtrs")
+                self.assertAlmostEqual(dom_state["sigv"], 3.10, places=6)
+                self.assertIn("Active Python CLI configuration", dom_state["banner"])
+
 
 if __name__ == "__main__":
     unittest.main()

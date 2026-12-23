@@ -408,6 +408,8 @@ def generate_pitchbook_sample(
     })
 
     scale_f = n_obs / float(PaperSummaryStats.TOTAL_OBS)
+    df.attrs["is_synthetic"] = True
+    df.attrs["enterprise_value_available"] = True
     df.attrs["table_a2_steps"] = [
         (step_no, desc, count if n_obs == PaperSummaryStats.TOTAL_OBS else int(round(count * scale_f)))
         for step_no, desc, count in TABLE_A2_SAMPLE_STEPS

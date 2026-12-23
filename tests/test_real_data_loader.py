@@ -5,15 +5,20 @@ Can be executed via `python -m unittest tests/test_real_data_loader.py` or as a 
 `python tests/test_real_data_loader.py /tmp/mock_pitchbook_dir`.
 """
 
+import io
 import os
+import re
 import sys
 import tempfile
 import unittest
+import zipfile
+from unittest import mock
 import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from src.config import VCReplicationConfig
 from src.data_sources.pitchbook_loader import (
     build_sample,
     attach_instrument,
@@ -24,10 +29,16 @@ from src.data_sources.wrds_instrument import (
     compute_quarterly_fund_flows,
     compute_mfflow,
     aggregate_mfflow_sic4_annual,
+    aggregate_mfflow_sic4_prior_year,
+    aggregate_mfflow_sic4_quarterly_lagged,
+    normalize_sic4,
 )
-from src.models_ols_fe import OLSFixedEffectsEstimator
+from src.data_sources import fetch_public_data
+from src.models_ols_fe import OLSFixedEffectsEstimator, compute_summary_stats_table1
 from src.models_iv_2sls import IV2SLSEstimator
-from main import run_pipeline
+from src.robustness import RobustnessSuite
+from src.pdf_report import build_pdf_replication_report
+from main import run_pipeline, _df_to_gfm_markdown
 
 
 def make_mock(tmp: str) -> None:
@@ -328,9 +339,14 @@ class TestRealDataLoader(unittest.TestCase):
         self.assertEqual(agg["sic4"].iloc[0], "7372")
 
     def test_08_full_mock_real_data_cli_pipeline_end_to_end(self):
+        import fitz
+
         with tempfile.TemporaryDirectory() as tmp:
             make_mock(tmp)
             out_dir = os.path.join(tmp, "out")
+            # Force fallback PDF mode explicitly on partial-subperiod (2010-2022) empirical mock data
+            # so unavailable 1996-2005 slopes (`None` in JSON) are tested in Matplotlib PdfPages!
+            cfg_fb = VCReplicationConfig(force_pdf_fallback=True)
             res = run_pipeline(
                 deals_path=f"{tmp}/deals.csv",
                 exits_path=f"{tmp}/exits.csv",
@@ -340,6 +356,7 @@ class TestRealDataLoader(unittest.TestCase):
                 sic_xwalk_path=f"{tmp}/xwalk.csv",
                 loans_path=f"{tmp}/loans.csv",
                 output_dir=out_dir,
+                config=cfg_fb,
             )
             self.assertIn("table2", res)
             self.assertIn("table3", res)
@@ -348,7 +365,320 @@ class TestRealDataLoader(unittest.TestCase):
             self.assertIn("table8", res)
             self.assertIn("table9", res)
             self.assertIn("table10", res)
-            self.assertTrue(os.path.exists(os.path.join(out_dir, "replication_report.md")))
+            self.assertEqual(res["pdf_metadata"]["pdf_build_mode"], "fallback")
+
+            rep_md_path = os.path.join(out_dir, "replication_report.md")
+            pdf_path = os.path.join(out_dir, "VC_Valuation_Financing_Replication_Report.pdf")
+            manifest_path = os.path.join(out_dir, "replication_results.json")
+            self.assertTrue(os.path.exists(rep_md_path))
+            self.assertTrue(os.path.exists(pdf_path))
+
+            with open(rep_md_path, "r", encoding="utf-8") as f:
+                md_text = f.read()
+            # Must NOT display +nan / -nan / standalone nan or false 129,965 sample count!
+            self.assertIsNone(re.search(r"(?<![A-Za-z])[+-]?nan(?![A-Za-z])", md_text, flags=re.IGNORECASE))
+            self.assertNotIn("129,965", md_text)
+            actual_n = int(res["section_diagnostics"]["section_3_data"]["total_obs"])
+            self.assertIn(f"{actual_n:,}", md_text)
+            # Mock CSV omits Enterprise Value -> Panel B must be explicitly flagged
+            self.assertIn("Data Availability Flag", md_text)
+
+            with fitz.open(pdf_path) as doc:
+                self.assertGreaterEqual(len(doc), 5)
+                fb_pdf_text = "\n".join(p.get_text("text") for p in doc)
+            self.assertIsNone(re.search(r"(?<![A-Za-z])[+-]?nan(?![A-Za-z])", fb_pdf_text, flags=re.IGNORECASE))
+
+            # Also test native/default PDF builder on the exact same partial-subperiod manifest
+            build_pdf_replication_report(manifest_path=manifest_path, output_dir=out_dir, force_fallback=False)
+
+    def test_09_enterprise_value_preserved_and_unavailable_flagged(self):
+        """Audit Issue #1: Preserve Enterprise Value in Table 10 Panel B and flag when absent."""
+        with tempfile.TemporaryDirectory() as tmp:
+            make_mock(tmp)
+            # 1. Without Enterprise Value column -> explicitly flagged as unavailable
+            s_no_ev = build_sample(f"{tmp}/deals.csv", f"{tmp}/exits.csv")
+            self.assertFalse(bool(s_no_ev.attrs.get("enterprise_value_available")))
+            rob_no_ev = RobustnessSuite(s_no_ev)
+            self.assertFalse(rob_no_ev.ev_available)
+            t10_no_ev = rob_no_ev.run_all_robustness_table10()
+            self.assertFalse(t10_no_ev["PanelB_Col2_DebtRound_Controls"].enterprise_value_available)
+
+            # 2. Supply Enterprise Value = 10 * Post Valuation -> 0% identical to Panel A, slope scales by 1/10!
+            deals_ev = pd.read_csv(f"{tmp}/deals.csv")
+            exits_ev = pd.read_csv(f"{tmp}/exits.csv")
+            deals_ev["Enterprise Value"] = deals_ev["Post Valuation"] * 10.0
+            exits_ev["Enterprise Value"] = exits_ev["Post Valuation"] * 10.0
+            deals_ev.to_csv(f"{tmp}/deals_ev.csv", index=False)
+            exits_ev.to_csv(f"{tmp}/exits_ev.csv", index=False)
+
+            s_ev = build_sample(f"{tmp}/deals_ev.csv", f"{tmp}/exits_ev.csv")
+            self.assertTrue(bool(s_ev.attrs.get("enterprise_value_available")))
+            pct_identical = float((s_ev["enterprise_value_sales_multiple"] == s_ev["value_sales_multiple_all"]).mean())
+            self.assertEqual(pct_identical, 0.0)
+            np.testing.assert_allclose(
+                s_ev["enterprise_value_sales_multiple"].to_numpy(),
+                10.0 * s_ev["value_sales_multiple_all"].to_numpy(),
+                rtol=1e-10,
+            )
+            t10_ev = RobustnessSuite(s_ev).run_all_robustness_table10()
+            b_a = float(t10_ev["PanelA_Col2_DebtRound_Controls"].params["value_sales_multiple_all"])
+            b_b = float(t10_ev["PanelB_Col2_DebtRound_Controls"].params["enterprise_value_sales_multiple"])
+            self.assertAlmostEqual(b_a, 10.0 * b_b, places=10)
+
+    def test_10_sector_fund_exclusion_preserved_in_quarterly_aggregation(self):
+        """Audit Issue #2: Sector-fund flags/codes/names on monthly input survive quarterly aggregation."""
+        monthly = pd.DataFrame({
+            "fundno": [1] * 6 + [2] * 6 + [3] * 6 + [4] * 6,
+            "caldt": ["2020-01-31", "2020-02-29", "2020-03-31", "2020-04-30", "2020-05-31", "2020-06-30"] * 4,
+            "mtna": [100, 100, 100, 88, 86, 85] * 4,  # All 4 funds suffer -15% Q2 outflow
+            "mret": [0.0] * 24,
+            "is_sector_fund": [False] * 6 + [True] * 6 + [False] * 12,
+            "crsp_obj_cd": ["EDYG"] * 12 + ["EST"] * 6 + ["EDYG"] * 6,
+            "fund_name": ["Diversified Growth"] * 18 + ["Fidelity Select Biotechnology Portfolio"] * 6,
+        })
+        qf = compute_quarterly_fund_flows(monthly)
+        # Do NOT mutate qf["is_sector_fund"] post-hoc: verify compute_quarterly_fund_flows preserved all 3 sector funds!
+        self.assertFalse(bool(qf.loc[qf["fundno"] == 1, "is_sector_fund"].iloc[0]))
+        self.assertTrue(bool(qf.loc[qf["fundno"] == 2, "is_sector_fund"].iloc[0]))
+        self.assertTrue(bool(qf.loc[qf["fundno"] == 3, "is_sector_fund"].iloc[0]))
+        self.assertTrue(bool(qf.loc[qf["fundno"] == 4, "is_sector_fund"].iloc[0]))
+
+        holdings = pd.DataFrame({
+            "fundno": [1, 2, 3, 4],
+            "permno": [10001] * 4,
+            "year": [2020] * 4,
+            "quarter": [1] * 4,
+            "shares": [10.0, 100.0, 100.0, 100.0],
+        })
+        stock_q = pd.DataFrame({
+            "permno": [10001], "year": [2020], "quarter": [2],
+            "prc_lag": [20.0], "dollar_volume": [1000.0], "sic": [7372],
+        })
+        mff = compute_mfflow(qf, holdings, stock_q)
+        # Only Fund 1 (diversified, 10 shares * $20 * -0.15 = -30 / 1000 = -0.03) is eligible!
+        self.assertEqual(int(mff["fire_sale_count"].iloc[0]), 1)
+        self.assertAlmostEqual(float(mff["mfflow"].iloc[0]), -0.03, places=10)
+
+    def test_11_unified_mfflow_instrument_parity_wrds_vs_attach_instrument(self):
+        """Audit Issue #3: aggregate_mfflow_sic4_annual() and attach_instrument() return identical values (2.00 == 2.00)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            # 2 stock-quarters in SIC 7372, each hit by 2 distressed funds (`fire_sale_count = 2`),
+            # while binary 10th-pct `fire_sale` averages 0.50 ([1, 0]). Both functions must yield 2.00!
+            mff = pd.DataFrame({
+                "permno": [101, 102],
+                "sic": [7372, 7372],
+                "year": [2020, 2020],
+                "quarter": [1, 2],
+                "fire_sale_count": [2, 2],
+                "fire_sale": [1, 0],
+                "mfflow_abs": [0.10, 0.30],
+            })
+            mff_csv = os.path.join(tmp, "mff_out.csv")
+            mff.to_csv(mff_csv, index=False)
+
+            agg_wrds = aggregate_mfflow_sic4_annual(mff)
+            sample = pd.DataFrame({"company_id": [1], "industry": ["Tech"], "sic4": ["7372"], "year": [2020], "quarter": [2]})
+            attached_raw = attach_instrument(sample, mff_csv)
+
+            agg_csv = os.path.join(tmp, "mff_pre_agg.csv")
+            agg_wrds.to_csv(agg_csv, index=False)
+            attached_from_agg = attach_instrument(sample, agg_csv)
+
+            self.assertAlmostEqual(float(agg_wrds.loc[0, "avg_mf_sales_number"]), 2.00, places=12)
+            self.assertAlmostEqual(float(attached_raw.loc[0, "avg_mf_sales_number"]), 2.00, places=12)
+            self.assertAlmostEqual(float(attached_from_agg.loc[0, "avg_mf_sales_number"]), 2.00, places=12)
+            self.assertAlmostEqual(
+                float(agg_wrds.loc[0, "log_avg_mf_sales_volume"]),
+                float(attached_raw.loc[0, "log_avg_mf_sales_volume"]),
+                places=12,
+            )
+
+    def test_12_zero_lookahead_lagged_iv_invariance_to_q4_shocks(self):
+        """Audit Issue #4: Adding Q4 shocks of year t leaves strictly lagged Q1/year-t instruments invariant."""
+        sample = pd.DataFrame({
+            "company_id": [1, 2],
+            "industry": ["Tech", "Tech"],
+            "sic4": ["7372", "7372"],
+            "year": [2020, 2020],
+            "quarter": [1, 2],
+        })
+        mf_q1_only = pd.DataFrame({
+            "sic": [7372, 7372],
+            "year": [2019, 2020],
+            "quarter": [4, 1],
+            "fire_sale_count": [3.0, 1.0],
+            "mfflow_abs": [0.25, 0.10],
+        })
+        mf_with_q4 = pd.concat([
+            mf_q1_only,
+            pd.DataFrame({"sic": [7372], "year": [2020], "quarter": [4], "fire_sale_count": [0.0], "mfflow_abs": [0.90]}),
+        ], ignore_index=True)
+
+        s_q1 = attach_instrument(sample, mf_q1_only)
+        s_q1_q4 = attach_instrument(sample, mf_with_q4)
+
+        # Strictly lagged quarterly (`_lag1q`: 2019Q4 -> 2020Q1 = 3.0; 2020Q1 -> 2020Q2 = 1.0) is 100% invariant to 2020Q4!
+        np.testing.assert_allclose(
+            s_q1["avg_mf_sales_number_lag1q"].to_numpy(),
+            s_q1_q4["avg_mf_sales_number_lag1q"].to_numpy(),
+            rtol=0.0, atol=1e-15,
+        )
+        self.assertAlmostEqual(float(s_q1_q4.loc[0, "avg_mf_sales_number_lag1q"]), 3.0, places=12)
+        self.assertAlmostEqual(float(s_q1_q4.loc[1, "avg_mf_sales_number_lag1q"]), 1.0, places=12)
+
+        # Strictly lagged prior-year (`_lag1y`: 2019 -> 2020 = 3.0) is 100% invariant to 2020Q4!
+        np.testing.assert_allclose(
+            s_q1["avg_mf_sales_number_lag1y"].to_numpy(),
+            s_q1_q4["avg_mf_sales_number_lag1y"].to_numpy(),
+            rtol=0.0, atol=1e-15,
+        )
+        self.assertAlmostEqual(float(s_q1_q4.loc[0, "avg_mf_sales_number_lag1y"]), 3.0, places=12)
+
+        # Primary column switching via iv_timing='lag1q' and standalone WRDS helpers also match
+        s_mode_lag1q = attach_instrument(sample, mf_with_q4, iv_timing="lag1q")
+        self.assertAlmostEqual(float(s_mode_lag1q.loc[0, "avg_mf_sales_number"]), 3.0, places=12)
+        self.assertEqual(len(aggregate_mfflow_sic4_prior_year(mf_with_q4)), 2)
+        self.assertEqual(len(aggregate_mfflow_sic4_quarterly_lagged(mf_with_q4, lag_quarters=1)), 3)
+
+    def test_13_empirical_sample_counts_preserved_across_instrument_merge(self):
+        """Audit Issue #5: Sample-selection attrs survive attach_instrument() and never fall back to 129,965."""
+        with tempfile.TemporaryDirectory() as tmp:
+            make_mock(tmp)
+            s = build_sample(f"{tmp}/deals.csv", f"{tmp}/exits.csv")
+            s_iv = attach_instrument(s, f"{tmp}/mfflow.csv", f"{tmp}/xwalk.csv")
+            self.assertIn("table_a2_steps", s_iv.attrs)
+            t1 = compute_summary_stats_table1(s_iv)
+            a2 = t1["TableA2_SampleSteps"]
+            self.assertEqual(int(a2["Number of observations"].iloc[-1]), len(s_iv))
+            self.assertNotIn(129965, set(a2["Number of observations"].astype(int)))
+
+            # Even if attrs are manually stripped, non-synthetic DataFrames must report actual len(df), never 129,965
+            s_stripped = s_iv.copy()
+            s_stripped.attrs = {}
+            a2_stripped = compute_summary_stats_table1(s_stripped)["TableA2_SampleSteps"]
+            self.assertEqual(int(a2_stripped["Number of observations"].iloc[-1]), len(s_stripped))
+            self.assertNotIn(129965, set(a2_stripped["Number of observations"].astype(int)))
+
+    def test_14_loan_spread_sample_prevents_duplicate_facility_observations(self):
+        """Audit Issue #6: Prevent 1 loan becoming 2 rows from duplicate deal_id or multi-deal company_id fallback."""
+        sample_dup_deal = pd.DataFrame({
+            "deal_id": [100, 100, 200],
+            "company_id": [10, 10, 10],
+            "deal_date": pd.to_datetime(["2020-03-01", "2020-03-01", "2021-06-01"]),
+            "deal_type": [1, 1, 1],
+            "industry": ["Tech", "Tech", "Tech"],
+            "year": [2020, 2020, 2021],
+            "quarter": [1, 1, 2],
+            "year_quarter": ["2020Q1", "2020Q1", "2021Q2"],
+            "valuation_sales_multiple": [5.0, 5.0, 6.0],
+            "firm_age_ge_5": [1, 1, 1],
+            "business_status": ["Generating Revenue"] * 3,
+        })
+        # 1. Single loan on duplicated deal_id=100 -> must produce exactly 1 row (not 2),
+        #    while 2 distinct facilities on deal_id=200 must produce 2 rows (total 3, matching 3 facilities!)
+        loans_by_deal = pd.DataFrame({
+            "Facility ID": [1, 2, 3],
+            "Deal ID": [100, 200, 200],
+            "Spread": [450.0, 500.0, 625.0],
+            "Deal Size": [5.0, 4.0, 3.0],
+            "Maturity": [36, 36, 48],
+            "Syndicated": [1, 0, 0],
+        })
+        sp_deal = build_loan_spread_sample(loans_by_deal, sample_dup_deal)
+        self.assertEqual(len(sp_deal), 3)
+
+        # 2. Fallback company_id merge when company 10 has 2 pure-debt deals -> 1 loan must NOT become 2 rows!
+        loans_by_comp = pd.DataFrame({
+            "Company ID": [10],
+            "Spread": [475.0],
+            "Deal Size": [5.0],
+            "Maturity": [36],
+            "Syndicated": [0],
+        })
+        sp_comp = build_loan_spread_sample(loans_by_comp, sample_dup_deal.drop(columns=["deal_id"]))
+        self.assertEqual(len(sp_comp), 1)
+
+    def test_15_requirements_tabulate_and_dependency_free_gfm_table(self):
+        """Audit Issue #8: requirements.txt declares tabulate and _df_to_gfm_markdown has zero tabulate dependency."""
+        req_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "requirements.txt")
+        with open(req_path, "r", encoding="utf-8") as f:
+            req_txt = f.read().lower()
+        self.assertIn("tabulate", req_txt)
+
+        df_demo = pd.DataFrame({"Step": [1, 2], "Data steps": ["Raw", "Final"], "Number of observations": [1200, 950]})
+        md = _df_to_gfm_markdown(df_demo)
+        self.assertIn("| 1 | Raw | 1,200 |", md)
+        self.assertIn("| 2 | Final | 950 |", md)
+
+    def test_16_sic_code_normalization_floats_leading_zeros_and_labels(self):
+        """Audit Issue #10: Normalize float/3-digit/padded/labeled SIC codes so matching SICs are never rejected."""
+        raw_sics = pd.Series([737, 737.0, "737", "0737", 7372.0, " 7372.0 ", "7372 - Prepackaged Software", "Tech", np.nan])
+        normed = normalize_sic4(raw_sics)
+        self.assertEqual(list(normed.iloc[:7]), ["0737", "0737", "0737", "0737", "7372", "7372", "7372"])
+        self.assertTrue(pd.isna(normed.iloc[7]))
+        self.assertTrue(pd.isna(normed.iloc[8]))
+
+        sample = pd.DataFrame({
+            "company_id": [1, 2, 3],
+            "industry": ["AgTech", "Software", "Software"],
+            "sic4": [737.0, "7372.0", " 7372 - Software "],
+            "year": [2020, 2020, 2020],
+            "quarter": [2, 2, 3],
+        })
+        mf = pd.DataFrame({
+            "sic": [737, 7372],
+            "year": [2020, 2020],
+            "quarter": [1, 1],
+            "fire_sale_count": [1.5, 4.0],
+            "mfflow_abs": [0.12, 0.25],
+        })
+        merged = attach_instrument(sample, mf, sic_to_sector_path=None)
+        self.assertAlmostEqual(float(merged.loc[0, "avg_mf_sales_number"]), 1.5, places=12)
+        self.assertAlmostEqual(float(merged.loc[1, "avg_mf_sales_number"]), 4.0, places=12)
+        self.assertAlmostEqual(float(merged.loc[2, "avg_mf_sales_number"]), 4.0, places=12)
+
+    def test_17_missing_optional_columns_no_attribute_error(self):
+        """Audit Issue #11: Omitting 'Debt Raised in Round' and other optional columns raises no AttributeError."""
+        deals_minimal = pd.DataFrame({
+            "Deal ID": [1, 2, 3],
+            "Company ID": [10, 10, 10],
+            "Deal Date": ["2020-04-10", "2020-05-15", "2020-06-20"],
+            "Deal Type": ["Seed Round", "Early Stage VC", "Debt - General"],
+            "Deal Size": [2.0, 8.0, 3.0],
+            "Primary Industry Sector": ["Tech"] * 3,
+            "Year Founded": [2017, 2017, 2017],
+        })
+        exits = pd.DataFrame({
+            "Deal Date": ["2020-02-01"] * 12,
+            "Primary Industry Sector": ["Tech"] * 12,
+            "Post Valuation": [60.0] * 12,
+            "Revenue": [10.0] * 12,
+        })
+        s = build_sample(deals_minimal, exits)
+        self.assertEqual(len(s), 3)
+        self.assertEqual(int(s["debt_round"].sum()), 1)
+
+    def test_18_fetch_form_d_writes_valid_non_empty_zip_archives(self):
+        """Audit Issue #12: fetch_form_d() writes valid non-empty ZIP files rather than 0-byte markers."""
+        with tempfile.TemporaryDirectory() as tmp:
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+                zf.writestr("OFFERING.TSV", "ACCESSIONNUMBER\tTOTALOFFERINGAMOUNT\n0001\t5000000\n")
+                zf.writestr("FORMDSUBMISSION.TSV", "ACCESSIONNUMBER\tSUBMISSIONTYPE\n0001\tD\n")
+            valid_zip_bytes = buf.getvalue()
+            index_html = '<a href="/files/2022q1_d.zip">2022 Q1</a>'.encode("utf-8")
+
+            def fake_get(url, email, retries=3):
+                return valid_zip_bytes if url.endswith(".zip") else index_html
+
+            with mock.patch.object(fetch_public_data, "RAW", fetch_public_data.Path(tmp)), \
+                 mock.patch.object(fetch_public_data, "_get", side_effect=fake_get):
+                fetch_public_data.fetch_form_d("audit@university.edu", start=2022, end=2022)
+
+            saved_zip = os.path.join(tmp, "form_d", "2022q1_d.zip")
+            self.assertTrue(os.path.isfile(saved_zip))
+            self.assertGreater(os.path.getsize(saved_zip), 0)
+            self.assertTrue(zipfile.is_zipfile(saved_zip))
 
 
 if __name__ == "__main__":

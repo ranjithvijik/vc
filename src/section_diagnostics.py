@@ -14,6 +14,19 @@ import pandas as pd
 from scipy import stats
 
 
+def _fnum(val: Any, spec: str = ".4f", suffix: str = "", na: str = "N/A") -> str:
+    """Format finite numbers cleanly, returning `na` instead of 'nan' / '+nan' when missing."""
+    if val is None:
+        return na
+    try:
+        fval = float(val)
+    except (TypeError, ValueError):
+        return na
+    if not np.isfinite(fval):
+        return na
+    return format(fval, spec) + suffix
+
+
 def compute_section_diagnostics(
     df: pd.DataFrame,
     spread_df: Optional[pd.DataFrame],
@@ -140,6 +153,25 @@ def compute_section_diagnostics(
             abs(sec4_1_2["inst1_ss_round_coef"]) > abs(b_c2)
             and abs(sec4_1_2.get("inst2_ss_round_coef", sec4_1_2["inst1_ss_round_coef"])) > abs(b_c2)
         )
+        if "lagged_iv_robustness" in iv_res and iv_res["lagged_iv_robustness"]:
+            lag_summary: Dict[str, Any] = {}
+            for tag, spec_d in iv_res["lagged_iv_robustness"].items():
+                fs_l = spec_d["first_stage"]
+                ss_r_l = spec_d["second_stage_debt_round"]
+                ss_q_l = spec_d["second_stage_debt_ratio"]
+                icol = spec_d["instrument_col"]
+                lag_summary[tag] = {
+                    "instrument_col": icol,
+                    "fe_vars": list(spec_d["fe_vars"]),
+                    "nobs": int(ss_r_l.nobs),
+                    "fs_coef": float(fs_l.params[icol]),
+                    "fs_f": float(spec_d["first_stage_f"]),
+                    "ss_round_coef": float(ss_r_l.params["valuation_sales_multiple"]),
+                    "ss_round_pval": float(ss_r_l.pvalues["valuation_sales_multiple"]),
+                    "ss_ratio_coef": float(ss_q_l.params["valuation_sales_multiple"]),
+                    "ss_ratio_pval": float(ss_q_l.pvalues["valuation_sales_multiple"]),
+                }
+            sec4_1_2["lagged_iv_specs"] = lag_summary
 
     # --- Section 4.2: Bargaining Power (Firm, Founder, VC Supply, Regulations, Regimes, VC Stake; pp. 15-18) ---
     m4_1 = t4_res["Table4_Col1_DebtRound_EquityInteraction"]
@@ -304,8 +336,16 @@ def compute_section_diagnostics(
         if not (float(m.params[v_col]) < 0.0 and float(m.pvalues[v_col]) < 0.05):
             t10_all_neg_sig = False
 
+    ev_avail = bool(
+        getattr(
+            t10_res.get("PanelB_Col1_DebtRound_NoControls"),
+            "enterprise_value_available",
+            df.attrs.get("enterprise_value_available", True),
+        )
+    )
     sec4_5 = {
         "all_16_negative_sig": t10_all_neg_sig,
+        "enterprise_value_available": ev_avail,
         "panel_c_n_revenue": int(t10_res["PanelC_Col1_DebtRound_LogRevenue"].nobs),
         "panel_c_n_prior_val": int(t10_res["PanelC_Col2_DebtRound_LogPriorVal"].nobs),
         "panel_d_n_no_2020": int(t10_res["PanelD_Col2_DebtRound_Controls"].nobs),
@@ -354,76 +394,91 @@ def format_section_diagnostics_markdown(diag: Dict[str, Any]) -> str:
     lines.append("|---|---|---|")
     lines.append(
         f"| **H1 (Market-Timing)** | Higher industry valuations increase equity vs. debt likelihood ($\\beta < 0$) | "
-        f"{'Supported' if s2['H1_market_timing_supported'] else 'Check'} ($\\hat{{\\beta}}_{{\\text{{OLS}}}} = {s411['beta_col2_debt_round']:.4f}, p = {s411['pval_col2_debt_round']:.4f}$) |"
+        f"{'Supported' if s2['H1_market_timing_supported'] else 'Check'} ($\\hat{{\\beta}}_{{\\text{{OLS}}}} = {_fnum(s411.get('beta_col2_debt_round'), '.4f')}, p = {_fnum(s411.get('pval_col2_debt_round'), '.4f')}$) |"
     )
+    s96_val = s42.get("table7_implied_slope_1996_2005_round")
+    s96_disp = f"1996–2005 slope $= {_fnum(s96_val, '+.4f')}$" if (s96_val is not None and np.isfinite(float(s96_val))) else "1996–2005 slope: N/A (no pre-2006 deals in sample)"
     lines.append(
         f"| **H2 (VC-Demand)** | Higher valuations increase debt likelihood due to VC low-entry-price preference ($\\beta > 0$) | "
         f"{'Rejected overall; holds in 1996–2005 high-VC-power era' if s2['H2_vc_demand_rejected_overall_holds_early_era'] else 'Check'} "
-        f"(1996–2005 slope $= {s42['table7_implied_slope_1996_2005_round']:+.4f}$) |"
+        f"({s96_disp}) |"
     )
+    vc_zc_disp = _fnum(s42.get("table7_vc_ownership_zero_crossing_round"), ".2f")
     lines.append(
         f"| **H3 (Bargaining Power)** | Founder bargaining power strengthens market timing; VC power dampens it | "
-        f"{'Supported' if s2['H3_bargaining_power_supported'] else 'Check'} (VC stake zero-crossing $\\approx {s42['table7_vc_ownership_zero_crossing_round']:.2f}$) |"
+        f"{'Supported' if s2['H3_bargaining_power_supported'] else 'Check'} (VC stake zero-crossing: `{vc_zc_disp}`) |"
     )
     lines.append(
         f"| **H4 (Outsider Rounds)** | Positive valuation–equity relation is stronger for outsider than insider equity rounds | "
-        f"{'Supported' if s2['H4_outsider_round_supported'] else 'Check'} (Insider vs. Outsider MProbit $= {s43['coef_insider_equity']:.4f}$) |"
+        f"{'Supported' if s2['H4_outsider_round_supported'] else 'Check'} (Insider vs. Outsider MProbit $= {_fnum(s43.get('coef_insider_equity'), '.4f')}$) |"
     )
 
     lines.append("\n### Section 3: Sample Composition & Summary Diagnostics")
     lines.append(
-        f"- **Deal Mix (`N = {s3['total_obs']:,}`):** `{s3['pure_debt_obs']:,}` pure debt (`{s3['pure_debt_pct']:.1f}%`, paper: `7.3%`), "
-        f"`{s3['hybrid_obs']:,}` hybrid (`{s3['hybrid_pct']:.1f}%`, paper: `6.5%`), and `{s3['pure_equity_obs']:,}` pure equity "
-        f"(`{s3['pure_equity_pct']:.1f}%`, paper: `86.2%`); combined debt rounds = `{s3['combined_debt_obs']:,}` (`{s3['combined_debt_pct']:.2f}%`, paper: `13.81%`)."
+        f"- **Deal Mix (`N = {int(s3.get('total_obs') or 0):,}`):** `{int(s3.get('pure_debt_obs') or 0):,}` pure debt (`{_fnum(s3.get('pure_debt_pct'), '.1f', '%')}`, paper: `7.3%`), "
+        f"`{int(s3.get('hybrid_obs') or 0):,}` hybrid (`{_fnum(s3.get('hybrid_pct'), '.1f', '%')}`, paper: `6.5%`), and `{int(s3.get('pure_equity_obs') or 0):,}` pure equity "
+        f"(`{_fnum(s3.get('pure_equity_pct'), '.1f', '%')}`, paper: `86.2%`); combined debt rounds = `{int(s3.get('combined_debt_obs') or 0):,}` (`{_fnum(s3.get('combined_debt_pct'), '.2f', '%')}`, paper: `13.81%`)."
     )
     lines.append(
-        f"- **Valuation Distribution & Controls:** Right-skewed `Valuation sales multiple` (mean `{s3['val_mean']:.3f}` > median `{s3['val_median']:.3f}`, SD `{s3['val_sd']:.3f}`; "
-        f"paper: `4.828`, `3.729`, `3.759`), prior-deal equity mean `${s3['prior_equity_mean_millions']:.3f}M` (paper: `$5.952M`), "
-        f"`{s3['generating_revenue_pct']:.1f}%` generating revenue (paper: `73.8%`), `{s3['firm_age_ge_5_pct']:.1f}%` age $\\ge 5$ (paper: `42.2%`)."
+        f"- **Valuation Distribution & Controls:** Right-skewed `Valuation sales multiple` (mean `{_fnum(s3.get('val_mean'), '.3f')}` > median `{_fnum(s3.get('val_median'), '.3f')}`, SD `{_fnum(s3.get('val_sd'), '.3f')}`; "
+        f"paper: `4.828`, `3.729`, `3.759`), prior-deal equity mean `${_fnum(s3.get('prior_equity_mean_millions'), '.3f')}M` (paper: `$5.952M`), "
+        f"`{_fnum(s3.get('generating_revenue_pct'), '.1f', '%')}` generating revenue (paper: `73.8%`), `{_fnum(s3.get('firm_age_ge_5_pct'), '.1f', '%')}` age $\\ge 5$ (paper: `42.2%`)."
     )
     lines.append(
-        f"- **2020 COVID/PPP Peak:** `{s3['year_2020_obs']:,}` deals in 2020 with `{s3['year_2020_debt_round_pct']:.2f}%` debt rounds "
+        f"- **2020 COVID/PPP Peak:** `{int(s3.get('year_2020_obs') or 0):,}` deals in 2020 with `{_fnum(s3.get('year_2020_debt_round_pct'), '.2f', '%')}` debt rounds "
         f"(paper: `12,661` deals, `37.86%`)."
     )
 
     lines.append("\n### Section 4.1: Baseline Economic Magnitudes (4.1.1) & 2SLS Identification (4.1.2)")
     lines.append(
-        f"- **1-SD Valuation Increase (`+{s3['val_sd']:.3f}`):** Changes `Debt round` propensity by **`{s411['one_sd_debt_round_pp']:.2f}` percentage points** "
-        f"(`{s411['one_sd_debt_round_rel_pct']:.1f}%` relative to sample mean; paper: `-0.49 pp` / `-3.5%`) and `Debt ratio` by "
-        f"**`{s411['one_sd_debt_ratio_pp']:.2f}` percentage points** (`{s411['one_sd_debt_ratio_rel_pct']:.1f}%` relative; paper: `-0.38 pp` / `-3.4%`)."
+        f"- **1-SD Valuation Increase (`+{_fnum(s3.get('val_sd'), '.3f')}`):** Changes `Debt round` propensity by **`{_fnum(s411.get('one_sd_debt_round_pp'), '.2f')}` percentage points** "
+        f"(`{_fnum(s411.get('one_sd_debt_round_rel_pct'), '.1f', '%')}` relative to sample mean; paper: `-0.49 pp` / `-3.5%`) and `Debt ratio` by "
+        f"**`{_fnum(s411.get('one_sd_debt_ratio_pp'), '.2f')}` percentage points** (`{_fnum(s411.get('one_sd_debt_ratio_rel_pct'), '.1f', '%')}` relative; paper: `-0.38 pp` / `-3.4%`)."
     )
     lines.append(
-        f"- **Footnote 1 Binary Probit Equivalence:** Probit latent slope `= {s411['footnote1_probit_col2_coef']:.4f}` implies an Average Marginal Effect "
-        f"of **`{s411['footnote1_probit_col2_ame']:.4f}`**, matching OLS LPM (`{s411['beta_col2_debt_round']:.4f}`)."
+        f"- **Footnote 1 Binary Probit Equivalence:** Probit latent slope `= {_fnum(s411.get('footnote1_probit_col2_coef'), '.4f')}` implies an Average Marginal Effect "
+        f"of **`{_fnum(s411.get('footnote1_probit_col2_ame'), '.4f')}`**, matching OLS LPM (`{_fnum(s411.get('beta_col2_debt_round'), '.4f')}`)."
     )
     if s412:
         lines.append(
-            f"- **2SLS Mutual-Fund Forced Sales:** First-stage $F = {s412['inst1_fs_f']:.2f}$ (`Average MF sales number`, slope `{s412['inst1_fs_coef']:.4f}`; paper: `-0.1468`, $F = 717.71$) "
-            f"and $F = {s412.get('inst2_fs_f', np.nan):.2f}$ (`Log(Average MF sales volume)`, slope `{s412.get('inst2_fs_coef', np.nan):.4f}`; paper: `-0.5177`, $F = 129.29$). "
-            f"Second-stage `Debt round` estimates (`{s412['inst1_ss_round_coef']:.4f}` and `{s412.get('inst2_ss_round_coef', np.nan):.4f}`) exceed OLS in magnitude, "
+            f"- **2SLS Mutual-Fund Forced Sales:** First-stage $F = {_fnum(s412.get('inst1_fs_f'), '.2f')}$ (`Average MF sales number`, slope `{_fnum(s412.get('inst1_fs_coef'), '.4f')}`; paper: `-0.1468`, $F = 717.71$) "
+            f"and $F = {_fnum(s412.get('inst2_fs_f'), '.2f')}$ (`Log(Average MF sales volume)`, slope `{_fnum(s412.get('inst2_fs_coef'), '.4f')}`; paper: `-0.5177`, $F = 129.29$). "
+            f"Second-stage `Debt round` estimates (`{_fnum(s412.get('inst1_ss_round_coef'), '.4f')}` and `{_fnum(s412.get('inst2_ss_round_coef'), '.4f')}`) exceed OLS in magnitude, "
             f"confirming upward omitted-variable bias from unobserved industry growth shocks."
         )
+        if "lagged_iv_specs" in s412 and s412["lagged_iv_specs"]:
+            lag_parts = []
+            for ltag, lsd in s412["lagged_iv_specs"].items():
+                lag_parts.append(
+                    f"`{ltag}` ($N = {lsd['nobs']:,}$, FS $F = {_fnum(lsd.get('fs_f'), '.2f')}$, 2SLS `Debt round` $= {_fnum(lsd.get('ss_round_coef'), '.4f')}$)"
+                )
+            lines.append(f"- **Zero-Lookahead Strictly Lagged IV Robustness:** {'; '.join(lag_parts)}.")
 
     lines.append("\n### Sections 4.2–4.5: Bargaining Regimes, Syndicate Choice, Spreads & Robustness")
     lines.append(
-        f"- **Section 4.2 Historical Regime Slopes (Table 7):** Implied `Debt round` valuation effect shifts from **`{s42['table7_implied_slope_1996_2005_round']:+.4f}`** in 1996–2005 "
-        f"(paper: `+0.0019`) to **`{s42['table7_implied_slope_2006_2015_round']:+.4f}`** in 2006–2015 (paper: `+0.0005`) and **`{s42['table7_implied_slope_2016_2023_round']:+.4f}`** "
-        f"in 2016–2023 (paper: `-0.0020`). Market timing vanishes when prior-year industry VC seed stake reaches **`{s42['table7_vc_ownership_zero_crossing_round']:.2f}`** (paper: `~0.34`)."
+        f"- **Section 4.2 Historical Regime Slopes (Table 7):** Implied `Debt round` valuation effect shifts from **`{_fnum(s42.get('table7_implied_slope_1996_2005_round'), '+.4f', na='N/A [no 1996–2005 obs]')}`** in 1996–2005 "
+        f"(paper: `+0.0019`) to **`{_fnum(s42.get('table7_implied_slope_2006_2015_round'), '+.4f')}`** in 2006–2015 (paper: `+0.0005`) and **`{_fnum(s42.get('table7_implied_slope_2016_2023_round'), '+.4f')}`** "
+        f"in 2016–2023 (paper: `-0.0020`). Market timing vanishes when prior-year industry VC seed stake reaches **`{_fnum(s42.get('table7_vc_ownership_zero_crossing_round'), '.2f')}`** (paper: `~0.34`)."
     )
     lines.append(
         f"- **Section 4.3 Monotonic Multinomial Choice (Table 8 & Table A.3):** Valuation coefficients decrease monotonically across "
-        f"Pure Debt (`{s43['coef_pure_debt']:.4f}`) < Hybrid (`{s43['coef_hybrid']:.4f}`) < Insider Equity (`{s43['coef_insider_equity']:.4f}`) < Outsider Equity (`0`), "
-        f"with Pure Debt vs. Insider Equity Wald $z = {s43['wald_diff_pure_vs_insider_z']:.2f}$ ($p = {s43['wald_diff_pure_vs_insider_p']:.4f}$)."
+        f"Pure Debt (`{_fnum(s43.get('coef_pure_debt'), '.4f')}`) < Hybrid (`{_fnum(s43.get('coef_hybrid'), '.4f')}`) < Insider Equity (`{_fnum(s43.get('coef_insider_equity'), '.4f')}`) < Outsider Equity (`0`), "
+        f"with Pure Debt vs. Insider Equity Wald $z = {_fnum(s43.get('wald_diff_pure_vs_insider_z'), '.2f')}$ ($p = {_fnum(s43.get('wald_diff_pure_vs_insider_p'), '.4f')}$)."
     )
     if s44:
         lines.append(
-            f"- **Section 4.4 Credit Spreads (Table 9):** Across `{s44['n_facilities_col1']:,}` facilities in `{s44['n_unique_deals_col1']:,}` deals "
-            f"(`{s44['n_facilities_col2']:,}` with full loan controls), a 1-SD higher industry valuation compresses spreads by **`{abs(s44['one_sd_spread_pct_change_col2']):.2f}%`** "
-            f"(Adj $R^2 = {s44['adj_r2_col1']:.3f}$ in Col 1, `{s44['adj_r2_col2']:.3f}` in Col 2; paper: `0.477`, `0.536`)."
+            f"- **Section 4.4 Credit Spreads (Table 9):** Across `{int(s44.get('n_facilities_col1') or 0):,}` facilities in `{int(s44.get('n_unique_deals_col1') or 0):,}` deals "
+            f"(`{int(s44.get('n_facilities_col2') or 0):,}` with full loan controls), a 1-SD higher industry valuation compresses spreads by **`{_fnum(abs(float(s44.get('one_sd_spread_pct_change_col2') or 0.0)), '.2f', '%')}`** "
+            f"(Adj $R^2 = {_fnum(s44.get('adj_r2_col1'), '.3f')}$ in Col 1, `{_fnum(s44.get('adj_r2_col2'), '.3f')}` in Col 2; paper: `0.477`, `0.536`)."
         )
+    ev_flag_note = (
+        ""
+        if s45.get("enterprise_value_available", True)
+        else " **[DATA FLAG: Enterprise Value absent in input dataset — Panel B flagged as Value/Sales fallback proxy.]**"
+    )
     lines.append(
-        f"- **Section 4.5 Robustness (Table 10):** All 16 specifications negative and significant (`p < 0.05`); excluding 2020 (`N = {s45['panel_d_n_no_2020']:,}`) "
-        f"reduces Col (2) Adjusted $R^2$ from `{s411['adj_r2_col2']:.3f}` to `{s45['panel_d_adj_r2_col2']:.3f}` (paper: `0.130` to `0.022`)."
+        f"- **Section 4.5 Robustness (Table 10):** All 16 specifications negative and significant (`p < 0.05`); excluding 2020 (`N = {int(s45.get('panel_d_n_no_2020') or 0):,}`) "
+        f"reduces Col (2) Adjusted $R^2$ from `{_fnum(s411.get('adj_r2_col2'), '.3f')}` to `{_fnum(s45.get('panel_d_adj_r2_col2'), '.3f')}` (paper: `0.130` to `0.022`).{ev_flag_note}"
     )
 
     return "\n".join(lines)

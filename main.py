@@ -89,6 +89,25 @@ class TeeLogger:
         return self.buffer.getvalue()
 
 
+def _df_to_gfm_markdown(df: pd.DataFrame) -> str:
+    """Dependency-free GitHub-Flavored Markdown table formatter (does not require optional `tabulate`)."""
+    cols = [str(c) for c in df.columns]
+    align = ["---:" if pd.api.types.is_numeric_dtype(df[c]) else "---" for c in df.columns]
+    lines = ["| " + " | ".join(cols) + " |", "|" + "|".join(align) + "|"]
+    for _, row in df.iterrows():
+        cells = []
+        for c in df.columns:
+            val = row[c]
+            if isinstance(val, (int, np.integer)):
+                cells.append(f"{int(val):,}")
+            elif isinstance(val, (float, np.floating)):
+                cells.append("N/A" if not np.isfinite(float(val)) else (f"{int(val):,}" if float(val).is_integer() else f"{float(val):.4f}"))
+            else:
+                cells.append(str(val))
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
 def _format_mprobit_markdown(mn_res: Dict[str, Any], row_labels: List[tuple]) -> str:
     cols = list(mn_res["params"].columns)
     md = ["| Variable | " + " | ".join(cols) + " |"]
@@ -151,6 +170,7 @@ def run_pipeline(
     loans_path: Optional[str] = None,
     output_dir: Optional[str] = None,
     config: Optional[VCReplicationConfig] = None,
+    iv_timing: str = "annual",
 ) -> Dict[str, Any]:
     cfg = (config or VCReplicationConfig(n_obs=n_obs, seed=seed)).validate(allow_subsample_in_replicate=True)
     n_obs = cfg.n_obs
@@ -195,7 +215,12 @@ def run_pipeline(
                 vc_supply_path=vc_supply_path,
             )
             if mfflow_path is not None:
-                df = attach_instrument(df, mfflow_path=mfflow_path, sic_to_sector_path=sic_xwalk_path)
+                df = attach_instrument(
+                    df,
+                    mfflow_path=mfflow_path,
+                    sic_to_sector_path=sic_xwalk_path,
+                    iv_timing=iv_timing,
+                )
             spread_df = build_loan_spread_sample(loans_path, df) if loans_path is not None else None
             data_mode_note = f"Empirical PitchBook/WRDS dataset loaded from {deals_path} (N = {len(df):,})."
 
@@ -470,6 +495,8 @@ def run_pipeline(
         # --- Table 10: Robustness Suite (16 regressions across Panels A, B, C, D) ---
         print("\n[10/10] Estimating Table 10: Full 16-Column Robustness Suite (Panels A-D) & Generating Figures...")
         rob_est = RobustnessSuite(df)
+        if not rob_est.ev_available:
+            print("  [Data Availability Flag] 'Enterprise Value' absent in input dataset: Table 10 Panel B flagged as Value/Sales fallback proxy.")
         t10_res = rob_est.run_all_robustness_table10()
         t10_specs = [
             ("PanelA_Col1_DebtRound_NoControls", "value_sales_multiple_all", PaperCoefficients.TABLE_10A_COL1_ROUND_NO_CTRL),
@@ -491,9 +518,14 @@ def run_pipeline(
         ]
         for key, var_name, pb in t10_specs:
             m = t10_res[key]
-            _record_benchmark(benchmarks, "Table 10", key, var_name, pb, m.params[var_name], m.bse[var_name], m.pvalues[var_name], int(m.nobs))
+            spec_lbl = (
+                f"{key} [EV unavailable: fallback]"
+                if (key.startswith("PanelB_") and not rob_est.ev_available)
+                else key
+            )
+            _record_benchmark(benchmarks, "Table 10", spec_lbl, var_name, pb, m.params[var_name], m.bse[var_name], m.pvalues[var_name], int(m.nobs))
             print(
-                f"  {key:<36} {var_name:<31} = {m.params[var_name]:.4f}{_stars(m.pvalues[var_name]):<3} "
+                f"  {spec_lbl:<36} {var_name:<31} = {m.params[var_name]:.4f}{_stars(m.pvalues[var_name]):<3} "
                 f"(SE {m.bse[var_name]:.4f}, N = {int(m.nobs):,}) | Paper: {pb:.4f}"
             )
 
@@ -701,7 +733,7 @@ def _build_full_markdown_report(
 
     # Table A.2
     sections.append("## Table A.2: Sample Construction Waterfall\n")
-    sections.append(table_a2.to_markdown(index=False) if hasattr(table_a2, "to_markdown") else table_a2.to_string(index=False))
+    sections.append(_df_to_gfm_markdown(table_a2))
 
     # Table 1 Panel A & B
     sections.append("\n## Table 1: Summary Statistics")
@@ -772,6 +804,24 @@ def _build_full_markdown_report(
                 ("First-stage F-statistic", f_row),
             ],
         ))
+        if "lagged_iv_robustness" in iv_res and iv_res["lagged_iv_robustness"]:
+            sections.append("\n### Table 3B: Zero-Lookahead Strictly Lagged 2SLS Robustness (Prior-Year $t-1$ & Prior-Quarter $q-1$)\n")
+            lag_rows_md = [
+                "| Lagged IV Specification | Instrument | Fixed Effects | $N$ | 1st Stage Slope | 1st Stage $F$ | 2SLS Debt Round | 2SLS Debt Ratio |",
+                "|---|---|---|---:|---:|---:|---:|---:|",
+            ]
+            for ltag, lsd in iv_res["lagged_iv_robustness"].items():
+                icol = lsd["instrument_col"]
+                fs_m = lsd["first_stage"]
+                ssr_m = lsd["second_stage_debt_round"]
+                ssq_m = lsd["second_stage_debt_ratio"]
+                lag_rows_md.append(
+                    f"| `{ltag}` | `{icol}` | `{', '.join(lsd['fe_vars'])}` | {int(ssr_m.nobs):,} | "
+                    f"{fs_m.params[icol]:.4f}{_stars(fs_m.pvalues[icol])} | {lsd['first_stage_f']:.2f} | "
+                    f"{ssr_m.params['valuation_sales_multiple']:.4f}{_stars(ssr_m.pvalues['valuation_sales_multiple'])} | "
+                    f"{ssq_m.params['valuation_sales_multiple']:.4f}{_stars(ssq_m.pvalues['valuation_sales_multiple'])} |"
+                )
+            sections.append("\n".join(lag_rows_md))
 
     # Table 4
     sections.append("\n## Table 4: Firms' Bargaining Power and the Valuation–Debt Financing Relation\n")
@@ -947,6 +997,11 @@ def _build_full_markdown_report(
         extra_footer=[("Control variables", ["No", "Yes", "No", "Yes"]), ("Quarter-Year FE", ["Yes"] * 4), ("Industry FE", ["Yes"] * 4)],
     ))
     sections.append("\n### Panel B. Alternative Proxy: Enterprise Value Sales Multiples\n")
+    if not section_diag.get("section_4_5_robustness", {}).get("enterprise_value_available", True):
+        sections.append(
+            "> **Data Availability Flag:** `Enterprise Value` was absent or empty in the input exports; "
+            "Panel B specifications below use the `Value sales multiple (all)` fallback proxy and are flagged as unavailable for distinct EV/Sales inference.\n"
+        )
     sections.append(format_multicolumn_markdown(
         models=[
             ("(1) Debt round", t10_res["PanelB_Col1_DebtRound_NoControls"]),
@@ -1011,6 +1066,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument("--founders", type=str, default=None, help="Optional Crunchbase/PitchBook founders CSV/XLSX")
     ap.add_argument("--vc-supply", type=str, default=None, help="Optional annual VC supply CSV")
     ap.add_argument("--mfflow", type=str, default=None, help="Optional WRDS MFFlow CSV")
+    ap.add_argument("--iv-timing", choices=["annual", "lag1y", "lag1q", "quarterly"], default="annual", help="Primary IV timing for empirical MFFlow ('annual' paper baseline, 'lag1y' prior-year, 'lag1q' strictly lagged quarter)")
     ap.add_argument("--sic-xwalk", type=str, default=None, help="Optional SIC-to-PitchBook sector crosswalk CSV")
     ap.add_argument("--loans", type=str, default=None, help="Optional facility-level loans CSV/XLSX for Table 9")
     return ap
@@ -1052,6 +1108,7 @@ def main(argv: Optional[List[str]] = None) -> Dict[str, Any]:
         loans_path=args.loans,
         output_dir=args.output_dir,
         config=cfg,
+        iv_timing=args.iv_timing,
     )
 
 
