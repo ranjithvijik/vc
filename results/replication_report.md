@@ -4,7 +4,7 @@
 
 **Data Mode:** Calibrated synthetic microdata (N = 129,965, seed = 42, mode = replicate). Validates every econometric specification, fixed-effect structure, and inference routine.  
 
-**Validation Summary:** 71/71 (100.0%) key parameters match published signs across Tables 2–10 and Appendix Table A.3 (runtime: 106.5s).
+**Validation Summary:** 71/71 (100.0%) key parameters match published signs across Tables 2–10 and Appendix Table A.3 (runtime: 152.0s).
 
 
 ## Section-by-Section Replication & Hypothesis Audit
@@ -14,7 +14,7 @@
 |---|---|---|
 | **H1 (Market-Timing)** | Higher industry valuations increase equity vs. debt likelihood ($\beta < 0$) | Supported ($\hat{\beta}_{\text{OLS}} = -0.0018, p = 0.0114$) |
 | **H2 (VC-Demand)** | Higher valuations increase debt likelihood due to VC low-entry-price preference ($\beta > 0$) | Rejected overall; holds in 1996–2005 high-VC-power era (1996–2005 slope $= +0.0025$) |
-| **H3 (Bargaining Power)** | Founder bargaining power strengthens market timing; VC power dampens it | Supported (VC stake zero-crossing $\approx 0.33$) |
+| **H3 (Bargaining Power)** | Founder bargaining power strengthens market timing; VC power dampens it | Supported (VC stake zero-crossing: `0.33`) |
 | **H4 (Outsider Rounds)** | Positive valuation–equity relation is stronger for outsider than insider equity rounds | Supported (Insider vs. Outsider MProbit $= -0.0081$) |
 
 ### Section 3: Sample Composition & Summary Diagnostics
@@ -36,15 +36,15 @@
 ## Table A.2: Sample Construction Waterfall
 
 
-|   Step | Data steps                                                                           |   Number of observations |
-|-------:|:-------------------------------------------------------------------------------------|-------------------------:|
-|      1 | All VC-classified equity deals (10,386 hybrid; 148,377 pure equity; founded >= 1995) |                   158763 |
-|      2 | All debt deals to borrowers founded in 1995 or later                                 |                    68557 |
-|      3 | Combine equity, hybrid, and debt deals collected above                               |                   227320 |
-|      4 | Restrict to VC-backed startups                                                       |                   171444 |
-|      5 | Keep financing rounds between 1996 and 2023                                          |                   163758 |
-|      6 | Drop missing information (9,492 pure debt; 112,017 pure equity; 8,456 hybrid)        |                   129965 |
-|      7 | Combine pure debt and hybrid into 17,948 debt deals vs 112,017 equity deals          |                   129965 |
+| Step | Data steps | Number of observations |
+|---:|---|---:|
+| 1 | All VC-classified equity deals (10,386 hybrid; 148,377 pure equity; founded >= 1995) | 158,763 |
+| 2 | All debt deals to borrowers founded in 1995 or later | 68,557 |
+| 3 | Combine equity, hybrid, and debt deals collected above | 227,320 |
+| 4 | Restrict to VC-backed startups | 171,444 |
+| 5 | Keep financing rounds between 1996 and 2023 | 163,758 |
+| 6 | Drop missing information (9,492 pure debt; 112,017 pure equity; 8,456 hybrid) | 129,965 |
+| 7 | Combine pure debt and hybrid into 17,948 debt deals vs 112,017 equity deals | 129,965 |
 
 
 ## Table 1: Summary Statistics

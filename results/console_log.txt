@@ -125,7 +125,7 @@ Extensions Figure 4 saved to /Users/ranjith/Downloads/vc/results/figure4_structu
 [12/12] Stamping SHA-256 Provenance, Compiling Journal PDF & Exporting Interactive HTML Simulator...
   -> Compiled PDF report (latex, 11 pages): /Users/ranjith/Downloads/vc/results/VC_Valuation_Financing_Replication_Report.pdf
   -> Exported standalone HTML5/SVG simulator: /Users/ranjith/Downloads/vc/results/vc_financing_simulator.html
-  -> Verified cross-artifact SHA-256 provenance (b3c575cc70033e0f..., git=archive_no_git).
+  -> Verified cross-artifact SHA-256 provenance (f76ff41ba5c113ac..., git=clean_checkout).
 
 -> Benchmark audit saved to /Users/ranjith/Downloads/vc/results/benchmark_comparison.csv (71/71 directional matches, 100.0%)
--> Full pipeline completed in 106.5s. Writing publication tables to /Users/ranjith/Downloads/vc/results/replication_report.md...
+-> Full pipeline completed in 152.0s. Writing publication tables to /Users/ranjith/Downloads/vc/results/replication_report.md...
