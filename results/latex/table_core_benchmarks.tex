@@ -1,0 +1,68 @@
+\begin{table}[H]
+\centering
+\caption{Side-by-Side Econometric Audit: Tables 2--9 and Appendix Table A.3}
+\label{tab:core_benchmarks}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrc}
+\toprule
+Table & Specification & Paper Coef. & Replicated Coef. & Robust/Cluster SE & $p$-value & $N$ & Sign Match \\
+\midrule
+Table 2 & Col (1) Debt round (no controls) & -0.0015 & -0.0018** & (0.0007) & 0.0102 & 129,965 & Yes \\
+Table 2 & Col (2) Debt round (controls) & -0.0013 & -0.0018** & (0.0007) & 0.0114 & 129,965 & Yes \\
+Table 2 & Col (3) Debt ratio (no controls) & -0.0012 & -0.0015*** & (0.0006) & 0.0091 & 129,965 & Yes \\
+Table 2 & Col (4) Debt ratio (controls) & -0.0010 & -0.0015** & (0.0006) & 0.0102 & 129,965 & Yes \\
+Table 3 & Col (1) First Stage (MF sales \#) & -0.1468 & -0.1500*** & (0.0061) & 0.0000 & 129,965 & Yes \\
+Table 3 & Col (2) 2SLS Debt round (MF sales \#) & -0.0111 & -0.0212*** & (0.0036) & 0.0000 & 129,965 & Yes \\
+Table 3 & Col (3) 2SLS Debt ratio (MF sales \#) & -0.0123 & -0.0187*** & (0.0031) & 0.0000 & 129,965 & Yes \\
+Table 3 & Col (4) First Stage (Log MF vol) & -0.5177 & -0.6458*** & (0.0529) & 0.0000 & 129,965 & Yes \\
+Table 3 & Col (5) 2SLS Debt round (Log MF vol) & -0.0228 & -0.0122* & (0.0071) & 0.0847 & 129,965 & Yes \\
+Table 3 & Col (6) 2SLS Debt ratio (Log MF vol) & -0.0192 & -0.0138** & (0.0062) & 0.0255 & 129,965 & Yes \\
+Table 4 & Col (1) Debt round x Log(Equity) & -0.0011 & -0.0012*** & (0.0002) & 0.0000 & 129,965 & Yes \\
+Table 4 & Col (2) Debt round x Age >= 5 & -0.0006 & -0.0005 & (0.0004) & 0.2163 & 129,965 & Yes \\
+Table 4 & Col (3) Debt round x Gen Revenue & 0.0020 & 0.0023*** & (0.0005) & 0.0000 & 129,965 & Yes \\
+Table 4 & Col (4) Debt ratio x Log(Equity) & -0.0011 & -0.0011*** & (0.0002) & 0.0000 & 129,965 & Yes \\
+Table 4 & Col (5) Debt ratio x Age >= 5 & -0.0009 & -0.0006 & (0.0004) & 0.1120 & 129,965 & Yes \\
+Table 4 & Col (6) Debt ratio x Gen Revenue & 0.0017 & 0.0021*** & (0.0004) & 0.0000 & 129,965 & Yes \\
+Table 5 & Col (1) Debt round x Log(Founders) & -0.0028 & -0.0026*** & (0.0009) & 0.0033 & 38,145 & Yes \\
+Table 5 & Col (2) Debt round x PhD & -0.0020 & -0.0017* & (0.0009) & 0.0534 & 38,145 & Yes \\
+Table 5 & Col (3) Debt round x MBA & -0.0037 & -0.0039*** & (0.0008) & 0.0000 & 38,145 & Yes \\
+Table 5 & Col (4) Debt round x Log(Work exp) & -0.0031 & -0.0024*** & (0.0009) & 0.0067 & 16,868 & Yes \\
+Table 5 & Col (5) Debt ratio x Log(Founders) & -0.0035 & -0.0019*** & (0.0007) & 0.0077 & 38,145 & Yes \\
+Table 5 & Col (6) Debt ratio x PhD & -0.0029 & -0.0013* & (0.0008) & 0.0977 & 38,145 & Yes \\
+Table 5 & Col (7) Debt ratio x MBA & -0.0032 & -0.0029*** & (0.0007) & 0.0001 & 38,145 & Yes \\
+Table 5 & Col (8) Debt ratio x Log(Work exp) & -0.0021 & -0.0019*** & (0.0007) & 0.0047 & 16,868 & Yes \\
+Table 6 & Panel A Col (1) Round x Commitments & -0.0009 & -0.0045*** & (0.0009) & 0.0000 & 129,965 & Yes \\
+Table 6 & Panel A Col (2) Round x Fund Raised & -0.0019 & -0.0055*** & (0.0012) & 0.0000 & 125,464 & Yes \\
+Table 6 & Panel A Col (3) Round x Num Funds & -0.0020 & -0.0081*** & (0.0018) & 0.0000 & 125,464 & Yes \\
+Table 6 & Panel A Col (4) Round x Dry Powder & -0.0027 & -0.0057*** & (0.0012) & 0.0000 & 129,044 & Yes \\
+Table 6 & Panel A Col (5) Ratio x Commitments & -0.0011 & -0.0037*** & (0.0007) & 0.0000 & 129,965 & Yes \\
+Table 6 & Panel A Col (6) Ratio x Fund Raised & -0.0016 & -0.0045*** & (0.0010) & 0.0000 & 125,464 & Yes \\
+Table 6 & Panel A Col (7) Ratio x Num Funds & -0.0018 & -0.0066*** & (0.0015) & 0.0000 & 125,464 & Yes \\
+Table 6 & Panel A Col (8) Ratio x Dry Powder & -0.0023 & -0.0046*** & (0.0010) & 0.0000 & 129,044 & Yes \\
+Table 6 & Panel B Col (1) Round x PPA (>2006) & -0.0030 & -0.0041*** & (0.0013) & 0.0019 & 129,965 & Yes \\
+Table 6 & Panel B Col (2) Round x Volcker/401k & -0.0018 & -0.0035** & (0.0014) & 0.0119 & 129,965 & Yes \\
+Table 6 & Panel B Col (3) Ratio x PPA (>2006) & -0.0029 & -0.0035*** & (0.0011) & 0.0013 & 129,965 & Yes \\
+Table 6 & Panel B Col (4) Ratio x Volcker/401k & -0.0012 & -0.0028** & (0.0012) & 0.0139 & 129,965 & Yes \\
+Table 7 & Col (1) Round: Valuation (2016-2023) & -0.0020 & -0.0039*** & (0.0008) & 0.0000 & 129,965 & Yes \\
+Table 7 & Col (1) Round: x 1996-2005 & 0.0039 & 0.0064*** & (0.0015) & 0.0000 & 129,965 & Yes \\
+Table 7 & Col (1) Round: x 2006-2015 & 0.0025 & 0.0057*** & (0.0013) & 0.0000 & 129,965 & Yes \\
+Table 7 & Col (2) Ratio: Valuation (2016-2023) & -0.0017 & -0.0032*** & (0.0006) & 0.0000 & 129,965 & Yes \\
+Table 7 & Col (2) Ratio: x 1996-2005 & 0.0037 & 0.0051*** & (0.0012) & 0.0000 & 129,965 & Yes \\
+Table 7 & Col (2) Ratio: x 2006-2015 & 0.0026 & 0.0046*** & (0.0011) & 0.0000 & 129,965 & Yes \\
+Table 7 & Col (3) Round: Valuation base & -0.0078 & -0.0103*** & (0.0024) & 0.0000 & 129,965 & Yes \\
+Table 7 & Col (3) Round: x VC ownership & 0.0231 & 0.0311*** & (0.0080) & 0.0001 & 129,965 & Yes \\
+Table 7 & Col (4) Ratio: Valuation base & -0.0073 & -0.0086*** & (0.0020) & 0.0000 & 129,965 & Yes \\
+Table 7 & Col (4) Ratio: x VC ownership & 0.0228 & 0.0260*** & (0.0067) & 0.0001 & 129,965 & Yes \\
+Table 8 & Pure debt round & -0.0163 & -0.0159*** & (0.0048) & 0.0009 & 129,588 & Yes \\
+Table 8 & Hybrid round & -0.0086 & -0.0100** & (0.0050) & 0.0449 & 129,588 & Yes \\
+Table 8 & Equity \& No new investor & -0.0071 & -0.0081*** & (0.0014) & 0.0000 & 129,588 & Yes \\
+Table A.3 Panel A & P(Debt round) & -0.0121 & -0.0140*** & (0.0052) & 0.0071 & 129,588 & Yes \\
+Table A.3 Panel A & P(Equity round - No new investors) & -0.0070 & -0.0080*** & (0.0014) & 0.0000 & 129,588 & Yes \\
+Table A.3 Panel B & P(Debt round) & -0.0160 & -0.0151*** & (0.0044) & 0.0005 & 129,588 & Yes \\
+Table A.3 Panel B & P(Equity round - No new investors) & -0.0071 & -0.0071*** & (0.0013) & 0.0000 & 129,588 & Yes \\
+Table 9 & Col (1) Log(Spread) baseline & -0.0086 & -0.0125*** & (0.0011) & 0.0000 & 1,420 & Yes \\
+Table 9 & Col (2) Log(Spread) full controls & -0.0059 & -0.0109*** & (0.0016) & 0.0000 & 1,323 & Yes \\
+\bottomrule
+\end{tabular}}
+\end{table}

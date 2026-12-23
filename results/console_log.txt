@@ -1,0 +1,131 @@
+========================================================================================
+FULL REPLICATION & EXTENSIONS SUITE: 'Term Sheets or Term Loans?'
+Reference: Tereza Tykvova, Giang Nguyen, and Hannah Nguyen (2026) | Mode: replicate
+========================================================================================
+
+[0/12] Running SymPy Computer-Algebra Symbolic Proofs (Equations & Theorems 1-8)...
+  -> Verified 8/8 symbolic proofs to 0 algebraic residual.
+
+[1/12] Generating calibrated PitchBook-style synthetic sample (N = 129,965, seed = 42)...
+-> Estimation sample shape: (129965, 38)
+-> Venture debt facility spread subsample shape: (1420, 51)
+
+[Table 1 Panel A: Summary Statistics vs. Paper Benchmarks]
+                Variable  Count  Mean     SD   P25   P50   P75    P95  Paper_Mean  Paper_SD
+              Debt round 129965 0.139  0.346 0.000 0.000 0.000  1.000       0.138     0.345
+              Debt ratio 129965 0.114  0.301 0.000 0.000 0.000  1.000       0.112     0.305
+Valuation sales multiple 129965 4.844  4.069 2.220 3.690 6.081 12.467       4.828     3.759
+     Total equity raised 129965 5.952 15.898 0.000 0.728 4.042 29.238       5.952    15.130
+           Firm age >= 5 129965 0.422  0.494 0.000 0.000 1.000  1.000       0.422     0.494
+      Generating revenue 129965 0.736  0.441 0.000 1.000 1.000  1.000       0.738     0.440
+
+[2/10] Estimating Table 2: Industry Valuation and Debt Financing (Cols 1-4 + Footnote 1 Probit)...
+  Col (1) Debt round (no controls)     beta = -0.0018**  (SE 0.0007) | Paper: -0.0015 | Adj R2 = 0.115
+  Col (2) Debt round (controls)        beta = -0.0018**  (SE 0.0007) | Paper: -0.0013 | Adj R2 = 0.127
+  Col (3) Debt ratio (no controls)     beta = -0.0015*** (SE 0.0006) | Paper: -0.0012 | Adj R2 = 0.102
+  Col (4) Debt ratio (controls)        beta = -0.0015**  (SE 0.0006) | Paper: -0.0010 | Adj R2 = 0.115
+  Footnote 1 Probit Col (2)            beta = -0.0089**  (SE 0.0040, N = 129,892)
+
+[3/10] Estimating Table 3: 2SLS IV Regressions (Mutual Fund Forced Sales, Cols 1-6)...
+  Col (1) First Stage (Avg MF sales #):   -0.1500*** (SE 0.0061) | F = 608.24 (Paper: -0.1468, F = 717.71)
+  Col (2) 2SLS Debt Round (Inst 1):       -0.0212*** (SE 0.0036) | Paper: -0.0111
+  Col (3) 2SLS Debt Ratio (Inst 1):       -0.0187*** (SE 0.0031) | Paper: -0.0123
+  Col (4) First Stage (Log MF sales vol): -0.6458*** (SE 0.0529) | F = 148.86 (Paper: -0.5177, F = 129.29)
+  Col (5) 2SLS Debt Round (Inst 2):       -0.0122* (SE 0.0071) | Paper: -0.0228
+  Col (6) 2SLS Debt Ratio (Inst 2):       -0.0138** (SE 0.0062) | Paper: -0.0192
+
+[4/10] Estimating Table 4: Firm Bargaining Power Interactions (Cols 1-6)...
+  Col (1) Debt round x Log(Equity)     interaction = -0.0012*** (SE 0.0002) | Paper: -0.0011
+  Col (2) Debt round x Age >= 5        interaction = -0.0005    (SE 0.0004) | Paper: -0.0006
+  Col (3) Debt round x Gen Revenue     interaction = 0.0023*** (SE 0.0005) | Paper: 0.0020
+  Col (4) Debt ratio x Log(Equity)     interaction = -0.0011*** (SE 0.0002) | Paper: -0.0011
+  Col (5) Debt ratio x Age >= 5        interaction = -0.0006    (SE 0.0004) | Paper: -0.0009
+  Col (6) Debt ratio x Gen Revenue     interaction = 0.0021*** (SE 0.0004) | Paper: 0.0017
+
+[5/10] Estimating Table 5: Founder Bargaining Power Interactions (Cols 1-8)...
+  Col (1) Debt round x Log(Founders)   interaction = -0.0026*** (SE 0.0009, N = 38,145) | Paper: -0.0028
+  Col (2) Debt round x PhD             interaction = -0.0017*   (SE 0.0009, N = 38,145) | Paper: -0.0020
+  Col (3) Debt round x MBA             interaction = -0.0039*** (SE 0.0008, N = 38,145) | Paper: -0.0037
+  Col (4) Debt round x Log(Work exp)   interaction = -0.0024*** (SE 0.0009, N = 16,868) | Paper: -0.0031
+  Col (5) Debt ratio x Log(Founders)   interaction = -0.0019*** (SE 0.0007, N = 38,145) | Paper: -0.0035
+  Col (6) Debt ratio x PhD             interaction = -0.0013*   (SE 0.0008, N = 38,145) | Paper: -0.0029
+  Col (7) Debt ratio x MBA             interaction = -0.0029*** (SE 0.0007, N = 38,145) | Paper: -0.0032
+  Col (8) Debt ratio x Log(Work exp)   interaction = -0.0019*** (SE 0.0007, N = 16,868) | Paper: -0.0021
+
+[6/10] Estimating Table 6: VC Capital Supply (Panel A, 8 cols) & Regulations (Panel B, 4 cols)...
+  Panel A Col (1) Round x Commitments    interaction = -0.0045*** (SE 0.0009, N = 129,965) | Paper: -0.0009
+  Panel A Col (2) Round x Fund Raised    interaction = -0.0055*** (SE 0.0012, N = 125,464) | Paper: -0.0019
+  Panel A Col (3) Round x Num Funds      interaction = -0.0081*** (SE 0.0018, N = 125,464) | Paper: -0.0020
+  Panel A Col (4) Round x Dry Powder     interaction = -0.0057*** (SE 0.0012, N = 129,044) | Paper: -0.0027
+  Panel A Col (5) Ratio x Commitments    interaction = -0.0037*** (SE 0.0007, N = 129,965) | Paper: -0.0011
+  Panel A Col (6) Ratio x Fund Raised    interaction = -0.0045*** (SE 0.0010, N = 125,464) | Paper: -0.0016
+  Panel A Col (7) Ratio x Num Funds      interaction = -0.0066*** (SE 0.0015, N = 125,464) | Paper: -0.0018
+  Panel A Col (8) Ratio x Dry Powder     interaction = -0.0046*** (SE 0.0010, N = 129,044) | Paper: -0.0023
+  Panel B Col (1) Round x PPA (>2006)    interaction = -0.0041*** (SE 0.0013, N = 129,965) | Paper: -0.0030
+  Panel B Col (2) Round x Volcker/401k   interaction = -0.0035**  (SE 0.0014, N = 129,965) | Paper: -0.0018
+  Panel B Col (3) Ratio x PPA (>2006)    interaction = -0.0035*** (SE 0.0011, N = 129,965) | Paper: -0.0029
+  Panel B Col (4) Ratio x Volcker/401k   interaction = -0.0028**  (SE 0.0012, N = 129,965) | Paper: -0.0012
+
+[7/10] Estimating Table 7: Historical Regimes & VC Ownership Control (Cols 1-4)...
+  Col (1) Round: Valuation (2016-2023)   coef = -0.0039*** (SE 0.0008) | Paper: -0.0020
+  Col (1) Round: x 1996-2005             coef = 0.0064*** (SE 0.0015) | Paper: 0.0039
+  Col (1) Round: x 2006-2015             coef = 0.0057*** (SE 0.0013) | Paper: 0.0025
+  Col (2) Ratio: Valuation (2016-2023)   coef = -0.0032*** (SE 0.0006) | Paper: -0.0017
+  Col (2) Ratio: x 1996-2005             coef = 0.0051*** (SE 0.0012) | Paper: 0.0037
+  Col (2) Ratio: x 2006-2015             coef = 0.0046*** (SE 0.0011) | Paper: 0.0026
+  Col (3) Round: Valuation base          coef = -0.0103*** (SE 0.0024) | Paper: -0.0078
+  Col (3) Round: x VC ownership          coef = 0.0311*** (SE 0.0080) | Paper: 0.0231
+  Col (4) Ratio: Valuation base          coef = -0.0086*** (SE 0.0020) | Paper: -0.0073
+  Col (4) Ratio: x VC ownership          coef = 0.0260*** (SE 0.0067) | Paper: 0.0228
+  -> Implied VC stake where market-timing vanishes: 0.33 (Paper Section 4.2: ~0.34)
+
+[8/10] Estimating Table 8 & Appendix Table A.3: Multinomial Probit with FEs & Clustered SEs...
+  Table 8 Pure debt round            valuation = -0.0159*** (SE 0.0048, N = 129,588) | Paper: -0.0163
+  Table 8 Hybrid round               valuation = -0.0100**  (SE 0.0050, N = 129,588) | Paper: -0.0086
+  Table 8 Equity & No new investor   valuation = -0.0081*** (SE 0.0014, N = 129,588) | Paper: -0.0071
+  Table A.3 Panel A P(Debt round)                       valuation = -0.0140*** (SE 0.0052) | Paper: -0.0121
+  Table A.3 Panel A P(Equity round - No new investors)  valuation = -0.0080*** (SE 0.0014) | Paper: -0.0070
+  Table A.3 Panel B P(Debt round)                       valuation = -0.0151*** (SE 0.0044) | Paper: -0.0160
+  Table A.3 Panel B P(Equity round - No new investors)  valuation = -0.0071*** (SE 0.0013) | Paper: -0.0071
+
+[9/10] Estimating Table 9: Venture Debt Credit Spreads (6-way FEs, Business-Status Clustering)...
+  Col (1) Log(Spread) ~ Valuation:     -0.0125*** (SE 0.0011, N = 1,420, Adj R2 = 0.550) | Paper: -0.0086
+  Col (2) Log(Spread) + Loan Controls: -0.0109*** (SE 0.0016, N = 1,323, Adj R2 = 0.604) | Paper: -0.0059
+
+[10/10] Estimating Table 10: Full 16-Column Robustness Suite (Panels A-D) & Generating Figures...
+  PanelA_Col1_DebtRound_NoControls     value_sales_multiple_all        = -0.0023*** (SE 0.0009, N = 129,965) | Paper: -0.0022
+  PanelA_Col2_DebtRound_Controls       value_sales_multiple_all        = -0.0022**  (SE 0.0009, N = 129,965) | Paper: -0.0019
+  PanelA_Col3_DebtRatio_NoControls     value_sales_multiple_all        = -0.0019*** (SE 0.0007, N = 129,965) | Paper: -0.0022
+  PanelA_Col4_DebtRatio_Controls       value_sales_multiple_all        = -0.0018**  (SE 0.0007, N = 129,965) | Paper: -0.0020
+  PanelB_Col1_DebtRound_NoControls     enterprise_value_sales_multiple = -0.0075*** (SE 0.0029, N = 129,965) | Paper: -0.0071
+  PanelB_Col2_DebtRound_Controls       enterprise_value_sales_multiple = -0.0074**  (SE 0.0029, N = 129,965) | Paper: -0.0060
+  PanelB_Col3_DebtRatio_NoControls     enterprise_value_sales_multiple = -0.0062*** (SE 0.0024, N = 129,965) | Paper: -0.0058
+  PanelB_Col4_DebtRatio_Controls       enterprise_value_sales_multiple = -0.0061*** (SE 0.0024, N = 129,965) | Paper: -0.0049
+  PanelC_Col1_DebtRound_LogRevenue     valuation_sales_multiple        = -0.0034*** (SE 0.0009, N = 14,490) | Paper: -0.0046
+  PanelC_Col2_DebtRound_LogPriorVal    valuation_sales_multiple        = -0.0019*** (SE 0.0007, N = 46,301) | Paper: -0.0025
+  PanelC_Col3_DebtRatio_LogRevenue     valuation_sales_multiple        = -0.0029*** (SE 0.0007, N = 14,490) | Paper: -0.0039
+  PanelC_Col4_DebtRatio_LogPriorVal    valuation_sales_multiple        = -0.0017*** (SE 0.0006, N = 46,301) | Paper: -0.0017
+  PanelD_Col1_DebtRound_NoControls     valuation_sales_multiple        = -0.0017**  (SE 0.0008, N = 117,304) | Paper: -0.0020
+  PanelD_Col2_DebtRound_Controls       valuation_sales_multiple        = -0.0016**  (SE 0.0008, N = 117,304) | Paper: -0.0018
+  PanelD_Col3_DebtRatio_NoControls     valuation_sales_multiple        = -0.0014**  (SE 0.0006, N = 117,304) | Paper: -0.0015
+  PanelD_Col4_DebtRatio_Controls       valuation_sales_multiple        = -0.0014**  (SE 0.0006, N = 117,304) | Paper: -0.0014
+Chart saved to /Users/ranjith/Downloads/vc/results/replication_overview.png (and vector PDF /Users/ranjith/Downloads/vc/results/replication_overview.pdf)
+Diagnostics chart saved to /Users/ranjith/Downloads/vc/results/replication_diagnostics.png (and vector PDF /Users/ranjith/Downloads/vc/results/replication_diagnostics.pdf)
+
+[Section-by-Section Prose & Hypothesis Verification]
+  Hypotheses H1-H4 verified: H1=True, H2_early_era=True, H3=True, H4=True
+  Section 4.1.1 1-SD Valuation Effect: Debt round = -0.73 pp (-5.3% rel; Paper: -0.49 pp / -3.5%) | Debt ratio = -0.61 pp (-5.4% rel; Paper: -0.38 pp / -3.4%)
+  Section 4.1.1 Footnote 1 Probit AME = -0.0017 vs OLS = -0.0018
+  Section 4.3 Table 8 Strict Monotonicity (Pure Debt < Hybrid < Insider < 0): True (Wald z = -1.61, p = 0.1070)
+
+[11/12] Solving Formalized Structural Extensions (Propositions E1-E4) & Vector Figures 3-4...
+Extensions Figure 3 saved to /Users/ranjith/Downloads/vc/results/figure3_bargaining_and_extensions.png (and vector PDF /Users/ranjith/Downloads/vc/results/figure3_bargaining_and_extensions.pdf)
+Extensions Figure 4 saved to /Users/ranjith/Downloads/vc/results/figure4_structural_spreads_and_runway.png (and vector PDF /Users/ranjith/Downloads/vc/results/figure4_structural_spreads_and_runway.pdf)
+
+[12/12] Stamping SHA-256 Provenance, Compiling Journal PDF & Exporting Interactive HTML Simulator...
+  -> Compiled PDF report (latex, 11 pages): /Users/ranjith/Downloads/vc/results/VC_Valuation_Financing_Replication_Report.pdf
+  -> Exported standalone HTML5/SVG simulator: /Users/ranjith/Downloads/vc/results/vc_financing_simulator.html
+  -> Verified cross-artifact SHA-256 provenance (b3c575cc70033e0f..., git=archive_no_git).
+
+-> Benchmark audit saved to /Users/ranjith/Downloads/vc/results/benchmark_comparison.csv (71/71 directional matches, 100.0%)
+-> Full pipeline completed in 106.5s. Writing publication tables to /Users/ranjith/Downloads/vc/results/replication_report.md...

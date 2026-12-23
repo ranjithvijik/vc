@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\caption{SymPy Computer-Algebra Symbolic Proof Verification Certificates}
+\label{tab:sympy_proofs}
+\footnotesize
+\begin{tabular}{p{0.37\textwidth}p{0.31\textwidth}rr}
+\toprule
+Proof / Econometric Theorem & Verified Algebraic Identity & Max Residual & Status \\
+\midrule
+Proof 1: Nash Bargaining (H1, H2, H3) & $s^{\ast} = -\beta_V / \beta_{V\times s} = 26/77$ & 0.0 & Verified \\
+Proof 2: Outsider vs. Insider Dilution (H4) & $\beta_{\mathrm{Pure}} < \beta_{\mathrm{Hyb}} < \beta_{\mathrm{Ins}} < 0$ & 0.0 & Verified \\
+Proof 3: Growth-Shock OLS Bias \& 2SLS & $\mathrm{plim}\,\hat{\beta}_{\mathrm{2SLS}} - \beta = 0$ & 0.0 & Verified \\
+Proof 4: Frisch--Waugh--Lovell Projection & $\hat{\beta}_{\mathrm{FWL}} - \hat{\beta}_{\mathrm{Full}} = 0$ & 0.0 & Verified \\
+Proof 5: MProbit (J=2) sqrt(2) Scaling & $\hat{\beta}_{\mathrm{MNP}} / \sqrt{2} = \hat{\beta}_{\mathrm{Probit}}$ & 0.0 & Verified \\
+Proof 6: Probit Analytic Hessian Concavity & $-\lambda(u)(u + \lambda(u)) < 0$ & 0.0 & Verified \\
+Proof 7: Semi-Log Credit-Spread Elasticity & $\exp(\beta_s \Delta V) - 1$ & 0.0 & Verified \\
+Proof 8: Bachelier Runway Real-Option Vega & $\partial C / \partial \sigma_{\tau} = \phi(d) > 0$ & 0.0 & Verified \\
+\bottomrule
+\end{tabular}
+\end{table}

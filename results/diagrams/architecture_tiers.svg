@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 616" width="1100" height="616" role="img" aria-label="Three-Tier Modular Codebase Architecture and Dependency Graph">
+  <rect x="1" y="1" width="1098" height="614" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1096" height="56" rx="13" fill="#f8fafc"/>
+  <line x1="1" y1="58" x2="1099" y2="58" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="26" y="27" font-family="'STIX Two Text', 'Palatino Linotype', Palatino, Georgia, serif" font-size="17.2" font-weight="700" fill="#0f172a">Three-Tier Modular Codebase Architecture &amp; Package Dependency Graph</text>
+  <text x="26" y="46" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3" fill="#475569">Strict top-down decoupling: CLI &amp; 46-Test Suite (Tier 1)  →  Estimators, Extensions, PDF &amp; Simulator (Tier 2)  →  Core &amp; Bus (Tier 3)</text>
+  <rect x="24" y="72" width="1052" height="110" rx="12" fill="#eef2ff" fill-opacity="0.65" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="40" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#3730a3">TIER 1 — CLI ORCHESTRATORS (main.py / run_all.py) &amp; 46-TEST AUTOMATED VERIFICATION SUITE</text>
+  <rect x="40" y="103" width="244" height="72" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="38" y="100" width="244" height="72" rx="10" fill="#ffffff" stroke="#4338ca" stroke-width="1.6"/>
+  <rect x="38" y="100" width="6" height="72" rx="3" fill="#4338ca"/>
+  <text x="52" y="121" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#0f172a">main.py / run_all.py</text>
+  <text x="52" y="136.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">12-stage runner, replicate vs</text>
+  <text x="52" y="150.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">scenario CLI &amp; SHA-256 audit</text>
+  <rect x="300" y="103" width="244" height="72" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="298" y="100" width="244" height="72" rx="10" fill="#ffffff" stroke="#008B65" stroke-width="1.6"/>
+  <rect x="298" y="100" width="6" height="72" rx="3" fill="#008B65"/>
+  <text x="312" y="121" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#0f172a">test_econometrics + loader</text>
+  <text x="312" y="136.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">20 tests: &lt;1e-10 statsmodels</text>
+  <text x="312" y="150.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">parity &amp; zero-lookahead ETL</text>
+  <rect x="560" y="103" width="244" height="72" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="558" y="100" width="244" height="72" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <rect x="558" y="100" width="6" height="72" rx="3" fill="#059669"/>
+  <text x="572" y="121" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#0f172a">test_replication.py</text>
+  <text x="572" y="136.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">17 tests: Tables 1-10, A.2-A.3,</text>
+  <text x="572" y="150.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">H1-H4 &amp; README/SVG guards</text>
+  <rect x="820" y="103" width="244" height="72" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="818" y="100" width="244" height="72" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+  <rect x="818" y="100" width="6" height="72" rx="3" fill="#0d9488"/>
+  <text x="832" y="121" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#0f172a">test_extensions_artifacts</text>
+  <text x="832" y="136.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">9 tests: AST 0-assert, SymPy,</text>
+  <text x="832" y="150.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">500 draws, PyMuPDF &amp; HTML</text>
+  <path d="M 160.0 182.0 L 160.0 210.5" fill="none" stroke="#4338ca" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="160.0,213.0 155.8,204.8 164.2,204.8" fill="#4338ca"/>
+  <path d="M 420.0 182.0 L 420.0 210.5" fill="none" stroke="#059669" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3"/>
+  <polygon points="420.0,213.0 415.8,204.8 424.2,204.8" fill="#059669"/>
+  <path d="M 680.0 182.0 L 680.0 210.5" fill="none" stroke="#059669" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3"/>
+  <polygon points="680.0,213.0 675.8,204.8 684.2,204.8" fill="#059669"/>
+  <path d="M 940.0 182.0 L 940.0 210.5" fill="none" stroke="#059669" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3"/>
+  <polygon points="940.0,213.0 935.8,204.8 944.2,204.8" fill="#059669"/>
+  <rect x="340" y="188" width="420" height="19" rx="9.5" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="366" y="201" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.9" font-weight="600" fill="#3730a3">Orchestrates all 10 empirical stages &amp; validates every specification</text>
+  <rect x="24" y="214" width="1052" height="198" rx="12" fill="#f0f9ff" fill-opacity="0.75" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="40" y="233" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#075985">TIER 2 — PAPER-SECTION ECONOMETRIC ESTIMATORS, HYPOTHESIS DIAGNOSTICS &amp; FIGURE / SVG ENGINES</text>
+  <rect x="40" y="245" width="244" height="74" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="38" y="242" width="244" height="74" rx="10" fill="#ffffff" stroke="#0072B2" stroke-width="1.6"/>
+  <rect x="38" y="242" width="6" height="74" rx="3" fill="#0072B2"/>
+  <text x="52" y="263" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.9" font-weight="700" fill="#0f172a">src/models_ols_fe.py</text>
+  <text x="52" y="278.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">Tables 1, 2 (+Fn.1 Probit),</text>
+  <text x="52" y="292.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">4, 5, 6A-B, 7 &amp; Table A.2</text>
+  <rect x="300" y="245" width="244" height="74" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="298" y="242" width="244" height="74" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+  <rect x="298" y="242" width="6" height="74" rx="3" fill="#0284c7"/>
+  <text x="312" y="263" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.9" font-weight="700" fill="#0f172a">src/models_iv_2sls.py</text>
+  <text x="312" y="278.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">Table 3 Cols 1-6: MF Count</text>
+  <text x="312" y="292.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">&amp; Log-Volume Forced-Sales IV</text>
+  <rect x="560" y="245" width="244" height="74" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="558" y="242" width="244" height="74" rx="10" fill="#ffffff" stroke="#9333ea" stroke-width="1.6"/>
+  <rect x="558" y="242" width="6" height="74" rx="3" fill="#9333ea"/>
+  <text x="572" y="263" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.9" font-weight="700" fill="#0f172a">src/models_multinomial.py</text>
+  <text x="572" y="278.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">Table 8 &amp; Table A.3 MProbit</text>
+  <text x="572" y="292.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">4-Choice &amp; Hybrid Sensitivity</text>
+  <rect x="820" y="245" width="244" height="74" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="818" y="242" width="244" height="74" rx="10" fill="#ffffff" stroke="#D55E00" stroke-width="1.6"/>
+  <rect x="818" y="242" width="6" height="74" rx="3" fill="#D55E00"/>
+  <text x="832" y="263" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.9" font-weight="700" fill="#0f172a">src/models_credit_spread.py</text>
+  <text x="832" y="278.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">Table 9: 6-Way FE Venture</text>
+  <text x="832" y="292.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">Debt Log(Spread) Regressions</text>
+  <rect x="40" y="329" width="244" height="74" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="38" y="326" width="244" height="74" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+  <rect x="38" y="326" width="6" height="74" rx="3" fill="#7c3aed"/>
+  <text x="52" y="347" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.9" font-weight="700" fill="#0f172a">robustness + diagnostics</text>
+  <text x="52" y="362.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">Table 10 (16 cols) + Sections</text>
+  <text x="52" y="376.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">1-5 H1-H4 &amp; Wald z auditor</text>
+  <rect x="300" y="329" width="244" height="74" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="298" y="326" width="244" height="74" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <rect x="298" y="326" width="6" height="74" rx="3" fill="#d97706"/>
+  <text x="312" y="347" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.9" font-weight="700" fill="#0f172a">symbolic_proofs + extensions</text>
+  <text x="312" y="362.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">SymPy Theorems 1-8 &amp; Props</text>
+  <text x="312" y="376.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">E1-E4 (Nash, Merton, Option)</text>
+  <rect x="560" y="329" width="244" height="74" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="558" y="326" width="244" height="74" rx="10" fill="#ffffff" stroke="#be123c" stroke-width="1.6"/>
+  <rect x="558" y="326" width="6" height="74" rx="3" fill="#be123c"/>
+  <text x="572" y="347" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.9" font-weight="700" fill="#0f172a">pdf_report + bibtex_db</text>
+  <text x="572" y="362.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">32-ref BibTeX + 4-pass pdflatex</text>
+  <text x="572" y="376.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">&amp; fallback PDF compiler</text>
+  <rect x="820" y="329" width="244" height="74" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="818" y="326" width="244" height="74" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+  <rect x="818" y="326" width="6" height="74" rx="3" fill="#0d9488"/>
+  <text x="832" y="347" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.9" font-weight="700" fill="#0f172a">simulator + visualizations</text>
+  <text x="832" y="362.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">HTML5/SVG simulator, 4 PDF+PNG</text>
+  <text x="832" y="376.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#334155">figures &amp; 4 README SVGs</text>
+  <path d="M 119.0 412.0 L 119.0 440.5" fill="none" stroke="#0284c7" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="119.0,443.0 114.8,434.8 123.2,434.8" fill="#0284c7"/>
+  <path d="M 292.0 412.0 L 292.0 440.5" fill="none" stroke="#0284c7" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="292.0,443.0 287.8,434.8 296.2,434.8" fill="#0284c7"/>
+  <path d="M 465.0 412.0 L 465.0 440.5" fill="none" stroke="#0284c7" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="465.0,443.0 460.8,434.8 469.2,434.8" fill="#0284c7"/>
+  <path d="M 638.0 412.0 L 638.0 440.5" fill="none" stroke="#0284c7" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="638.0,443.0 633.8,434.8 642.2,434.8" fill="#0284c7"/>
+  <path d="M 811.0 412.0 L 811.0 440.5" fill="none" stroke="#0284c7" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="811.0,443.0 806.8,434.8 815.2,434.8" fill="#0284c7"/>
+  <path d="M 984.0 412.0 L 984.0 440.5" fill="none" stroke="#0284c7" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="984.0,443.0 979.8,434.8 988.2,434.8" fill="#0284c7"/>
+  <rect x="346" y="419" width="408" height="19" rx="9.5" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="372" y="432" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.9" font-weight="600" fill="#065f46">Pure bottom-up calls into core linear/MLE solvers, benchmarks &amp; ETL</text>
+  <rect x="24" y="444" width="1052" height="152" rx="12" fill="#ecfdf5" fill-opacity="0.55" stroke="#059669" stroke-width="1.5"/>
+  <text x="40" y="463" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">TIER 3 — CORE ECONOMETRIC PRIMITIVES, PUBLISHED BENCHMARKS &amp; DATA INGESTION (src/ &amp; src/data_sources/)</text>
+  <rect x="40" y="477" width="163" height="108" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="38" y="474" width="163" height="108" rx="10" fill="#ffffff" stroke="#0072B2" stroke-width="1.6"/>
+  <rect x="38" y="474" width="6" height="108" rx="3" fill="#0072B2"/>
+  <text x="52" y="495" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#0f172a">src/econometrics.py</text>
+  <text x="52" y="510.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">Irons-Tuck FWL FE OLS/2SLS,</text>
+  <text x="52" y="523.7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">Sparse Probit &amp; GH MProbit</text>
+  <text x="52" y="536.9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">Clustered &amp; HC1 covariances</text>
+  <rect x="213" y="477" width="163" height="108" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="211" y="474" width="163" height="108" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+  <rect x="211" y="474" width="6" height="108" rx="3" fill="#475569"/>
+  <text x="225" y="495" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#0f172a">config + provenance.py</text>
+  <text x="225" y="510.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">VCReplicationConfig, lock-safe</text>
+  <text x="225" y="523.7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">RFC-8259 JSON bus &amp; SHA-256</text>
+  <text x="225" y="536.9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">cross-artifact provenance</text>
+  <rect x="386" y="477" width="163" height="108" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="384" y="474" width="163" height="108" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <rect x="384" y="474" width="6" height="108" rx="3" fill="#059669"/>
+  <text x="398" y="495" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#0f172a">src/data_generator.py</text>
+  <text x="398" y="510.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">Full-scale N = 129,965 DGP</text>
+  <text x="398" y="523.7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">2-way FWL structural calibration</text>
+  <text x="398" y="536.9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">&amp; 1,420 loan-spread facilities</text>
+  <rect x="559" y="477" width="163" height="108" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="557" y="474" width="163" height="108" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+  <rect x="557" y="474" width="6" height="108" rx="3" fill="#0d9488"/>
+  <text x="571" y="495" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#0f172a">pitchbook_loader.py</text>
+  <text x="571" y="510.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">Table A.2 7-step waterfall,</text>
+  <text x="571" y="523.7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">strict t-1 sector exit lag,</text>
+  <text x="571" y="536.9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">y-1 VC stake &amp; loan loader</text>
+  <rect x="732" y="477" width="163" height="108" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="730" y="474" width="163" height="108" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
+  <rect x="730" y="474" width="6" height="108" rx="3" fill="#0369a1"/>
+  <text x="744" y="495" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#0f172a">wrds_instrument.py</text>
+  <text x="744" y="510.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">CRSP/S12 quarterly outflows,</text>
+  <text x="744" y="523.7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">sector-fund exclusion &amp;</text>
+  <text x="744" y="536.9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">annual SIC4 MFFlow builder</text>
+  <rect x="905" y="477" width="163" height="108" rx="10" fill="#0f172a" fill-opacity="0.055"/>
+  <rect x="903" y="474" width="163" height="108" rx="10" fill="#ffffff" stroke="#D55E00" stroke-width="1.6"/>
+  <rect x="903" y="474" width="6" height="108" rx="3" fill="#D55E00"/>
+  <text x="917" y="495" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#0f172a">simulator_template.html</text>
+  <text x="917" y="510.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">Pure-white offline HTML5/SVG</text>
+  <text x="917" y="523.7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">8 scenarios, 7 live sliders &amp;</text>
+  <text x="917" y="536.9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#334155">6 accessible search tabs</text>
+  </svg>

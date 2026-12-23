@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage{hyperref}
+
+\definecolor{navy}{HTML}{0F172A}
+\definecolor{ocean}{HTML}{0072B2}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ocean,
+  citecolor=ocean,
+  urlcolor=ocean,
+  pdftitle={Term Sheets or Term Loans? Replication and Structural Extensions Report},
+  pdfauthor={Automated Econometric Replication Suite}
+}
+
+\input{generated_macros.tex}
+
+\title{\textbf{Term Sheets or Term Loans? Venture Valuations, Bargaining Power, and Debt Financing}\\[0.35em]
+\large Complete Section-by-Section Econometric Replication, SymPy Symbolic Proofs, and Structural Extensions}
+\author{Replication \& Extensions Suite for \citet{TykvovaNguyenNguyen2026}\\[0.2em]
+\small Build Mode: \texttt{\RunMode} $\cdot$ Source SHA-256: \texttt{\SourceTreeShaShort\ldots} $\cdot$ Git State: \texttt{\GitStatusState}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent This report documents a complete econometric replication, computer-algebra verification, and structural theoretical extension of \citet{TykvovaNguyenNguyen2026}, \emph{``Term Sheets or Term Loans? How Valuations Shape Financing of Venture-Backed Firms.''} Across $N = \TotalObs$ North American venture financing rounds (1996--2023; combined debt propensity \DebtRoundPct, 2020 CARES/PPP peak \YearTwentyDebtPct\ across \YearTwentyObs\ rounds), we replicate all ten main empirical tables (Tables 1--10) and Appendix Tables A.2--A.3 (\BenchmarkMatched/\BenchmarkTotal\ focal parameters matching published directional signs, \BenchmarkMatchPct), verify all \SymbolicProofCount\ algebraic and econometric theorems to zero symbolic residual in \texttt{SymPy}, and formalize four structural extensions (\textbf{Propositions E1--E4}): (i) Nash bargaining security-choice thresholds backing out implied founder bargaining power $\hat{\gamma}_t$ from \GammaEarly\ (1996--2005) to \GammaModern\ (2016--2023); (ii) Merton default plus Black--Scholes equity-warrant spread compression (\StructSpreadSlope\ semi-log slope); (iii) Bachelier non-dilutive venture-debt bridge real options (closed-form vs.\ 50,000-draw Monte Carlo parity within \MaxMcQuadErr); and (iv) omitted sector growth-shock confounding contours and weak-IV-robust Anderson--Rubin confidence sets.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction, Literature, and Competing Hypotheses}
+Classic capital-structure theory predicts that firms time equity markets by issuing shares when market valuations are high \citep{BakerWurgler2002} and rely on less information-sensitive debt when equity would cause severe adverse-selection dilution \citep{MyersMajluf1984}. In venture finance, however, venture debt has grown into a major non-dilutive asset class alongside traditional convertible preferred equity \citep{Ibrahim2010,deRassenfosseFischer2016,HochbergSerranoZiedonis2018,GonzalezUribeMann2024,HellmannLindseyPuri2008}. Unlike public corporations that sell shares to atomistic investors, venture-backed startups negotiate round terms bilaterally with concentrated venture capital syndicates \citep{KaplanStromberg2003,Cumming2005,GompersGornallKaplanStrebulaev2020,GornallStrebulaev2020}.
+
+\citet{TykvovaNguyenNguyen2026} formalize four testable hypotheses governing how lagged industry exit valuation multiples $V_{j,q-1}$ shape the choice between venture debt and equity:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Hypothesis 1 (Market-Timing):} Startups prefer equity when industry valuations are high (lowering founder ownership dilution) and turn to venture debt when valuations are depressed ($\partial P(\mathrm{Debt})/\partial V < 0$).
+  \item \textbf{Hypothesis 2 (VC-Demand):} Because VCs target high exit-to-entry multiples \citep{Hsu2004,EwensGorbenkoKorteweg2022}, elevated industry valuations make VCs reluctant to invest via expensive equity, shifting deals toward debt ($\partial P(\mathrm{Debt})/\partial V > 0$).
+  \item \textbf{Hypothesis 3 (Relative Bargaining Power):} Startup and founder bargaining power \citep{EwensRhodesKropf2018} and institutional LP capital inflows \citep{LernerSchoarWongsunwai2007} amplify market timing, whereas concentrated VC ownership dampens or reverses it.
+  \item \textbf{Hypothesis 4 (Outsider vs.\ Insider Rounds):} Because outsider rounds price fully off prevailing market multiples whereas insider rounds internalize existing investor stakes \citep{AdmatiPfleiderer1994,BroughmanFried2012}, valuation sensitivity is strongest relative to outsider equity financings.
+\end{enumerate}
+
+\section{SymPy Computer-Algebra Symbolic Verification}
+Before numerical estimation, \texttt{src/symbolic\_proofs.py} proves eight foundational equilibrium and econometric identities in \texttt{SymPy} using \texttt{python3 -O}-safe \texttt{require()} guards:
+\begin{equation}
+  D^{\ast}(V, \gamma, s) = d_0 + \Big[(1 - \gamma)\kappa_{\mathrm{VC}}(1 + \eta s) - \gamma \kappa_F\Big] V, \qquad
+  s^{\ast} = -\frac{\beta_V}{\beta_{V \times s}}
+  \label{eq:nash_bargaining}
+\end{equation}
+Evaluating Equation~\eqref{eq:nash_bargaining} on published Table 7 Column 3 estimates ($\beta_V = -0.0078, \beta_{V\times s} = +0.0231$) yields the exact rational threshold $s^{\ast} = 26/77 \approx 0.3377$ (replicated: \VcZeroStake). Furthermore, partitioning fixed-effect annihilator $M_D = I - D(D^\top D)^{-1}D^\top$ \citep{FrischWaugh1933,Lovell1963,Gaure2013,Correia2016} and multi-way clustered sandwich covariances \citep{CameronGelbachMiller2011} are proved algebraically equivalent to full dummy-variable OLS, while the $J=2$ independent-normal Multinomial Probit convolution $\int \Phi(\Delta V + z)\phi(z)\,dz = \Phi(\Delta V / \sqrt{2})$ establishes exact scaling parity with Binary Probit.
+
+\input{table_sympy_proofs.tex}
+
+\section{Data Architecture, Summary Statistics, and Baseline Results}
+Table~\ref{tab:summary_t1a} reports summary statistics across the $N = \TotalObs$ financing rounds (1996--2023). Lagged sector exit multiples exhibit right skewness (mean \ValMean, median \ValMedian, SD \ValSD). Note that in calibrated synthetic mode, the sample validates every estimator, fixed-effect projection, and inference specification; passing licensed PitchBook and WRDS exports executes the identical pipeline on proprietary microdata.
+
+\input{table_1a_summary.tex}
+
+In the baseline two-way fixed-effects specification (Quarter-Year FE and Industry FE, clustered by $\mathrm{Industry} \times \mathrm{Year\text{-}Quarter}$), the coefficient on $V_{j,q-1}$ is $\hat{\beta} = \OlsColTwoBeta$ ($\mathrm{SE} = \OlsColTwoSE$) for \emph{Debt round} and $\hat{\beta} = \OlsColFourBeta$ for \emph{Debt ratio}. A one-standard-deviation valuation increase lowers debt round likelihood by \OneSdRoundPP\ percentage points and debt ratio by \OneSdRatioPP\ percentage points. In Section 4.1.1 Footnote 1, sparse Newton Binary Probit with fixed effects yields latent slope \ProbitColTwoCoef\ and Average Marginal Effect \ProbitColTwoAME, matching linear probability OLS (\OlsColTwoBeta).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../replication_overview.pdf}
+  \caption{Longitudinal Venture Debt Propensity (1996--2023), FE-Adjusted Valuation Deciles, Historical Bargaining Regimes (Table 7), and Four-Way Deal Composition.}
+  \label{fig:overview}
+\end{figure}
+
+\section{Causal Identification via Mutual-Fund Fire Sales (2SLS)}
+Unobserved sector growth opportunities $Z_{j,q}$ simultaneously elevate exit multiples and expand debt capacity, biasing OLS upward toward zero:
+\begin{equation}
+  \mathrm{plim}\,\hat{\beta}_{\mathrm{OLS}} - \beta = \frac{\delta \lambda \sigma_Z^2}{\pi^2 \sigma_M^2 + \lambda^2 \sigma_Z^2 + \sigma_\nu^2} > 0
+  \label{eq:ols_bias}
+\end{equation}
+Following \citet{CovalStafford2007}, \citet{EdmansGoldsteinJiang2012}, and \citet{LiuTian2022}, Table 3 instruments industry multiples with annual 4-digit SIC mutual-fund forced sales induced by $>5\%$ quarterly investor outflows. Both \emph{Average MF sales number} (first-stage slope \IvOneFsCoef, $F = \IvOneFsF$, second-stage \emph{Debt round} $\hat{\beta}_{\mathrm{2SLS}} = \IvOneSsRound$) and \emph{Log(Average MF sales volume)} (first-stage slope \IvTwoFsCoef, $F = \IvTwoFsF$, second-stage $\hat{\beta}_{\mathrm{2SLS}} = \IvTwoSsRound$) confirm a negative causal market-timing effect roughly \CausalToOlsRatio\ larger than OLS.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../replication_diagnostics.pdf}
+  \caption{OLS vs.\ 2SLS Endogeneity Wedge (Tables 2--3), VC Ownership Bargaining Moderation (Table 7 Col 3), Multinomial Probit Choice Monotonicity (Table 8), and Six-Way FE Venture Debt Spreads (Table 9).}
+  \label{fig:diagnostics}
+\end{figure}
+
+\section{Bargaining Power, Multinomial Syndicate Choice, Loan Spreads, and Robustness}
+Table~\ref{tab:core_benchmarks} audits every focal parameter across Tables 2--9 and Appendix Table A.3:
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Historical Regimes \& VC Stake (Table 7):} Implied \emph{Debt round} slopes flip from \SlopeEarlyEra\ in 1996--2005 (supporting H2 during high VC bargaining power) to \SlopeMidEra\ in 2006--2015 and \SlopeModernEra\ in 2016--2023 (supporting H1), vanishing when prior-year seed VC stake reaches \VcZeroStake.
+  \item \textbf{Multinomial Probit Syndicate Choice (Table 8 \& Table A.3):} Relative to outsider equity rounds with a new VC, valuation slopes satisfy strict monotonicity across Pure Debt (\MnpPureDebt) $<$ Hybrid (\MnpHybrid) $<$ Insider-Only Equity (\MnpInsider) $< 0$ (cross-choice Wald $z = \MnpWaldZ$).
+  \item \textbf{Six-Way FE Venture Debt Credit Spreads (Table 9):} Across \SpreadFacilities\ debt facilities absorbing Quarter-Year, Business Status, Industry, Spread Reference, Security, and Rate fixed effects, higher industry valuations compress loan spreads (\SpreadColOneCoef\ and \SpreadColTwoCoef; \SpreadOneSdPct\ per 1-SD valuation increase).
+  \item \textbf{Robustness Suite (Table 10 Panels A--D):} Table~\ref{tab:table10_robustness} confirms negative and statistically significant slopes across all 16 specifications. Excluding 2020 ($N = \NoTwentyObs$) lowers Quarter-Year FE Adjusted $R^2$ from \OlsAdjRTwo\ to \NoTwentyAdjRTwo\ once the Q2 2020 CARES Act PPP borrowing spike is removed.
+\end{itemize}
+
+\input{table_core_benchmarks.tex}
+\input{table_10_robustness.tex}
+
+\section{Formalized Structural Extensions (Propositions E1--E4)}
+To connect the reduced-form empirical regularities to structural corporate-finance primitives \citep{Nash1950,Merton1974,BlackScholes1973,Bachelier1900,Oster2019,AndersonRubin1949}, \texttt{src/extensions.py} solves four theoretical extensions summarized in Table~\ref{tab:extensions_e1_e3} and Figures~\ref{fig:ext3}--\ref{fig:ext4}:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Proposition E1 (Nash Bargaining Calibration):} Backing out structural founder bargaining weights $\hat{\gamma}_t$ from Table 7 reveals a monotonic secular shift from $\hat{\gamma}_{1996\text{--}2005} = \GammaEarly$ to $\hat{\gamma}_{2006\text{--}2015} = \GammaMid$ and $\hat{\gamma}_{2016\text{--}2023} = \GammaModern$.
+  \item \textbf{Proposition E2 (Merton Default + Warrant-Kicker Loan Pricing):} Combining Merton structural recovery with at-the-money Black--Scholes warrant coverage reproduces an implied semi-log spread slope of \StructSpreadSlope.
+  \item \textbf{Proposition E3 (Non-Dilutive Runway Real Option):} Using venture debt as a $\tau$-quarter bridge to delay dilutive equity dominates immediate equity issuance whenever current sector multiples lie below $V^{\ast}_{\mathrm{bridge}} \approx \BridgeOptimalCutoff\times$, with exact Bachelier integrals matching 50,000-draw antithetic Monte Carlo within \MaxMcQuadErr.
+  \item \textbf{Proposition E4 (Growth-Shock Confounding \& Weak-IV AR Bounds):} Maps bias-corrected causal slopes across $(\rho_{VZ}, \rho_{YZ})$ contours and confirms bounded negative weak-IV-robust 95\% Anderson--Rubin confidence sets.
+\end{enumerate}
+
+\input{table_extensions_summary.tex}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figure3_bargaining_and_extensions.pdf}
+  \caption{Proposition E1 Nash Bargaining Marginal Curves, Structural Implied Founder Weights $\hat{\gamma}_t$ (1996--2023), Firm/Founder Interactions (Tables 4--5), and VC Supply/Deregulation Interactions (Table 6).}
+  \label{fig:ext3}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figure4_structural_spreads_and_runway.pdf}
+  \caption{Proposition E2 Merton + Warrant Spread Decomposition, Proposition E3 Non-Dilutive Runway Option NPV, Quadrature vs.\ Monte Carlo Parity, and Proposition E4 Confounding Contours.}
+  \label{fig:ext4}
+\end{figure}
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}

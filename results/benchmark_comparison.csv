@@ -1,0 +1,72 @@
+Table,Specification,Parameter,Paper_Coef,Replicated_Coef,Replicated_SE,p_value,Stars,N,Sign_Match
+Table 2,Col (1) Debt round (no controls),Valuation sales multiple,-0.0015,-0.0018,0.0007,0.0102,**,129965,True
+Table 2,Col (2) Debt round (controls),Valuation sales multiple,-0.0013,-0.0018,0.0007,0.0114,**,129965,True
+Table 2,Col (3) Debt ratio (no controls),Valuation sales multiple,-0.0012,-0.0015,0.0006,0.0091,***,129965,True
+Table 2,Col (4) Debt ratio (controls),Valuation sales multiple,-0.001,-0.0015,0.0006,0.0102,**,129965,True
+Table 3,Col (1) First Stage (MF sales #),Average MF sales number,-0.1468,-0.15,0.0061,0.0,***,129965,True
+Table 3,Col (2) 2SLS Debt round (MF sales #),Valuation sales multiple,-0.0111,-0.0212,0.0036,0.0,***,129965,True
+Table 3,Col (3) 2SLS Debt ratio (MF sales #),Valuation sales multiple,-0.0123,-0.0187,0.0031,0.0,***,129965,True
+Table 3,Col (4) First Stage (Log MF vol),Log(Average MF sales volume),-0.5177,-0.6458,0.0529,0.0,***,129965,True
+Table 3,Col (5) 2SLS Debt round (Log MF vol),Valuation sales multiple,-0.0228,-0.0122,0.0071,0.0847,*,129965,True
+Table 3,Col (6) 2SLS Debt ratio (Log MF vol),Valuation sales multiple,-0.0192,-0.0138,0.0062,0.0255,**,129965,True
+Table 4,Col (1) Debt round x Log(Equity),valuation_sales_multiple:log_total_equity_raised,-0.0011,-0.0012,0.0002,0.0,***,129965,True
+Table 4,Col (2) Debt round x Age >= 5,valuation_sales_multiple:firm_age_ge_5,-0.0006,-0.0005,0.0004,0.2163,,129965,True
+Table 4,Col (3) Debt round x Gen Revenue,valuation_sales_multiple:generating_revenue,0.002,0.0023,0.0005,0.0,***,129965,True
+Table 4,Col (4) Debt ratio x Log(Equity),valuation_sales_multiple:log_total_equity_raised,-0.0011,-0.0011,0.0002,0.0,***,129965,True
+Table 4,Col (5) Debt ratio x Age >= 5,valuation_sales_multiple:firm_age_ge_5,-0.0009,-0.0006,0.0004,0.112,,129965,True
+Table 4,Col (6) Debt ratio x Gen Revenue,valuation_sales_multiple:generating_revenue,0.0017,0.0021,0.0004,0.0,***,129965,True
+Table 5,Col (1) Debt round x Log(Founders),valuation_sales_multiple:log_num_founders,-0.0028,-0.0026,0.0009,0.0033,***,38145,True
+Table 5,Col (2) Debt round x PhD,valuation_sales_multiple:phd_founder,-0.002,-0.0017,0.0009,0.0534,*,38145,True
+Table 5,Col (3) Debt round x MBA,valuation_sales_multiple:mba_founder,-0.0037,-0.0039,0.0008,0.0,***,38145,True
+Table 5,Col (4) Debt round x Log(Work exp),valuation_sales_multiple:log_founder_work_exp,-0.0031,-0.0024,0.0009,0.0067,***,16868,True
+Table 5,Col (5) Debt ratio x Log(Founders),valuation_sales_multiple:log_num_founders,-0.0035,-0.0019,0.0007,0.0077,***,38145,True
+Table 5,Col (6) Debt ratio x PhD,valuation_sales_multiple:phd_founder,-0.0029,-0.0013,0.0008,0.0977,*,38145,True
+Table 5,Col (7) Debt ratio x MBA,valuation_sales_multiple:mba_founder,-0.0032,-0.0029,0.0007,0.0001,***,38145,True
+Table 5,Col (8) Debt ratio x Log(Work exp),valuation_sales_multiple:log_founder_work_exp,-0.0021,-0.0019,0.0007,0.0047,***,16868,True
+Table 6,Panel A Col (1) Round x Commitments,valuation_sales_multiple:log_total_vc_commitments,-0.0009,-0.0045,0.0009,0.0,***,129965,True
+Table 6,Panel A Col (2) Round x Fund Raised,valuation_sales_multiple:log_us_vc_fund_raised,-0.0019,-0.0055,0.0012,0.0,***,125464,True
+Table 6,Panel A Col (3) Round x Num Funds,valuation_sales_multiple:log_num_vc_funds,-0.002,-0.0081,0.0018,0.0,***,125464,True
+Table 6,Panel A Col (4) Round x Dry Powder,valuation_sales_multiple:log_vc_dry_powder,-0.0027,-0.0057,0.0012,0.0,***,129044,True
+Table 6,Panel A Col (5) Ratio x Commitments,valuation_sales_multiple:log_total_vc_commitments,-0.0011,-0.0037,0.0007,0.0,***,129965,True
+Table 6,Panel A Col (6) Ratio x Fund Raised,valuation_sales_multiple:log_us_vc_fund_raised,-0.0016,-0.0045,0.001,0.0,***,125464,True
+Table 6,Panel A Col (7) Ratio x Num Funds,valuation_sales_multiple:log_num_vc_funds,-0.0018,-0.0066,0.0015,0.0,***,125464,True
+Table 6,Panel A Col (8) Ratio x Dry Powder,valuation_sales_multiple:log_vc_dry_powder,-0.0023,-0.0046,0.001,0.0,***,129044,True
+Table 6,Panel B Col (1) Round x PPA (>2006),valuation_sales_multiple:pension_protection_act,-0.003,-0.0041,0.0013,0.0019,***,129965,True
+Table 6,Panel B Col (2) Round x Volcker/401k,valuation_sales_multiple:volcker_401k,-0.0018,-0.0035,0.0014,0.0119,**,129965,True
+Table 6,Panel B Col (3) Ratio x PPA (>2006),valuation_sales_multiple:pension_protection_act,-0.0029,-0.0035,0.0011,0.0013,***,129965,True
+Table 6,Panel B Col (4) Ratio x Volcker/401k,valuation_sales_multiple:volcker_401k,-0.0012,-0.0028,0.0012,0.0139,**,129965,True
+Table 7,Col (1) Round: Valuation (2016-2023),valuation_sales_multiple,-0.002,-0.0039,0.0008,0.0,***,129965,True
+Table 7,Col (1) Round: x 1996-2005,valuation_sales_multiple:period_1996_2005,0.0039,0.0064,0.0015,0.0,***,129965,True
+Table 7,Col (1) Round: x 2006-2015,valuation_sales_multiple:period_2006_2015,0.0025,0.0057,0.0013,0.0,***,129965,True
+Table 7,Col (2) Ratio: Valuation (2016-2023),valuation_sales_multiple,-0.0017,-0.0032,0.0006,0.0,***,129965,True
+Table 7,Col (2) Ratio: x 1996-2005,valuation_sales_multiple:period_1996_2005,0.0037,0.0051,0.0012,0.0,***,129965,True
+Table 7,Col (2) Ratio: x 2006-2015,valuation_sales_multiple:period_2006_2015,0.0026,0.0046,0.0011,0.0,***,129965,True
+Table 7,Col (3) Round: Valuation base,valuation_sales_multiple,-0.0078,-0.0103,0.0024,0.0,***,129965,True
+Table 7,Col (3) Round: x VC ownership,valuation_sales_multiple:vc_ownership,0.0231,0.0311,0.008,0.0001,***,129965,True
+Table 7,Col (4) Ratio: Valuation base,valuation_sales_multiple,-0.0073,-0.0086,0.002,0.0,***,129965,True
+Table 7,Col (4) Ratio: x VC ownership,valuation_sales_multiple:vc_ownership,0.0228,0.026,0.0067,0.0001,***,129965,True
+Table 8,Pure debt round,Valuation sales multiple,-0.0163,-0.0159,0.0048,0.0009,***,129588,True
+Table 8,Hybrid round,Valuation sales multiple,-0.0086,-0.01,0.005,0.0449,**,129588,True
+Table 8,Equity & No new investor,Valuation sales multiple,-0.0071,-0.0081,0.0014,0.0,***,129588,True
+Table A.3 Panel A,P(Debt round),Valuation sales multiple,-0.0121,-0.014,0.0052,0.0071,***,129588,True
+Table A.3 Panel A,P(Equity round - No new investors),Valuation sales multiple,-0.007,-0.008,0.0014,0.0,***,129588,True
+Table A.3 Panel B,P(Debt round),Valuation sales multiple,-0.016,-0.0151,0.0044,0.0005,***,129588,True
+Table A.3 Panel B,P(Equity round - No new investors),Valuation sales multiple,-0.0071,-0.0071,0.0013,0.0,***,129588,True
+Table 9,Col (1) Log(Spread) baseline,Valuation sales multiple,-0.0086,-0.0125,0.0011,0.0,***,1420,True
+Table 9,Col (2) Log(Spread) full controls,Valuation sales multiple,-0.0059,-0.0109,0.0016,0.0,***,1323,True
+Table 10,PanelA_Col1_DebtRound_NoControls,value_sales_multiple_all,-0.0022,-0.0023,0.0009,0.0099,***,129965,True
+Table 10,PanelA_Col2_DebtRound_Controls,value_sales_multiple_all,-0.0019,-0.0022,0.0009,0.0109,**,129965,True
+Table 10,PanelA_Col3_DebtRatio_NoControls,value_sales_multiple_all,-0.0022,-0.0019,0.0007,0.0094,***,129965,True
+Table 10,PanelA_Col4_DebtRatio_Controls,value_sales_multiple_all,-0.002,-0.0018,0.0007,0.0103,**,129965,True
+Table 10,PanelB_Col1_DebtRound_NoControls,enterprise_value_sales_multiple,-0.0071,-0.0075,0.0029,0.0091,***,129965,True
+Table 10,PanelB_Col2_DebtRound_Controls,enterprise_value_sales_multiple,-0.006,-0.0074,0.0029,0.01,**,129965,True
+Table 10,PanelB_Col3_DebtRatio_NoControls,enterprise_value_sales_multiple,-0.0058,-0.0062,0.0024,0.0087,***,129965,True
+Table 10,PanelB_Col4_DebtRatio_Controls,enterprise_value_sales_multiple,-0.0049,-0.0061,0.0024,0.0095,***,129965,True
+Table 10,PanelC_Col1_DebtRound_LogRevenue,valuation_sales_multiple,-0.0046,-0.0034,0.0009,0.0002,***,14490,True
+Table 10,PanelC_Col2_DebtRound_LogPriorVal,valuation_sales_multiple,-0.0025,-0.0019,0.0007,0.007,***,46301,True
+Table 10,PanelC_Col3_DebtRatio_LogRevenue,valuation_sales_multiple,-0.0039,-0.0029,0.0007,0.0001,***,14490,True
+Table 10,PanelC_Col4_DebtRatio_LogPriorVal,valuation_sales_multiple,-0.0017,-0.0017,0.0006,0.0055,***,46301,True
+Table 10,PanelD_Col1_DebtRound_NoControls,valuation_sales_multiple,-0.002,-0.0017,0.0008,0.0333,**,117304,True
+Table 10,PanelD_Col2_DebtRound_Controls,valuation_sales_multiple,-0.0018,-0.0016,0.0008,0.036,**,117304,True
+Table 10,PanelD_Col3_DebtRatio_NoControls,valuation_sales_multiple,-0.0015,-0.0014,0.0006,0.0293,**,117304,True
+Table 10,PanelD_Col4_DebtRatio_Controls,valuation_sales_multiple,-0.0014,-0.0014,0.0006,0.0318,**,117304,True

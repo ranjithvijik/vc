@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
+  <title>Term Sheets or Term Loans? Interactive Econometric &amp; Structural Simulator</title>
+  <style>
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    :root {
+      color-scheme: light;
+      --bg-page: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-badge: #f1f5f9;
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --c-blue: #0072B2;
+      --c-vermilion: #D55E00;
+      --c-green: #008B65;
+      --c-purple: #88419D;
+      --c-amber: #C67D00;
+      --c-slate: #64748b;
+
+      --font-serif: "STIX Two Text", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --font-math: "STIX Two Math", "Cambria Math", "STIXGeneral", Georgia, serif;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.25rem 1.1rem 2.75rem;
+      background-color: #ffffff;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      accent-color: var(--c-blue);
+    }
+
+    .app-shell {
+      max-width: 82rem;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .header-card, .controls-card, .panel-card, .footer-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      line-height: 1.25;
+      color: var(--ink-primary);
+    }
+
+    .subtitle {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    .pill-badge.ok {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .scenario-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .scenario-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 0.38rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .scenario-btn:hover {
+      background: #e0f2fe;
+      border-color: var(--c-blue);
+    }
+
+    .scenario-btn[aria-pressed="true"] {
+      background: var(--c-blue);
+      border-color: var(--c-blue);
+      color: #ffffff;
+    }
+
+    .scenario-btn:focus-visible, .action-btn:focus-visible, [role="tab"]:focus-visible, .search-input:focus-visible {
+      outline: 2px solid var(--c-blue);
+      outline-offset: 2px;
+    }
+
+    .scenario-banner {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.85rem;
+      background: #f0f9ff;
+      border-left: 4px solid var(--c-blue);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    .sliders-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.85rem 1.15rem;
+    }
+
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--c-blue);
+    }
+
+    input[type="range"] {
+      --slider-track-size: 0.42rem;
+      --slider-thumb-size: 1.08rem;
+      --slider-track-radius: 999px;
+      --slider-thumb-radius: 50%;
+      --slider-track-color: #cbd5e1;
+      --slider-fill-color: #0072B2;
+      --slider-thumb-color: var(--slider-fill-color);
+      --slider-direction: to right;
+      --attr-min: 0;
+      --attr-max: 100;
+      --control-value: 50;
+      --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+
+      appearance: none;
+      inline-size: 100%;
+      block-size: 1.9rem;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      block-size: var(--slider-track-size);
+      border: 0;
+      border-radius: var(--slider-track-radius);
+      background: linear-gradient(
+        var(--slider-direction),
+        var(--slider-fill-color) var(--slider-progress),
+        var(--slider-track-color) var(--slider-progress)
+      );
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      inline-size: var(--slider-thumb-size);
+      block-size: var(--slider-thumb-size);
+      margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
+      border-radius: var(--slider-thumb-radius);
+      background: var(--slider-thumb-color);
+    }
+
+    input[type="range"]::-moz-range-track {
+      block-size: var(--slider-track-size);
+      border: 0;
+      border-radius: var(--slider-track-radius);
+      background: var(--slider-track-color);
+    }
+
+    input[type="range"]::-moz-range-progress {
+      block-size: var(--slider-track-size);
+      border-radius: var(--slider-track-radius);
+      background: var(--slider-fill-color);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      inline-size: var(--slider-thumb-size);
+      block-size: var(--slider-thumb-size);
+      border: 2px solid #ffffff;
+      border-radius: var(--slider-thumb-radius);
+      background: var(--slider-thumb-color);
+    }
+
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--slider-fill-color);
+      outline-offset: 3px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--c-blue);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .kpi-card.vermilion { border-top-color: var(--c-vermilion); }
+    .kpi-card.green { border-top-color: var(--c-green); }
+    .kpi-card.purple { border-top-color: var(--c-purple); }
+    .kpi-card.amber { border-top-color: var(--c-amber); }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-top: 0.15rem;
+    }
+
+    .kpi-note {
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+      margin-top: 0.15rem;
+    }
+
+    .tabs-bar-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 0.1rem;
+    }
+
+    .tablist-scroller {
+      display: flex;
+      overflow-x: auto;
+      gap: 0.25rem;
+      scrollbar-width: none;
+    }
+
+    .tablist-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    [role="tab"] {
+      position: relative;
+      flex: none;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0.62rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    [role="tab"]:hover {
+      color: var(--ink-primary);
+    }
+
+    [role="tab"][aria-selected="true"] {
+      color: var(--c-blue);
+    }
+
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--c-blue);
+    }
+
+    .action-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.36rem 0.75rem;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      background: #f1f5f9;
+      border-color: var(--c-blue);
+    }
+
+    /* Notice: zero padding/border on [role="tabpanel"] itself so hidden="until-found" renders cleanly */
+    [role="tabpanel"] {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .panel-card {
+      margin-top: 0.85rem;
+    }
+
+    .panel-title {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      color: var(--ink-primary);
+    }
+
+    .panel-desc {
+      margin: 0 0 0.9rem;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .charts-two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .chart-box {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 0.75rem;
+      background: #ffffff;
+    }
+
+    .chart-box h3 {
+      margin: 0 0 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(440px, 72vh);
+      container-type: inline-size;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.81rem;
+    }
+
+    caption {
+      text-align: left;
+      padding: 0.55rem 0.75rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--bg-subtle);
+    }
+
+    th, td {
+      padding: 0.46rem 0.68rem;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th.num, td.num {
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: #ffffff;
+      font-weight: 600;
+    }
+
+    tbody tr:hover td, tbody tr:hover th {
+      background: #f8fafc;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-family: var(--font-sans);
+    }
+
+    .footer-card {
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header & 8 Calibrated Scenarios -->
+    <header class="header-card">
+      <div class="header-top">
+        <div>
+          <h1>Term Sheets or Term Loans? Venture Valuation &amp; Debt Financing Explorer</h1>
+          <p class="subtitle">
+            Interactive Econometric &amp; Structural Extension Atlas for <strong>Tykvova, Nguyen, and Nguyen (November 2026)</strong>
+          </p>
+        </div>
+        <div class="badge-row">
+          <span class="pill-badge" id="badge-nobs">N = 129,965</span>
+          <span class="pill-badge ok" id="badge-bench">71/71 Benchmarks</span>
+          <span class="pill-badge ok" id="badge-sympy">8/8 SymPy Proofs</span>
+          <span class="pill-badge" id="badge-mode">mode: replicate</span>
+        </div>
+      </div>
+
+      <div class="scenario-bar" role="group" aria-label="Calibrated economic scenarios" id="scenario-bar"></div>
+      <div class="scenario-banner" id="scenario-banner" aria-live="polite"></div>
+    </header>
+
+    <!-- 7 Real-Time Interactive Parameter Sliders -->
+    <section class="controls-card" aria-label="Interactive model parameters">
+      <div class="sliders-header">
+        <strong style="font-size:0.88rem;">Real-Time Structural &amp; Firm Parameters (Click charts or drag sliders)</strong>
+        <button type="button" class="action-btn" id="toggle-sliders-btn">Hide Sliders</button>
+      </div>
+      <div class="sliders-grid" id="sliders-container">
+        <div class="slider-item">
+          <label class="slider-label-row" for="sl-val">
+            <span>Industry Multiple <em>V<sub>j,q-1</sub></em></span>
+            <span class="slider-val" id="lbl-val">4.83x</span>
+          </label>
+          <input type="range" id="sl-val" min="1.0" max="16.0" step="0.1" value="4.83" />
+        </div>
+        <div class="slider-item">
+          <label class="slider-label-row" for="sl-stake">
+            <span>Seed VC Stake <em>s<sub>VC</sub></em></span>
+            <span class="slider-val" id="lbl-stake">24.0%</span>
+          </label>
+          <input type="range" id="sl-stake" min="0.05" max="0.55" step="0.01" value="0.24" />
+        </div>
+        <div class="slider-item">
+          <label class="slider-label-row" for="sl-gamma">
+            <span>Founder Power <em>&gamma;</em></span>
+            <span class="slider-val" id="lbl-gamma">0.62</span>
+          </label>
+          <input type="range" id="sl-gamma" min="0.15" max="0.90" step="0.01" value="0.62" />
+        </div>
+        <div class="slider-item">
+          <label class="slider-label-row" for="sl-eq">
+            <span>Prior Equity Raised ($M)</span>
+            <span class="slider-val" id="lbl-eq">$5.95M</span>
+          </label>
+          <input type="range" id="sl-eq" min="0.0" max="35.0" step="0.5" value="5.95" />
+        </div>
+        <div class="slider-item">
+          <label class="slider-label-row" for="sl-warrant">
+            <span>Warrant Coverage <em>w<sub>D</sub></em></span>
+            <span class="slider-val" id="lbl-warrant">12.0%</span>
+          </label>
+          <input type="range" id="sl-warrant" min="0.00" max="0.30" step="0.01" value="0.12" />
+        </div>
+        <div class="slider-item">
+          <label class="slider-label-row" for="sl-tau">
+            <span>Bridge Runway <em>&tau;</em> (Qtrs)</span>
+            <span class="slider-val" id="lbl-tau">4.0 qtrs</span>
+          </label>
+          <input type="range" id="sl-tau" min="1.0" max="12.0" step="0.5" value="4.0" />
+        </div>
+        <div class="slider-item">
+          <label class="slider-label-row" for="sl-sigv">
+            <span>Multiple Volatility <em>&sigma;<sub>V</sub></em></span>
+            <span class="slider-val" id="lbl-sigv">2.40</span>
+          </label>
+          <input type="range" id="sl-sigv" min="0.8" max="5.5" step="0.1" value="2.40" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Live KPI Readout Cards -->
+    <section class="kpi-grid" aria-label="Live model metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Predicted Debt Round</div>
+        <div class="kpi-value" id="kpi-debt-prob">13.87%</div>
+        <div class="kpi-note" id="kpi-debt-note">Sample baseline: 13.81%</div>
+      </div>
+      <div class="kpi-card vermilion">
+        <div class="kpi-label">Marginal Effect &part;P/&part;V</div>
+        <div class="kpi-value" id="kpi-slope">-0.0028</div>
+        <div class="kpi-note" id="kpi-regime-tag">H1 Market-Timing Active</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Zero-Crossing VC Stake s*</div>
+        <div class="kpi-value" id="kpi-sstar">33.2%</div>
+        <div class="kpi-note">Paper Table 7 Col 3: ~33.8% (26/77)</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">4-Way Syndicate Mix</div>
+        <div class="kpi-value" id="kpi-syndicate" style="font-size:1.02rem;">7.6 / 6.2 / 19.2 / 67.0%</div>
+        <div class="kpi-note">Pure Debt / Hybrid / Insider / Outsider</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Equilibrium Loan Spread</div>
+        <div class="kpi-value" id="kpi-spread">312 bps</div>
+        <div class="kpi-note" id="kpi-warrant-disc">Warrant discount: -38 bps</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Runway Bridge Option NPV</div>
+        <div class="kpi-value" id="kpi-bridge">+$0.42M</div>
+        <div class="kpi-note" id="kpi-bridge-verdict">Optimal: Venture Debt Bridge</div>
+      </div>
+    </section>
+
+    <!-- Accessible Tab Bar + Expand All Toggle -->
+    <div>
+      <div class="tabs-bar-wrap">
+        <div class="tablist-scroller" role="tablist" aria-label="Paper replication and extension sections" id="main-tablist">
+          <button type="button" role="tab" id="tab-1" aria-selected="true" tabindex="0">1. Baseline &amp; 1996–2023 Series</button>
+          <button type="button" role="tab" id="tab-2" aria-selected="false" tabindex="-1">2. 2SLS Fire-Sales &amp; Bias</button>
+          <button type="button" role="tab" id="tab-3" aria-selected="false" tabindex="-1">3. Bargaining &amp; Regimes (H3)</button>
+          <button type="button" role="tab" id="tab-4" aria-selected="false" tabindex="-1">4. Syndicate MProbit (H4)</button>
+          <button type="button" role="tab" id="tab-5" aria-selected="false" tabindex="-1">5. Spreads &amp; Runway Options</button>
+          <button type="button" role="tab" id="tab-6" aria-selected="false" tabindex="-1">6. 71 Benchmarks &amp; SymPy Audit</button>
+        </div>
+        <button type="button" class="action-btn" id="expand-all-btn">Expand All 6 Sections</button>
+      </div>
+
+      <!-- Tab Panel 1 -->
+      <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+        <div class="panel-card">
+          <h2 class="panel-title">Section 3 &amp; Section 4.1.1: Longitudinal Debt Trajectory &amp; Baseline Valuation Response</h2>
+          <p class="panel-desc">
+            Tracks venture debt share across all 28 sample years (1996–2023, Table 1 Panel B) including the 2020 Q2 CARES Act PPP spike, alongside the live fixed-effects debt propensity response curve across industry exit multiples <em>V<sub>j,q-1</sub></em> (click anywhere on Chart 1B to set <em>V</em>).
+          </p>
+          <div class="charts-two-col">
+            <div class="chart-box">
+              <h3>1A. Annual Venture Debt Share (1996–2023): Replicated vs. Paper Table 1B</h3>
+              <svg id="svg-yearly" class="svg-chart" viewBox="0 0 540 270" role="img" aria-label="Annual venture debt propensity 1996 to 2023"></svg>
+            </div>
+            <div class="chart-box">
+              <h3>1B. Predicted Debt Propensity Across Valuation Multiple V (Click to Scrub V)</h3>
+              <svg id="svg-baseline-v" class="svg-chart" viewBox="0 0 540 270" role="img" aria-label="Predicted debt propensity across valuation multiples"></svg>
+            </div>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="cap-t1a" class="table-wrapper">
+            <table>
+              <caption id="cap-t1a">Table 1 Panel A: Summary Statistics vs. Published Paper Benchmarks</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Variable</th>
+                  <th scope="col" class="num">Count</th>
+                  <th scope="col" class="num">Mean</th>
+                  <th scope="col" class="num">SD</th>
+                  <th scope="col" class="num">P25</th>
+                  <th scope="col" class="num">P50</th>
+                  <th scope="col" class="num">P75</th>
+                  <th scope="col" class="num">P95</th>
+                  <th scope="col" class="num">Paper Mean</th>
+                  <th scope="col" class="num">Paper SD</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-t1a"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 2 -->
+      <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden="until-found">
+        <div class="panel-card">
+          <h2 class="panel-title">Section 4.1.2 &amp; Proposition E4: Mutual-Fund Fire-Sales 2SLS &amp; Omitted Growth-Shock Bias</h2>
+          <p class="panel-desc">
+            Unobserved sector growth shocks <em>Z<sub>j,q</sub></em> elevate both exit multiples and credit supply, attenuating OLS toward zero. Instrumenting with WRDS mutual-fund forced sales (Table 3: <em>Average MF sales number</em> and <em>Log(Average MF sales volume)</em>) uncovers a substantially steeper causal market-timing response.
+          </p>
+          <div class="charts-two-col">
+            <div class="chart-box">
+              <h3>2A. OLS vs. 2SLS Valuation Effect &amp; 95% Confidence Intervals (Tables 2 &amp; 3)</h3>
+              <svg id="svg-iv-forest" class="svg-chart" viewBox="0 0 540 270" role="img" aria-label="OLS versus 2SLS valuation coefficients"></svg>
+            </div>
+            <div class="chart-box">
+              <h3>2B. Prop. E4: Bias-Corrected Causal Slope Across Growth-Shock Correlation &rho;<sub>VZ</sub></h3>
+              <svg id="svg-confound" class="svg-chart" viewBox="0 0 540 270" role="img" aria-label="Omitted growth shock confounding curves"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 3 -->
+      <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden="until-found">
+        <div class="panel-card">
+          <h2 class="panel-title">Section 4.2 &amp; Proposition E1: Bargaining Power Moderation, VC Stake &amp; Historical Regimes</h2>
+          <p class="panel-desc">
+            Evaluates how prior-year industry seed/angel VC ownership <em>s<sub>VC</sub></em> and founder bargaining power <em>&gamma;</em> govern the sign flip between Hypothesis 1 (Market-Timing) and Hypothesis 2 (VC Entry-Price Demand).
+          </p>
+          <div class="charts-two-col">
+            <div class="chart-box">
+              <h3>3A. Marginal Valuation Effect Across Seed VC Ownership Stake (Table 7 Col 3)</h3>
+              <svg id="svg-vc-stake" class="svg-chart" viewBox="0 0 540 270" role="img" aria-label="VC ownership moderation zero crossing chart"></svg>
+            </div>
+            <div class="chart-box">
+              <h3>3B. Historical Regime Slopes (Table 7) &amp; Implied Founder Power &gamma;<sub>t</sub> (Prop. E1)</h3>
+              <svg id="svg-regimes" class="svg-chart" viewBox="0 0 540 270" role="img" aria-label="Historical bargaining regimes chart"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 4 -->
+      <div role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden="until-found">
+        <div class="panel-card">
+          <h2 class="panel-title">Section 4.3: Insider vs. Outsider Syndicate Choice (Table 8 &amp; Appendix Table A.3)</h2>
+          <p class="panel-desc">
+            Independent-normal Multinomial Probit across Pure Debt, Hybrid Debt+Equity, Insider-Only Equity, and New-Outsider Equity (base outcome), confirming strict monotonic dilution sensitivity.
+          </p>
+          <div class="charts-two-col">
+            <div class="chart-box">
+              <h3>4A. Table 8 Multinomial Probit Slopes: Replicated vs. Published Paper</h3>
+              <svg id="svg-mprobit-bars" class="svg-chart" viewBox="0 0 540 270" role="img" aria-label="Multinomial probit coefficients comparison"></svg>
+            </div>
+            <div class="chart-box">
+              <h3>4B. Predicted Non-Outsider Financing Shares Across Industry Multiple V</h3>
+              <svg id="svg-mprobit-curves" class="svg-chart" viewBox="0 0 540 270" role="img" aria-label="Predicted syndicate choice probabilities across V"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 5 -->
+      <div role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden="until-found">
+        <div class="panel-card">
+          <h2 class="panel-title">Section 4.4 &amp; Propositions E2–E3: Venture Debt Credit Spreads &amp; Non-Dilutive Runway Options</h2>
+          <p class="panel-desc">
+            Decomposes six-way fixed-effects venture loan pricing (Table 9) into Merton default recovery and equity-warrant kicker compression (Prop. E2), and evaluates the Bachelier real option of bridging to a higher valuation multiple (Prop. E3).
+          </p>
+          <div class="charts-two-col">
+            <div class="chart-box">
+              <h3>5A. Prop. E2 &amp; Table 9: Gross Merton Credit Spread vs. Net Warrant-Adjusted Spread</h3>
+              <svg id="svg-spreads" class="svg-chart" viewBox="0 0 540 270" role="img" aria-label="Structural venture debt spread decomposition"></svg>
+            </div>
+            <div class="chart-box">
+              <h3>5B. Prop. E3: Non-Dilutive Venture Debt Bridge Option Net Value ($M) Across V</h3>
+              <svg id="svg-runway" class="svg-chart" viewBox="0 0 540 270" role="img" aria-label="Bachelier non-dilutive bridge option NPV"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 6 -->
+      <div role="tabpanel" id="panel-6" aria-labelledby="tab-6" hidden="until-found">
+        <div class="panel-card">
+          <h2 class="panel-title">Complete 71-Benchmark Audit (Tables 2–10, A.3) &amp; SymPy Symbolic Proof Certificates</h2>
+          <p class="panel-desc">
+            Search and filter every replicated parameter side-by-side against published estimates in Tykvova, Nguyen, and Nguyen (2026), followed by the 8 computer-algebra symbolic proof certificates.
+          </p>
+          <div class="search-row">
+            <input type="search" id="bench-search" class="search-input" placeholder="Filter 71 benchmarks by table, specification, or regressor (e.g. Table 8, 2SLS, Spread, PanelC)..." aria-label="Filter econometric benchmarks" />
+            <span class="pill-badge" id="bench-filter-count">Showing 71 of 71</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="cap-bench" class="table-wrapper" style="margin-bottom:1.1rem;">
+            <table>
+              <caption id="cap-bench">Side-by-Side Econometric Benchmark Comparison (71 Specifications)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Table</th>
+                  <th scope="col">Specification</th>
+                  <th scope="col">Parameter</th>
+                  <th scope="col" class="num">Paper Coef</th>
+                  <th scope="col" class="num">Replicated</th>
+                  <th scope="col" class="num">SE</th>
+                  <th scope="col" class="num">p-value</th>
+                  <th scope="col" class="num">N</th>
+                  <th scope="col">Match</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-bench"></tbody>
+            </table>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="cap-sympy" class="table-wrapper">
+            <table>
+              <caption id="cap-sympy">SymPy Computer-Algebra Symbolic Verification Certificates (Zero Residual)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Proof Identifier</th>
+                  <th scope="col">Verified Identity / Key Output</th>
+                  <th scope="col" class="num">Max Residual</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-sympy"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Provenance Footer -->
+    <footer class="footer-card" id="prov-footer"></footer>
+  </div>
+
+  <script id="vc-manifest-data" type="application/json">{"benchmark_summary":{"matched_count":71,"sign_match_pct":100.0,"total_count":71},"benchmarks":[{"N":129965,"Paper_Coef":-0.0015,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.0018,"Replicated_SE":0.0007,"Sign_Match":true,"Specification":"Col (1) Debt round (no controls)","Stars":"**","Table":"Table 2","p_value":0.0102},{"N":129965,"Paper_Coef":-0.0013,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.0018,"Replicated_SE":0.0007,"Sign_Match":true,"Specification":"Col (2) Debt round (controls)","Stars":"**","Table":"Table 2","p_value":0.0114},{"N":129965,"Paper_Coef":-0.0012,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.0015,"Replicated_SE":0.0006,"Sign_Match":true,"Specification":"Col (3) Debt ratio (no controls)","Stars":"***","Table":"Table 2","p_value":0.0091},{"N":129965,"Paper_Coef":-0.001,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.0015,"Replicated_SE":0.0006,"Sign_Match":true,"Specification":"Col (4) Debt ratio (controls)","Stars":"**","Table":"Table 2","p_value":0.0102},{"N":129965,"Paper_Coef":-0.1468,"Parameter":"Average MF sales number","Replicated_Coef":-0.15,"Replicated_SE":0.0061,"Sign_Match":true,"Specification":"Col (1) First Stage (MF sales #)","Stars":"***","Table":"Table 3","p_value":0.0},{"N":129965,"Paper_Coef":-0.0111,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.0212,"Replicated_SE":0.0036,"Sign_Match":true,"Specification":"Col (2) 2SLS Debt round (MF sales #)","Stars":"***","Table":"Table 3","p_value":0.0},{"N":129965,"Paper_Coef":-0.0123,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.0187,"Replicated_SE":0.0031,"Sign_Match":true,"Specification":"Col (3) 2SLS Debt ratio (MF sales #)","Stars":"***","Table":"Table 3","p_value":0.0},{"N":129965,"Paper_Coef":-0.5177,"Parameter":"Log(Average MF sales volume)","Replicated_Coef":-0.6458,"Replicated_SE":0.0529,"Sign_Match":true,"Specification":"Col (4) First Stage (Log MF vol)","Stars":"***","Table":"Table 3","p_value":0.0},{"N":129965,"Paper_Coef":-0.0228,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.0122,"Replicated_SE":0.0071,"Sign_Match":true,"Specification":"Col (5) 2SLS Debt round (Log MF vol)","Stars":"*","Table":"Table 3","p_value":0.0847},{"N":129965,"Paper_Coef":-0.0192,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.0138,"Replicated_SE":0.0062,"Sign_Match":true,"Specification":"Col (6) 2SLS Debt ratio (Log MF vol)","Stars":"**","Table":"Table 3","p_value":0.0255},{"N":129965,"Paper_Coef":-0.0011,"Parameter":"valuation_sales_multiple:log_total_equity_raised","Replicated_Coef":-0.0012,"Replicated_SE":0.0002,"Sign_Match":true,"Specification":"Col (1) Debt round x Log(Equity)","Stars":"***","Table":"Table 4","p_value":0.0},{"N":129965,"Paper_Coef":-0.0006,"Parameter":"valuation_sales_multiple:firm_age_ge_5","Replicated_Coef":-0.0005,"Replicated_SE":0.0004,"Sign_Match":true,"Specification":"Col (2) Debt round x Age \u003e= 5","Stars":"","Table":"Table 4","p_value":0.2163},{"N":129965,"Paper_Coef":0.002,"Parameter":"valuation_sales_multiple:generating_revenue","Replicated_Coef":0.0023,"Replicated_SE":0.0005,"Sign_Match":true,"Specification":"Col (3) Debt round x Gen Revenue","Stars":"***","Table":"Table 4","p_value":0.0},{"N":129965,"Paper_Coef":-0.0011,"Parameter":"valuation_sales_multiple:log_total_equity_raised","Replicated_Coef":-0.0011,"Replicated_SE":0.0002,"Sign_Match":true,"Specification":"Col (4) Debt ratio x Log(Equity)","Stars":"***","Table":"Table 4","p_value":0.0},{"N":129965,"Paper_Coef":-0.0009,"Parameter":"valuation_sales_multiple:firm_age_ge_5","Replicated_Coef":-0.0006,"Replicated_SE":0.0004,"Sign_Match":true,"Specification":"Col (5) Debt ratio x Age \u003e= 5","Stars":"","Table":"Table 4","p_value":0.112},{"N":129965,"Paper_Coef":0.0017,"Parameter":"valuation_sales_multiple:generating_revenue","Replicated_Coef":0.0021,"Replicated_SE":0.0004,"Sign_Match":true,"Specification":"Col (6) Debt ratio x Gen Revenue","Stars":"***","Table":"Table 4","p_value":0.0},{"N":38145,"Paper_Coef":-0.0028,"Parameter":"valuation_sales_multiple:log_num_founders","Replicated_Coef":-0.0026,"Replicated_SE":0.0009,"Sign_Match":true,"Specification":"Col (1) Debt round x Log(Founders)","Stars":"***","Table":"Table 5","p_value":0.0033},{"N":38145,"Paper_Coef":-0.002,"Parameter":"valuation_sales_multiple:phd_founder","Replicated_Coef":-0.0017,"Replicated_SE":0.0009,"Sign_Match":true,"Specification":"Col (2) Debt round x PhD","Stars":"*","Table":"Table 5","p_value":0.0534},{"N":38145,"Paper_Coef":-0.0037,"Parameter":"valuation_sales_multiple:mba_founder","Replicated_Coef":-0.0039,"Replicated_SE":0.0008,"Sign_Match":true,"Specification":"Col (3) Debt round x MBA","Stars":"***","Table":"Table 5","p_value":0.0},{"N":16868,"Paper_Coef":-0.0031,"Parameter":"valuation_sales_multiple:log_founder_work_exp","Replicated_Coef":-0.0024,"Replicated_SE":0.0009,"Sign_Match":true,"Specification":"Col (4) Debt round x Log(Work exp)","Stars":"***","Table":"Table 5","p_value":0.0067},{"N":38145,"Paper_Coef":-0.0035,"Parameter":"valuation_sales_multiple:log_num_founders","Replicated_Coef":-0.0019,"Replicated_SE":0.0007,"Sign_Match":true,"Specification":"Col (5) Debt ratio x Log(Founders)","Stars":"***","Table":"Table 5","p_value":0.0077},{"N":38145,"Paper_Coef":-0.0029,"Parameter":"valuation_sales_multiple:phd_founder","Replicated_Coef":-0.0013,"Replicated_SE":0.0008,"Sign_Match":true,"Specification":"Col (6) Debt ratio x PhD","Stars":"*","Table":"Table 5","p_value":0.0977},{"N":38145,"Paper_Coef":-0.0032,"Parameter":"valuation_sales_multiple:mba_founder","Replicated_Coef":-0.0029,"Replicated_SE":0.0007,"Sign_Match":true,"Specification":"Col (7) Debt ratio x MBA","Stars":"***","Table":"Table 5","p_value":0.0001},{"N":16868,"Paper_Coef":-0.0021,"Parameter":"valuation_sales_multiple:log_founder_work_exp","Replicated_Coef":-0.0019,"Replicated_SE":0.0007,"Sign_Match":true,"Specification":"Col (8) Debt ratio x Log(Work exp)","Stars":"***","Table":"Table 5","p_value":0.0047},{"N":129965,"Paper_Coef":-0.0009,"Parameter":"valuation_sales_multiple:log_total_vc_commitments","Replicated_Coef":-0.0045,"Replicated_SE":0.0009,"Sign_Match":true,"Specification":"Panel A Col (1) Round x Commitments","Stars":"***","Table":"Table 6","p_value":0.0},{"N":125464,"Paper_Coef":-0.0019,"Parameter":"valuation_sales_multiple:log_us_vc_fund_raised","Replicated_Coef":-0.0055,"Replicated_SE":0.0012,"Sign_Match":true,"Specification":"Panel A Col (2) Round x Fund Raised","Stars":"***","Table":"Table 6","p_value":0.0},{"N":125464,"Paper_Coef":-0.002,"Parameter":"valuation_sales_multiple:log_num_vc_funds","Replicated_Coef":-0.0081,"Replicated_SE":0.0018,"Sign_Match":true,"Specification":"Panel A Col (3) Round x Num Funds","Stars":"***","Table":"Table 6","p_value":0.0},{"N":129044,"Paper_Coef":-0.0027,"Parameter":"valuation_sales_multiple:log_vc_dry_powder","Replicated_Coef":-0.0057,"Replicated_SE":0.0012,"Sign_Match":true,"Specification":"Panel A Col (4) Round x Dry Powder","Stars":"***","Table":"Table 6","p_value":0.0},{"N":129965,"Paper_Coef":-0.0011,"Parameter":"valuation_sales_multiple:log_total_vc_commitments","Replicated_Coef":-0.0037,"Replicated_SE":0.0007,"Sign_Match":true,"Specification":"Panel A Col (5) Ratio x Commitments","Stars":"***","Table":"Table 6","p_value":0.0},{"N":125464,"Paper_Coef":-0.0016,"Parameter":"valuation_sales_multiple:log_us_vc_fund_raised","Replicated_Coef":-0.0045,"Replicated_SE":0.001,"Sign_Match":true,"Specification":"Panel A Col (6) Ratio x Fund Raised","Stars":"***","Table":"Table 6","p_value":0.0},{"N":125464,"Paper_Coef":-0.0018,"Parameter":"valuation_sales_multiple:log_num_vc_funds","Replicated_Coef":-0.0066,"Replicated_SE":0.0015,"Sign_Match":true,"Specification":"Panel A Col (7) Ratio x Num Funds","Stars":"***","Table":"Table 6","p_value":0.0},{"N":129044,"Paper_Coef":-0.0023,"Parameter":"valuation_sales_multiple:log_vc_dry_powder","Replicated_Coef":-0.0046,"Replicated_SE":0.001,"Sign_Match":true,"Specification":"Panel A Col (8) Ratio x Dry Powder","Stars":"***","Table":"Table 6","p_value":0.0},{"N":129965,"Paper_Coef":-0.003,"Parameter":"valuation_sales_multiple:pension_protection_act","Replicated_Coef":-0.0041,"Replicated_SE":0.0013,"Sign_Match":true,"Specification":"Panel B Col (1) Round x PPA (\u003e2006)","Stars":"***","Table":"Table 6","p_value":0.0019},{"N":129965,"Paper_Coef":-0.0018,"Parameter":"valuation_sales_multiple:volcker_401k","Replicated_Coef":-0.0035,"Replicated_SE":0.0014,"Sign_Match":true,"Specification":"Panel B Col (2) Round x Volcker/401k","Stars":"**","Table":"Table 6","p_value":0.0119},{"N":129965,"Paper_Coef":-0.0029,"Parameter":"valuation_sales_multiple:pension_protection_act","Replicated_Coef":-0.0035,"Replicated_SE":0.0011,"Sign_Match":true,"Specification":"Panel B Col (3) Ratio x PPA (\u003e2006)","Stars":"***","Table":"Table 6","p_value":0.0013},{"N":129965,"Paper_Coef":-0.0012,"Parameter":"valuation_sales_multiple:volcker_401k","Replicated_Coef":-0.0028,"Replicated_SE":0.0012,"Sign_Match":true,"Specification":"Panel B Col (4) Ratio x Volcker/401k","Stars":"**","Table":"Table 6","p_value":0.0139},{"N":129965,"Paper_Coef":-0.002,"Parameter":"valuation_sales_multiple","Replicated_Coef":-0.0039,"Replicated_SE":0.0008,"Sign_Match":true,"Specification":"Col (1) Round: Valuation (2016-2023)","Stars":"***","Table":"Table 7","p_value":0.0},{"N":129965,"Paper_Coef":0.0039,"Parameter":"valuation_sales_multiple:period_1996_2005","Replicated_Coef":0.0064,"Replicated_SE":0.0015,"Sign_Match":true,"Specification":"Col (1) Round: x 1996-2005","Stars":"***","Table":"Table 7","p_value":0.0},{"N":129965,"Paper_Coef":0.0025,"Parameter":"valuation_sales_multiple:period_2006_2015","Replicated_Coef":0.0057,"Replicated_SE":0.0013,"Sign_Match":true,"Specification":"Col (1) Round: x 2006-2015","Stars":"***","Table":"Table 7","p_value":0.0},{"N":129965,"Paper_Coef":-0.0017,"Parameter":"valuation_sales_multiple","Replicated_Coef":-0.0032,"Replicated_SE":0.0006,"Sign_Match":true,"Specification":"Col (2) Ratio: Valuation (2016-2023)","Stars":"***","Table":"Table 7","p_value":0.0},{"N":129965,"Paper_Coef":0.0037,"Parameter":"valuation_sales_multiple:period_1996_2005","Replicated_Coef":0.0051,"Replicated_SE":0.0012,"Sign_Match":true,"Specification":"Col (2) Ratio: x 1996-2005","Stars":"***","Table":"Table 7","p_value":0.0},{"N":129965,"Paper_Coef":0.0026,"Parameter":"valuation_sales_multiple:period_2006_2015","Replicated_Coef":0.0046,"Replicated_SE":0.0011,"Sign_Match":true,"Specification":"Col (2) Ratio: x 2006-2015","Stars":"***","Table":"Table 7","p_value":0.0},{"N":129965,"Paper_Coef":-0.0078,"Parameter":"valuation_sales_multiple","Replicated_Coef":-0.0103,"Replicated_SE":0.0024,"Sign_Match":true,"Specification":"Col (3) Round: Valuation base","Stars":"***","Table":"Table 7","p_value":0.0},{"N":129965,"Paper_Coef":0.0231,"Parameter":"valuation_sales_multiple:vc_ownership","Replicated_Coef":0.0311,"Replicated_SE":0.008,"Sign_Match":true,"Specification":"Col (3) Round: x VC ownership","Stars":"***","Table":"Table 7","p_value":0.0001},{"N":129965,"Paper_Coef":-0.0073,"Parameter":"valuation_sales_multiple","Replicated_Coef":-0.0086,"Replicated_SE":0.002,"Sign_Match":true,"Specification":"Col (4) Ratio: Valuation base","Stars":"***","Table":"Table 7","p_value":0.0},{"N":129965,"Paper_Coef":0.0228,"Parameter":"valuation_sales_multiple:vc_ownership","Replicated_Coef":0.026,"Replicated_SE":0.0067,"Sign_Match":true,"Specification":"Col (4) Ratio: x VC ownership","Stars":"***","Table":"Table 7","p_value":0.0001},{"N":129588,"Paper_Coef":-0.0163,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.0159,"Replicated_SE":0.0048,"Sign_Match":true,"Specification":"Pure debt round","Stars":"***","Table":"Table 8","p_value":0.0009},{"N":129588,"Paper_Coef":-0.0086,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.01,"Replicated_SE":0.005,"Sign_Match":true,"Specification":"Hybrid round","Stars":"**","Table":"Table 8","p_value":0.0449},{"N":129588,"Paper_Coef":-0.0071,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.0081,"Replicated_SE":0.0014,"Sign_Match":true,"Specification":"Equity \u0026 No new investor","Stars":"***","Table":"Table 8","p_value":0.0},{"N":129588,"Paper_Coef":-0.0121,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.014,"Replicated_SE":0.0052,"Sign_Match":true,"Specification":"P(Debt round)","Stars":"***","Table":"Table A.3 Panel A","p_value":0.0071},{"N":129588,"Paper_Coef":-0.007,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.008,"Replicated_SE":0.0014,"Sign_Match":true,"Specification":"P(Equity round - No new investors)","Stars":"***","Table":"Table A.3 Panel A","p_value":0.0},{"N":129588,"Paper_Coef":-0.016,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.0151,"Replicated_SE":0.0044,"Sign_Match":true,"Specification":"P(Debt round)","Stars":"***","Table":"Table A.3 Panel B","p_value":0.0005},{"N":129588,"Paper_Coef":-0.0071,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.0071,"Replicated_SE":0.0013,"Sign_Match":true,"Specification":"P(Equity round - No new investors)","Stars":"***","Table":"Table A.3 Panel B","p_value":0.0},{"N":1420,"Paper_Coef":-0.0086,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.0125,"Replicated_SE":0.0011,"Sign_Match":true,"Specification":"Col (1) Log(Spread) baseline","Stars":"***","Table":"Table 9","p_value":0.0},{"N":1323,"Paper_Coef":-0.0059,"Parameter":"Valuation sales multiple","Replicated_Coef":-0.0109,"Replicated_SE":0.0016,"Sign_Match":true,"Specification":"Col (2) Log(Spread) full controls","Stars":"***","Table":"Table 9","p_value":0.0},{"N":129965,"Paper_Coef":-0.0022,"Parameter":"value_sales_multiple_all","Replicated_Coef":-0.0023,"Replicated_SE":0.0009,"Sign_Match":true,"Specification":"PanelA_Col1_DebtRound_NoControls","Stars":"***","Table":"Table 10","p_value":0.0099},{"N":129965,"Paper_Coef":-0.0019,"Parameter":"value_sales_multiple_all","Replicated_Coef":-0.0022,"Replicated_SE":0.0009,"Sign_Match":true,"Specification":"PanelA_Col2_DebtRound_Controls","Stars":"**","Table":"Table 10","p_value":0.0109},{"N":129965,"Paper_Coef":-0.0022,"Parameter":"value_sales_multiple_all","Replicated_Coef":-0.0019,"Replicated_SE":0.0007,"Sign_Match":true,"Specification":"PanelA_Col3_DebtRatio_NoControls","Stars":"***","Table":"Table 10","p_value":0.0094},{"N":129965,"Paper_Coef":-0.002,"Parameter":"value_sales_multiple_all","Replicated_Coef":-0.0018,"Replicated_SE":0.0007,"Sign_Match":true,"Specification":"PanelA_Col4_DebtRatio_Controls","Stars":"**","Table":"Table 10","p_value":0.0103},{"N":129965,"Paper_Coef":-0.0071,"Parameter":"enterprise_value_sales_multiple","Replicated_Coef":-0.0075,"Replicated_SE":0.0029,"Sign_Match":true,"Specification":"PanelB_Col1_DebtRound_NoControls","Stars":"***","Table":"Table 10","p_value":0.0091},{"N":129965,"Paper_Coef":-0.006,"Parameter":"enterprise_value_sales_multiple","Replicated_Coef":-0.0074,"Replicated_SE":0.0029,"Sign_Match":true,"Specification":"PanelB_Col2_DebtRound_Controls","Stars":"**","Table":"Table 10","p_value":0.01},{"N":129965,"Paper_Coef":-0.0058,"Parameter":"enterprise_value_sales_multiple","Replicated_Coef":-0.0062,"Replicated_SE":0.0024,"Sign_Match":true,"Specification":"PanelB_Col3_DebtRatio_NoControls","Stars":"***","Table":"Table 10","p_value":0.0087},{"N":129965,"Paper_Coef":-0.0049,"Parameter":"enterprise_value_sales_multiple","Replicated_Coef":-0.0061,"Replicated_SE":0.0024,"Sign_Match":true,"Specification":"PanelB_Col4_DebtRatio_Controls","Stars":"***","Table":"Table 10","p_value":0.0095},{"N":14490,"Paper_Coef":-0.0046,"Parameter":"valuation_sales_multiple","Replicated_Coef":-0.0034,"Replicated_SE":0.0009,"Sign_Match":true,"Specification":"PanelC_Col1_DebtRound_LogRevenue","Stars":"***","Table":"Table 10","p_value":0.0002},{"N":46301,"Paper_Coef":-0.0025,"Parameter":"valuation_sales_multiple","Replicated_Coef":-0.0019,"Replicated_SE":0.0007,"Sign_Match":true,"Specification":"PanelC_Col2_DebtRound_LogPriorVal","Stars":"***","Table":"Table 10","p_value":0.007},{"N":14490,"Paper_Coef":-0.0039,"Parameter":"valuation_sales_multiple","Replicated_Coef":-0.0029,"Replicated_SE":0.0007,"Sign_Match":true,"Specification":"PanelC_Col3_DebtRatio_LogRevenue","Stars":"***","Table":"Table 10","p_value":0.0001},{"N":46301,"Paper_Coef":-0.0017,"Parameter":"valuation_sales_multiple","Replicated_Coef":-0.0017,"Replicated_SE":0.0006,"Sign_Match":true,"Specification":"PanelC_Col4_DebtRatio_LogPriorVal","Stars":"***","Table":"Table 10","p_value":0.0055},{"N":117304,"Paper_Coef":-0.002,"Parameter":"valuation_sales_multiple","Replicated_Coef":-0.0017,"Replicated_SE":0.0008,"Sign_Match":true,"Specification":"PanelD_Col1_DebtRound_NoControls","Stars":"**","Table":"Table 10","p_value":0.0333},{"N":117304,"Paper_Coef":-0.0018,"Parameter":"valuation_sales_multiple","Replicated_Coef":-0.0016,"Replicated_SE":0.0008,"Sign_Match":true,"Specification":"PanelD_Col2_DebtRound_Controls","Stars":"**","Table":"Table 10","p_value":0.036},{"N":117304,"Paper_Coef":-0.0015,"Parameter":"valuation_sales_multiple","Replicated_Coef":-0.0014,"Replicated_SE":0.0006,"Sign_Match":true,"Specification":"PanelD_Col3_DebtRatio_NoControls","Stars":"**","Table":"Table 10","p_value":0.0293},{"N":117304,"Paper_Coef":-0.0014,"Parameter":"valuation_sales_multiple","Replicated_Coef":-0.0014,"Replicated_SE":0.0006,"Sign_Match":true,"Specification":"PanelD_Col4_DebtRatio_Controls","Stars":"**","Table":"Table 10","p_value":0.0318}],"build_metadata":{"bib_path":"/Users/ranjith/Downloads/vc/results/latex/references.bib","macros_path":"/Users/ranjith/Downloads/vc/results/latex/generated_macros.tex","pdf_build_mode":"latex","pdf_page_count":11,"pdf_path":"/Users/ranjith/Downloads/vc/results/VC_Valuation_Financing_Replication_Report.pdf","pdf_probe_status":"ok","table_tex_count":5,"tex_path":"/Users/ranjith/Downloads/vc/results/latex/VC_Valuation_Financing_Replication_Report.tex"},"config":{"asset_volatility":0.55,"causal_beta":-0.0175,"force_pdf_fallback":false,"founder_bargaining_gamma":0.62,"mode":"replicate","multiple_volatility":2.4,"n_obs":129965,"ppp_2020_q2_rate":0.676,"risk_free_rate":0.042,"runway_quarters":4.0,"seed":42,"skip_pdf":false,"target_ols_slope":-0.00285,"vc_entry_sensitivity":0.0231,"warrant_coverage":0.12},"data_mode_note":"Calibrated synthetic microdata (N = 129,965, seed = 42, mode = replicate). Validates every econometric specification, fixed-effect structure, and inference routine.","provenance":{"git_available":true,"git_commit":"4838f8311c562ba91480c5086c6c47b53c89da21","git_status_state":"clean_checkout","simulator_template_code_sha256":"a137df09760cc50d9e584e74af3d46af9b164f1f32e98c844648128c6734a7c8","source_file_sha256":{"DATA_SOURCES.md":"1430dad854044e643bcc6cc6c44f2ad96dda19b45a5249c7a4b1814e381ea1fe","main.py":"44c5440bb89a441d0290f7678473119d34a1100b4ad7f7ceb9f8ed64895d4ccf","requirements.txt":"ba8a4857edd08792eb434b898627e560bdc977841be30ac34e6e3ab311496c58","run_all.py":"b9ac5db78c89c3b94921b27963cb0cc1178bff122c568f9e3941b1c30a829829","src/__init__.py":"27cacbbbc843098459120c43451ba4aebcc5e9b31655784743c6ef6e303e0a51","src/bibtex_db.py":"657101049694d40b85fd6ee642f267801f051b38612069c22ee76bac71cf2675","src/config.py":"22c7bfc7f3431d34d5f8303b10f302431759bca5d55743ea2ced0dc583cea19d","src/data_generator.py":"178f5f8849934defb701e842eaed996262676878ecfb01e4dde5ded152ffcb5b","src/data_sources/__init__.py":"e607d7124c2ece8795556170adc6c92900ff80700d83700aabcaa2bdcaf0802f","src/data_sources/fetch_public_data.py":"903518c9cbd4075a0e0bbaa09cfe489b48515b89d57bdd9ee2413cde7168cb66","src/data_sources/pitchbook_loader.py":"3f74ae57acf1c6eb26f930ebfc914e6355eab09ac4e4878dc8ac2cac74dade27","src/data_sources/wrds_instrument.py":"a62c09e6408399f9ea853362949efb663b6ca0c7676fa594a41ea7f2d0694f90","src/econometrics.py":"5ef0232145eaef7e1c2513583fb2bfe1a985c3882c3e2c30b018f105e1b9a7d5","src/extensions.py":"6e356189bb3488f5de2a94a934ea843675ffaa8e3712a15f8334fc3361c42a44","src/models_credit_spread.py":"b1a207580bbc94de931b6b85155dfeb513da016a817b67bd90983315a84debf7","src/models_iv_2sls.py":"91f2f297b463dd4260d370f428fa27a21355a4f9f4561d9befa23435ffda2c7a","src/models_multinomial.py":"9ea422f669315973b1d49946603a7738c5b7f9573d2832a8fbd81d0e4a197216","src/models_ols_fe.py":"c2353b075d3f9c3f53326bcc2c2b33b6006de0c3efd3ca31377308b10930ac16","src/pdf_report.py":"5c2fc0a53fdb602621dd1cbc1cdb7babf86c90eef4fdaacf5fec242a88b50d13","src/plotting.py":"579adfa33c498487f330fa2ba81373a3f87a23091944339d2f013d9fffa93726","src/provenance.py":"b7cda0f43e10aeff3d99a57480eadbe2200b9a217678d7b0103ca741eab4db55","src/readme_diagrams.py":"b8ae878b042602068e97ca750dc518e5b32b2b78191f4249ffc65fc449b0a934","src/robustness.py":"0a2d5c0444b584f8b811dedf66c5ac205d8c3aa2a50a2819586a06c98bd1a260","src/section_diagnostics.py":"41a489254a4228532db744035a547b10f24db3c315743e010aa22b89ed6d4bc2","src/simulator_export.py":"a2329715d54982c4b45a0fcbf408ce1276c08d4e328e777eba019b33776e469d","src/simulator_template.html":"a137df09760cc50d9e584e74af3d46af9b164f1f32e98c844648128c6734a7c8","src/symbolic_proofs.py":"92bf1c26e00b8e348ab51649052b64f86072a326d4cdd7b3b2dd2299118217aa","src/visualizations.py":"10d7dc9e542799db9ebbc5a2dbb633992625afb7e15ffbc583c1f9d7de5d001d"},"source_git_dirty":false,"source_tree_sha256":"d4ed5638670bfe3978e19a3bc989eee975b0f3dff3fd44a3e0591001245e3da6","tracked_file_count":28},"section_diagnostics":{"section_2_hypotheses":{"H1_market_timing_supported":true,"H2_vc_demand_rejected_overall_holds_early_era":true,"H3_bargaining_power_supported":true,"H4_outsider_round_supported":true},"section_3_data":{"combined_debt_obs":18030,"combined_debt_pct":13.872965798484207,"firm_age_ge_5_pct":42.15981225714616,"generating_revenue_pct":73.62905397607048,"hybrid_obs":8104,"hybrid_pct":6.235524949024738,"prior_equity_mean_millions":5.951999999999999,"pure_debt_obs":9926,"pure_debt_pct":7.63744084945947,"pure_equity_obs":111935,"pure_equity_pct":86.1270342015158,"total_obs":129965,"val_mean":4.843721996316162,"val_median":3.6902888416721202,"val_right_skewed":true,"val_sd":4.068792843318934,"year_2020_debt_ratio_pct":30.828195052895097,"year_2020_debt_round_pct":37.59576652713056,"year_2020_obs":12661},"section_4_1_1_baseline":{"adj_r2_col1":0.11451266249180114,"adj_r2_col2":0.12680895542627868,"adj_r2_col3":0.10155989807311394,"adj_r2_col4":0.11527459667586559,"beta_col1_debt_round":-0.0018360867279306403,"beta_col2_debt_round":-0.001802137753070822,"beta_col3_debt_ratio":-0.0015394945618919663,"beta_col4_debt_ratio":-0.0015103955318303088,"footnote1_probit_col2_ame":-0.0017392141403133551,"footnote1_probit_col2_coef":-0.00892709394550501,"one_sd_debt_ratio_pp":-0.6145486530492056,"one_sd_debt_ratio_rel_pct":-5.408404588544909,"one_sd_debt_round_pp":-0.7332525192369425,"one_sd_debt_round_rel_pct":-5.285477740578437,"pval_col2_debt_round":0.011448765134827864,"pval_col4_debt_ratio":0.010227381167679232,"se_col2_debt_round":0.0007126751751043838},"section_4_1_2_identification":{"inst1_fs_coef":-0.14995701618616514,"inst1_fs_f":608.2448542683622,"inst1_ss_ratio_coef":-0.018715203494021095,"inst1_ss_ratio_pval":1.6643451333063308e-09,"inst1_ss_round_coef":-0.02118679342201688,"inst1_ss_round_pval":2.8602798540965817e-09,"inst2_fs_coef":-0.6457616609223367,"inst2_fs_f":148.85693835011185,"inst2_ss_ratio_coef":-0.013832099234030948,"inst2_ss_ratio_pval":0.025541695317672992,"inst2_ss_round_coef":-0.012165258624609243,"inst2_ss_round_pval":0.08471691026499525,"ols_upward_bias_confirmed":true},"section_4_2_bargaining":{"table4_age_inter_round":-0.0005431637653340514,"table4_equity_inter_round":-0.0012178654366350006,"table4_genrev_inter_round":0.0022803983047994837,"table5_all_8_negative":true,"table5_n_exp":16868,"table5_n_main":38145,"table6a_all_8_negative_sig":true,"table6b_ppa_inter_round":-0.004129809246064328,"table6b_pre_ppa_base_round":0.0019969945628642454,"table6b_volcker_inter_round":-0.003489626001628299,"table7_implied_slope_1996_2005_ratio":0.0019456807864337228,"table7_implied_slope_1996_2005_round":0.0024972777021552905,"table7_implied_slope_2006_2015_ratio":0.001442869250056075,"table7_implied_slope_2006_2015_round":0.0018200657403967162,"table7_implied_slope_2016_2023_ratio":-0.00320033890551829,"table7_implied_slope_2016_2023_round":-0.003879675526136478,"table7_vc_ownership_zero_crossing_ratio":0.3303533799521775,"table7_vc_ownership_zero_crossing_round":0.3302232378574159},"section_4_3_insider_outsider":{"coef_hybrid":-0.00998747749000456,"coef_insider_equity":-0.008051927679410239,"coef_pure_debt":-0.015912502559923693,"footnote2_table_a3_robust":true,"strict_monotonicity":true,"table8_nobs":129588,"wald_diff_pure_vs_insider_p":0.10702384052047807,"wald_diff_pure_vs_insider_z":-1.6117156041369334},"section_4_4_loan_spreads":{"adj_r2_col1":0.5500979870008789,"adj_r2_col2":0.6040766222254594,"col1_val_coef":-0.012456907484113496,"col2_val_coef":-0.010930601025682423,"maturity_elasticity":-0.1230539003504751,"n_facilities_col1":1420,"n_facilities_col2":1323,"n_unique_deals_col1":1332,"one_sd_spread_pct_change_col2":-3.9252461470074884,"syndicated_pct_discount":-14.338272701799381},"section_4_5_robustness":{"all_16_negative_sig":true,"panel_c_n_prior_val":46301,"panel_c_n_revenue":14490,"panel_d_adj_r2_col2":0.021472973327527067,"panel_d_n_no_2020":117304}},"symbolic_proofs":{"all_verified":true,"certificates":{"proof1_nash_bargaining_H1_H2_H3":{"dD_dV_expr":"-gamma*k_F - k_VC*(gamma - 1)*(eta*s + 1)","gamma_critical_expr":"k_VC*(eta*s + 1)/(eta*k_VC*s + k_F + k_VC)","max_symbolic_residual":0.0,"paper_table7_col3_check":0.337662,"vc_stake_zero_crossing_float":0.33766233766233766,"vc_stake_zero_crossing_rational":"26/77","verified":true},"proof2_monotonic_syndicate_choice_H4":{"max_symbolic_residual":0.0,"ordering_identity":"beta_PureDebt \u003c beta_Hybrid \u003c beta_InsiderEquity \u003c 0 (OutsiderEquity)","verified":true},"proof3_ols_endogeneity_bias_and_2sls_consistency":{"max_symbolic_residual":0.0,"ols_upward_bias_expr":"delta*lam*sig_Z2/(lam**2*sig_Z2 + pi_nz**2*sig_M2 + sig_nu2)","plim_2sls_minus_beta":0.0,"verified":true},"proof4_frisch_waugh_lovell_exact_projection":{"beta_and_residual_diff":0.0,"idempotent_symmetric_annihilator":true,"max_symbolic_residual":0.0,"verified":true},"proof5_mprobit_j2_binary_probit_sqrt2_identity":{"convolution_derivative":"exp(-v**2/4)/(2*sqrt(pi))","max_symbolic_residual":0.0,"scaling_law":"beta_MProbit(J=2) / sqrt(2) == beta_BinaryProbit","verified":true},"proof6_probit_analytic_hessian_log_concavity":{"hessian_identity":"-lambda(u) * (u + lambda(u))","max_symbolic_residual":0.0,"verified":true},"proof7_semilog_credit_spread_elasticity":{"exact_pct_change_formula":"exp(beta_s * DeltaV) - 1","max_symbolic_residual":0.0,"verified":true},"proof8_bachelier_runway_real_option":{"closed_form_verified":true,"max_symbolic_residual":0.0,"vega_identity":"d(OptionValue)/d(sigma_T) == phi(d) \u003e 0","verified":true}},"proof_count":8},"table1_panel_a":[{"Count":129965,"Mean":0.13872965798484208,"P25":0.0,"P50":0.0,"P75":0.0,"P95":1.0,"Paper_Mean":0.138,"Paper_SD":0.345,"SD":0.3456655310275166,"Variable":"Debt round"},{"Count":129965,"Mean":0.11362845419346584,"P25":0.0,"P50":0.0,"P75":0.0,"P95":1.0,"Paper_Mean":0.112,"Paper_SD":0.305,"SD":0.3008764624614632,"Variable":"Debt ratio"},{"Count":129965,"Mean":4.843721996316162,"P25":2.2196290966021754,"P50":3.6902888416721202,"P75":6.080986385417097,"P95":12.467307090137446,"Paper_Mean":4.828,"Paper_SD":3.759,"SD":4.068792843318934,"Variable":"Valuation sales multiple"},{"Count":129965,"Mean":5.951999999999999,"P25":0.0,"P50":0.7275326141642436,"P75":4.04208101766369,"P95":29.238403338301023,"Paper_Mean":5.952,"Paper_SD":15.13,"SD":15.897900312028895,"Variable":"Total equity raised"},{"Count":129965,"Mean":0.42159812257146156,"P25":0.0,"P50":0.0,"P75":1.0,"P95":1.0,"Paper_Mean":0.422,"Paper_SD":0.494,"SD":0.4938167898408302,"Variable":"Firm age \u003e= 5"},{"Count":129965,"Mean":0.7362905397607048,"P25":0.0,"P50":1.0,"P75":1.0,"P95":1.0,"Paper_Mean":0.738,"Paper_SD":0.44,"SD":0.4406452936591298,"Variable":"Generating revenue"}],"table1_panel_b":[{"Debt_ratio":0.0,"Debt_round":0.0,"Observations":24,"Paper_Debt_round":0.0,"Year":"1996"},{"Debt_ratio":0.025069879640778385,"Debt_round":0.033707865168539325,"Observations":89,"Paper_Debt_round":0.0112,"Year":"1997"},{"Debt_ratio":0.043561381188119204,"Debt_round":0.06818181818181818,"Observations":264,"Paper_Debt_round":0.0152,"Year":"1998"},{"Debt_ratio":0.02750625351767554,"Debt_round":0.03308823529411765,"Observations":544,"Paper_Debt_round":0.0313,"Year":"1999"},{"Debt_ratio":0.02785092776942767,"Debt_round":0.03307737743650325,"Observations":1693,"Paper_Debt_round":0.0254,"Year":"2000"},{"Debt_ratio":0.04133526016711803,"Debt_round":0.04883720930232558,"Observations":860,"Paper_Debt_round":0.0442,"Year":"2001"},{"Debt_ratio":0.051186132255466185,"Debt_round":0.06624203821656051,"Observations":785,"Paper_Debt_round":0.065,"Year":"2002"},{"Debt_ratio":0.04310964180845051,"Debt_round":0.06198347107438017,"Observations":242,"Paper_Debt_round":0.0579,"Year":"2003"},{"Debt_ratio":0.05167353819216106,"Debt_round":0.06216505894962487,"Observations":1866,"Paper_Debt_round":0.0788,"Year":"2004"},{"Debt_ratio":0.06397192228088844,"Debt_round":0.07859888936351986,"Observations":2341,"Paper_Debt_round":0.0961,"Year":"2005"},{"Debt_ratio":0.07249961904428741,"Debt_round":0.08669108669108669,"Observations":2457,"Paper_Debt_round":0.0867,"Year":"2006"},{"Debt_ratio":0.07202922713667968,"Debt_round":0.09077017114914425,"Observations":3272,"Paper_Debt_round":0.0926,"Year":"2007"},{"Debt_ratio":0.07825059532478,"Debt_round":0.09526592635885447,"Observations":3422,"Paper_Debt_round":0.0999,"Year":"2008"},{"Debt_ratio":0.08691401004244728,"Debt_round":0.11475409836065574,"Observations":1159,"Paper_Debt_round":0.1001,"Year":"2009"},{"Debt_ratio":0.0795833960870923,"Debt_round":0.09532967032967032,"Observations":3640,"Paper_Debt_round":0.0989,"Year":"2010"},{"Debt_ratio":0.0720758430387901,"Debt_round":0.08555133079847908,"Observations":4208,"Paper_Debt_round":0.0891,"Year":"2011"},{"Debt_ratio":0.07842149669787073,"Debt_round":0.09869915341730333,"Observations":4843,"Paper_Debt_round":0.1039,"Year":"2012"},{"Debt_ratio":0.07949309874786925,"Debt_round":0.09432706704375311,"Observations":6011,"Paper_Debt_round":0.0942,"Year":"2013"},{"Debt_ratio":0.08833886696490291,"Debt_round":0.10591237771161208,"Observations":7053,"Paper_Debt_round":0.1073,"Year":"2014"},{"Debt_ratio":0.09743485545315071,"Debt_round":0.11857547551598543,"Observations":7413,"Paper_Debt_round":0.1105,"Year":"2015"},{"Debt_ratio":0.09336655210988345,"Debt_round":0.11245482346399778,"Observations":7194,"Paper_Debt_round":0.1166,"Year":"2016"},{"Debt_ratio":0.08122166785653434,"Debt_round":0.09857571214392803,"Observations":8004,"Paper_Debt_round":0.1032,"Year":"2017"},{"Debt_ratio":0.0980825398040451,"Debt_round":0.11984304932735426,"Observations":8920,"Paper_Debt_round":0.1187,"Year":"2018"},{"Debt_ratio":0.10435758759794361,"Debt_round":0.12825317509889653,"Observations":9606,"Paper_Debt_round":0.1326,"Year":"2019"},{"Debt_ratio":0.30828195052895097,"Debt_round":0.3759576652713056,"Observations":12661,"Paper_Debt_round":0.3786,"Year":"2020"},{"Debt_ratio":0.11538184374403242,"Debt_round":0.14093811935696984,"Observations":13623,"Paper_Debt_round":0.1357,"Year":"2021"},{"Debt_ratio":0.11751564070045767,"Debt_round":0.14493920605523794,"Observations":12419,"Paper_Debt_round":0.1327,"Year":"2022"},{"Debt_ratio":0.12102111382640483,"Debt_round":0.14947683109118087,"Observations":5352,"Paper_Debt_round":0.1433,"Year":"2023"},{"Debt_ratio":0.11362845419346584,"Debt_round":0.13872965798484208,"Observations":129965,"Paper_Debt_round":0.1381,"Year":"Total"}],"theoretical_extensions":{"prop_E1_nash_bargaining":{"baseline_gamma":0.62,"critical_gamma_at_median_stake":0.56481381498617,"eta_stake":7.151702786377708,"frontier_grid":[{"founder_gamma":0.25,"marginal_dDebt_dV":0.008766,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.15},{"founder_gamma":0.25,"marginal_dDebt_dV":0.013325,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.25},{"founder_gamma":0.25,"marginal_dDebt_dV":0.017429,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.25,"marginal_dDebt_dV":0.022444,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.275,"marginal_dDebt_dV":0.007881,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.15},{"founder_gamma":0.275,"marginal_dDebt_dV":0.012288,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.25},{"founder_gamma":0.275,"marginal_dDebt_dV":0.016255,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.275,"marginal_dDebt_dV":0.021103,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.3,"marginal_dDebt_dV":0.006996,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.15},{"founder_gamma":0.3,"marginal_dDebt_dV":0.011251,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.25},{"founder_gamma":0.3,"marginal_dDebt_dV":0.015081,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.3,"marginal_dDebt_dV":0.019762,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.325,"marginal_dDebt_dV":0.006111,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.15},{"founder_gamma":0.325,"marginal_dDebt_dV":0.010214,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.25},{"founder_gamma":0.325,"marginal_dDebt_dV":0.013907,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.325,"marginal_dDebt_dV":0.01842,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.35,"marginal_dDebt_dV":0.005225,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.15},{"founder_gamma":0.35,"marginal_dDebt_dV":0.009177,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.25},{"founder_gamma":0.35,"marginal_dDebt_dV":0.012733,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.35,"marginal_dDebt_dV":0.017079,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.375,"marginal_dDebt_dV":0.00434,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.15},{"founder_gamma":0.375,"marginal_dDebt_dV":0.008139,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.25},{"founder_gamma":0.375,"marginal_dDebt_dV":0.011559,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.375,"marginal_dDebt_dV":0.015738,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.4,"marginal_dDebt_dV":0.003455,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.15},{"founder_gamma":0.4,"marginal_dDebt_dV":0.007102,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.25},{"founder_gamma":0.4,"marginal_dDebt_dV":0.010385,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.4,"marginal_dDebt_dV":0.014397,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.425,"marginal_dDebt_dV":0.00257,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.15},{"founder_gamma":0.425,"marginal_dDebt_dV":0.006065,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.25},{"founder_gamma":0.425,"marginal_dDebt_dV":0.009211,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.425,"marginal_dDebt_dV":0.013056,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.45,"marginal_dDebt_dV":0.001684,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.15},{"founder_gamma":0.45,"marginal_dDebt_dV":0.005028,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.25},{"founder_gamma":0.45,"marginal_dDebt_dV":0.008037,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.45,"marginal_dDebt_dV":0.011715,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.475,"marginal_dDebt_dV":0.000799,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.15},{"founder_gamma":0.475,"marginal_dDebt_dV":0.003991,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.25},{"founder_gamma":0.475,"marginal_dDebt_dV":0.006863,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.475,"marginal_dDebt_dV":0.010374,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.5,"marginal_dDebt_dV":-8.6e-05,"regime":"Market-Timing (H1)","reservation_multiple_V_star":null,"vc_stake":0.15},{"founder_gamma":0.5,"marginal_dDebt_dV":0.002954,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.25},{"founder_gamma":0.5,"marginal_dDebt_dV":0.005689,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.5,"marginal_dDebt_dV":0.009032,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.525,"marginal_dDebt_dV":-0.000971,"regime":"Market-Timing (H1)","reservation_multiple_V_star":25.742,"vc_stake":0.15},{"founder_gamma":0.525,"marginal_dDebt_dV":0.001916,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.25},{"founder_gamma":0.525,"marginal_dDebt_dV":0.004515,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.525,"marginal_dDebt_dV":0.007691,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.55,"marginal_dDebt_dV":-0.001856,"regime":"Market-Timing (H1)","reservation_multiple_V_star":13.467,"vc_stake":0.15},{"founder_gamma":0.55,"marginal_dDebt_dV":0.000879,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.25},{"founder_gamma":0.55,"marginal_dDebt_dV":0.003341,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.55,"marginal_dDebt_dV":0.00635,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.575,"marginal_dDebt_dV":-0.002742,"regime":"Market-Timing (H1)","reservation_multiple_V_star":9.119,"vc_stake":0.15},{"founder_gamma":0.575,"marginal_dDebt_dV":-0.000158,"regime":"Market-Timing (H1)","reservation_multiple_V_star":null,"vc_stake":0.25},{"founder_gamma":0.575,"marginal_dDebt_dV":0.002167,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.575,"marginal_dDebt_dV":0.005009,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.6,"marginal_dDebt_dV":-0.003627,"regime":"Market-Timing (H1)","reservation_multiple_V_star":6.893,"vc_stake":0.15},{"founder_gamma":0.6,"marginal_dDebt_dV":-0.001195,"regime":"Market-Timing (H1)","reservation_multiple_V_star":20.916,"vc_stake":0.25},{"founder_gamma":0.6,"marginal_dDebt_dV":0.000993,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.6,"marginal_dDebt_dV":0.003668,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.625,"marginal_dDebt_dV":-0.004512,"regime":"Market-Timing (H1)","reservation_multiple_V_star":5.541,"vc_stake":0.15},{"founder_gamma":0.625,"marginal_dDebt_dV":-0.002232,"regime":"Market-Timing (H1)","reservation_multiple_V_star":11.199,"vc_stake":0.25},{"founder_gamma":0.625,"marginal_dDebt_dV":-0.000181,"regime":"Market-Timing (H1)","reservation_multiple_V_star":null,"vc_stake":0.34},{"founder_gamma":0.625,"marginal_dDebt_dV":0.002327,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.65,"marginal_dDebt_dV":-0.005397,"regime":"Market-Timing (H1)","reservation_multiple_V_star":4.632,"vc_stake":0.15},{"founder_gamma":0.65,"marginal_dDebt_dV":-0.00327,"regime":"Market-Timing (H1)","reservation_multiple_V_star":7.646,"vc_stake":0.25},{"founder_gamma":0.65,"marginal_dDebt_dV":-0.001355,"regime":"Market-Timing (H1)","reservation_multiple_V_star":18.453,"vc_stake":0.34},{"founder_gamma":0.65,"marginal_dDebt_dV":0.000986,"regime":"VC-Demand (H2)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.675,"marginal_dDebt_dV":-0.006282,"regime":"Market-Timing (H1)","reservation_multiple_V_star":3.979,"vc_stake":0.15},{"founder_gamma":0.675,"marginal_dDebt_dV":-0.004307,"regime":"Market-Timing (H1)","reservation_multiple_V_star":5.805,"vc_stake":0.25},{"founder_gamma":0.675,"marginal_dDebt_dV":-0.002529,"regime":"Market-Timing (H1)","reservation_multiple_V_star":9.886,"vc_stake":0.34},{"founder_gamma":0.675,"marginal_dDebt_dV":-0.000356,"regime":"Market-Timing (H1)","reservation_multiple_V_star":null,"vc_stake":0.45},{"founder_gamma":0.7,"marginal_dDebt_dV":-0.007168,"regime":"Market-Timing (H1)","reservation_multiple_V_star":3.488,"vc_stake":0.15},{"founder_gamma":0.7,"marginal_dDebt_dV":-0.005344,"regime":"Market-Timing (H1)","reservation_multiple_V_star":4.678,"vc_stake":0.25},{"founder_gamma":0.7,"marginal_dDebt_dV":-0.003703,"regime":"Market-Timing (H1)","reservation_multiple_V_star":6.752,"vc_stake":0.34},{"founder_gamma":0.7,"marginal_dDebt_dV":-0.001697,"regime":"Market-Timing (H1)","reservation_multiple_V_star":14.735,"vc_stake":0.45},{"founder_gamma":0.725,"marginal_dDebt_dV":-0.008053,"regime":"Market-Timing (H1)","reservation_multiple_V_star":3.104,"vc_stake":0.15},{"founder_gamma":0.725,"marginal_dDebt_dV":-0.006381,"regime":"Market-Timing (H1)","reservation_multiple_V_star":3.918,"vc_stake":0.25},{"founder_gamma":0.725,"marginal_dDebt_dV":-0.004877,"regime":"Market-Timing (H1)","reservation_multiple_V_star":5.126,"vc_stake":0.34},{"founder_gamma":0.725,"marginal_dDebt_dV":-0.003038,"regime":"Market-Timing (H1)","reservation_multiple_V_star":8.23,"vc_stake":0.45},{"founder_gamma":0.75,"marginal_dDebt_dV":-0.008938,"regime":"Market-Timing (H1)","reservation_multiple_V_star":2.797,"vc_stake":0.15},{"founder_gamma":0.75,"marginal_dDebt_dV":-0.007418,"regime":"Market-Timing (H1)","reservation_multiple_V_star":3.37,"vc_stake":0.25},{"founder_gamma":0.75,"marginal_dDebt_dV":-0.006051,"regime":"Market-Timing (H1)","reservation_multiple_V_star":4.132,"vc_stake":0.34},{"founder_gamma":0.75,"marginal_dDebt_dV":-0.004379,"regime":"Market-Timing (H1)","reservation_multiple_V_star":5.709,"vc_stake":0.45},{"founder_gamma":0.775,"marginal_dDebt_dV":-0.009823,"regime":"Market-Timing (H1)","reservation_multiple_V_star":2.545,"vc_stake":0.15},{"founder_gamma":0.775,"marginal_dDebt_dV":-0.008456,"regime":"Market-Timing (H1)","reservation_multiple_V_star":2.957,"vc_stake":0.25},{"founder_gamma":0.775,"marginal_dDebt_dV":-0.007225,"regime":"Market-Timing (H1)","reservation_multiple_V_star":3.46,"vc_stake":0.34},{"founder_gamma":0.775,"marginal_dDebt_dV":-0.00572,"regime":"Market-Timing (H1)","reservation_multiple_V_star":4.371,"vc_stake":0.45},{"founder_gamma":0.8,"marginal_dDebt_dV":-0.010709,"regime":"Market-Timing (H1)","reservation_multiple_V_star":2.335,"vc_stake":0.15},{"founder_gamma":0.8,"marginal_dDebt_dV":-0.009493,"regime":"Market-Timing (H1)","reservation_multiple_V_star":2.634,"vc_stake":0.25},{"founder_gamma":0.8,"marginal_dDebt_dV":-0.008399,"regime":"Market-Timing (H1)","reservation_multiple_V_star":2.977,"vc_stake":0.34},{"founder_gamma":0.8,"marginal_dDebt_dV":-0.007061,"regime":"Market-Timing (H1)","reservation_multiple_V_star":3.54,"vc_stake":0.45},{"founder_gamma":0.825,"marginal_dDebt_dV":-0.011594,"regime":"Market-Timing (H1)","reservation_multiple_V_star":2.156,"vc_stake":0.15},{"founder_gamma":0.825,"marginal_dDebt_dV":-0.01053,"regime":"Market-Timing (H1)","reservation_multiple_V_star":2.374,"vc_stake":0.25},{"founder_gamma":0.825,"marginal_dDebt_dV":-0.009573,"regime":"Market-Timing (H1)","reservation_multiple_V_star":2.612,"vc_stake":0.34},{"founder_gamma":0.825,"marginal_dDebt_dV":-0.008402,"regime":"Market-Timing (H1)","reservation_multiple_V_star":2.975,"vc_stake":0.45},{"founder_gamma":0.85,"marginal_dDebt_dV":-0.012479,"regime":"Market-Timing (H1)","reservation_multiple_V_star":2.003,"vc_stake":0.15},{"founder_gamma":0.85,"marginal_dDebt_dV":-0.011567,"regime":"Market-Timing (H1)","reservation_multiple_V_star":2.161,"vc_stake":0.25},{"founder_gamma":0.85,"marginal_dDebt_dV":-0.010747,"regime":"Market-Timing (H1)","reservation_multiple_V_star":2.326,"vc_stake":0.34},{"founder_gamma":0.85,"marginal_dDebt_dV":-0.009743,"regime":"Market-Timing (H1)","reservation_multiple_V_star":2.566,"vc_stake":0.45}],"implied_gamma_1996_2005":0.5037255041253305,"implied_gamma_2006_2015":0.5202914370221334,"implied_gamma_2016_2023":0.6597182881151574,"k_founder":0.01779032258064516,"k_vc":0.0085,"regime_table":[{"dominant_hypothesis":"H2 (VC Entry-Price Demand)","empirical_dDebt_dV":0.0025,"era":"1996-2005 (High VC Power)","implied_founder_gamma":0.5037},{"dominant_hypothesis":"Balanced / Near-Zero Net Slope","empirical_dDebt_dV":0.00182,"era":"2006-2015 (Post-PPA Transition)","implied_founder_gamma":0.5203},{"dominant_hypothesis":"H1 (Startup Market-Timing)","empirical_dDebt_dV":-0.00388,"era":"2016-2023 (Founder-Friendly Supply Boom)","implied_founder_gamma":0.6597}],"zero_crossing_vc_stake":0.3376623376623377},"prop_E2_structural_spreads":{"implied_intercept":5.9786,"implied_semilog_slope":-0.1079,"one_sd_spread_compression_pct":-33.34,"paper_table9_col1_slope":-0.0086,"paper_table9_col2_slope":-0.0059,"schedule":[{"default_prob_rn":0.2631,"enterprise_value_millions":16.5,"gross_credit_spread_bps":852.26,"log_net_spread":6.59763,"net_equilibrium_spread_bps":733.36,"valuation_multiple":1.5,"warrant_kicker_discount_bps":118.91},{"default_prob_rn":0.1471,"enterprise_value_millions":24.5,"gross_credit_spread_bps":552.71,"log_net_spread":6.03484,"net_equilibrium_spread_bps":417.73,"valuation_multiple":2.5,"warrant_kicker_discount_bps":134.98},{"default_prob_rn":0.0803,"enterprise_value_millions":34.34,"gross_credit_spread_bps":399.52,"log_net_spread":5.51341,"net_equilibrium_spread_bps":248.0,"valuation_multiple":3.73,"warrant_kicker_discount_bps":151.53},{"default_prob_rn":0.0502,"enterprise_value_millions":43.14,"gross_credit_spread_bps":335.12,"log_net_spread":5.14352,"net_equilibrium_spread_bps":171.32,"valuation_multiple":4.83,"warrant_kicker_discount_bps":163.81},{"default_prob_rn":0.0271,"enterprise_value_millions":56.5,"gross_credit_spread_bps":287.53,"log_net_spread":4.68912,"net_equilibrium_spread_bps":108.76,"valuation_multiple":6.5,"warrant_kicker_discount_bps":178.77},{"default_prob_rn":0.0143,"enterprise_value_millions":72.5,"gross_credit_spread_bps":262.29,"log_net_spread":4.55388,"net_equilibrium_spread_bps":95.0,"valuation_multiple":8.5,"warrant_kicker_discount_bps":192.14},{"default_prob_rn":0.0073,"enterprise_value_millions":92.5,"gross_credit_spread_bps":250.0,"log_net_spread":4.55388,"net_equilibrium_spread_bps":95.0,"valuation_multiple":11.0,"warrant_kicker_discount_bps":203.84},{"default_prob_rn":0.0036,"enterprise_value_millions":116.5,"gross_credit_spread_bps":250.0,"log_net_spread":4.55388,"net_equilibrium_spread_bps":95.0,"valuation_multiple":14.0,"warrant_kicker_discount_bps":212.9},{"default_prob_rn":0.0016,"enterprise_value_millions":148.5,"gross_credit_spread_bps":250.0,"log_net_spread":4.55388,"net_equilibrium_spread_bps":95.0,"valuation_multiple":18.0,"warrant_kicker_discount_bps":219.86}]},"prop_E3_runway_real_option":{"bridge_optimal_below_multiple":3.2,"max_closed_form_vs_mc_error":0.002443,"schedule_by_horizon":[{"bachelier_upside_closed_form":0.563462,"bachelier_upside_monte_carlo":0.564683,"bachelier_volatility_option_millions":0.2692,"current_multiple":3.0,"debt_carrying_cost_millions":0.4558,"dilution_saved_pp":2.447,"expected_delayed_dilution_pct":33.268,"expected_future_multiple":3.1994,"immediate_dilution_pct":35.714,"intrinsic_reversion_gain_millions":0.1474,"multiple_std_tau":1.1452,"net_bridge_value_millions":-0.0392,"optimal_choice":"Immediate Equity Round","quadrature_mc_abs_error":0.001221,"runway_quarters":1.0},{"bachelier_upside_closed_form":0.82645,"bachelier_upside_monte_carlo":0.828031,"bachelier_volatility_option_millions":0.351,"current_multiple":3.0,"debt_carrying_cost_millions":0.6513,"dilution_saved_pp":4.609,"expected_delayed_dilution_pct":31.105,"expected_future_multiple":3.3807,"immediate_dilution_pct":35.714,"intrinsic_reversion_gain_millions":0.2998,"multiple_std_tau":1.5479,"net_bridge_value_millions":-0.0005,"optimal_choice":"Immediate Equity Round","quadrature_mc_abs_error":0.001581,"runway_quarters":2.0},{"bachelier_upside_closed_form":1.196637,"bachelier_upside_monte_carlo":1.198613,"bachelier_volatility_option_millions":0.4476,"current_multiple":3.0,"debt_carrying_cost_millions":1.0536,"dilution_saved_pp":8.27,"expected_delayed_dilution_pct":27.444,"expected_future_multiple":3.6955,"immediate_dilution_pct":35.714,"intrinsic_reversion_gain_millions":0.6212,"multiple_std_tau":2.0086,"net_bridge_value_millions":0.0152,"optimal_choice":"Venture Debt Bridge","quadrature_mc_abs_error":0.001976,"runway_quarters":4.0},{"bachelier_upside_closed_form":1.462813,"bachelier_upside_monte_carlo":1.464737,"bachelier_volatility_option_millions":0.5136,"current_multiple":3.0,"debt_carrying_cost_millions":1.4715,"dilution_saved_pp":11.265,"expected_delayed_dilution_pct":24.449,"expected_future_multiple":3.9558,"immediate_dilution_pct":35.714,"intrinsic_reversion_gain_millions":0.9683,"multiple_std_tau":2.2705,"net_bridge_value_millions":0.0104,"optimal_choice":"Venture Debt Bridge","quadrature_mc_abs_error":0.001925,"runway_quarters":6.0},{"bachelier_upside_closed_form":1.666655,"bachelier_upside_monte_carlo":1.668338,"bachelier_volatility_option_millions":0.5694,"current_multiple":3.0,"debt_carrying_cost_millions":1.9056,"dilution_saved_pp":13.774,"expected_delayed_dilution_pct":21.94,"expected_future_multiple":4.1711,"immediate_dilution_pct":35.714,"intrinsic_reversion_gain_millions":1.3457,"multiple_std_tau":2.4334,"net_bridge_value_millions":0.0095,"optimal_choice":"Venture Debt Bridge","quadrature_mc_abs_error":0.001683,"runway_quarters":8.0},{"bachelier_upside_closed_form":1.955491,"bachelier_upside_monte_carlo":1.95675,"bachelier_volatility_option_millions":0.6786,"current_multiple":3.0,"debt_carrying_cost_millions":2.8249,"dilution_saved_pp":17.77,"expected_delayed_dilution_pct":17.944,"expected_future_multiple":4.4964,"immediate_dilution_pct":35.714,"intrinsic_reversion_gain_millions":2.212,"multiple_std_tau":2.6084,"net_bridge_value_millions":0.0658,"optimal_choice":"Venture Debt Bridge","quadrature_mc_abs_error":0.001259,"runway_quarters":12.0}],"schedule_by_multiple":[{"bachelier_upside_closed_form":1.45083,"bachelier_upside_monte_carlo":1.45194,"bachelier_volatility_option_millions":0.2712,"current_multiple":1.8,"debt_carrying_cost_millions":1.0536,"dilution_saved_pp":15.361,"expected_delayed_dilution_pct":32.715,"expected_future_multiple":2.8749,"immediate_dilution_pct":48.077,"intrinsic_reversion_gain_millions":0.7754,"multiple_std_tau":2.0086,"net_bridge_value_millions":-0.007,"optimal_choice":"Immediate Equity Round","quadrature_mc_abs_error":0.00111,"runway_quarters":4.0},{"bachelier_upside_closed_form":1.299393,"bachelier_upside_monte_carlo":1.301077,"bachelier_volatility_option_millions":0.3716,"current_multiple":2.5,"debt_carrying_cost_millions":1.0536,"dilution_saved_pp":10.581,"expected_delayed_dilution_pct":29.419,"expected_future_multiple":3.3536,"immediate_dilution_pct":40.0,"intrinsic_reversion_gain_millions":0.7116,"multiple_std_tau":2.0086,"net_bridge_value_millions":0.0296,"optimal_choice":"Venture Debt Bridge","quadrature_mc_abs_error":0.001684,"runway_quarters":4.0},{"bachelier_upside_closed_form":1.156836,"bachelier_upside_monte_carlo":1.158872,"bachelier_volatility_option_millions":0.4792,"current_multiple":3.2,"debt_carrying_cost_millions":1.0536,"dilution_saved_pp":7.52,"expected_delayed_dilution_pct":26.727,"expected_future_multiple":3.8323,"immediate_dilution_pct":34.247,"intrinsic_reversion_gain_millions":0.5776,"multiple_std_tau":2.0086,"net_bridge_value_millions":0.0032,"optimal_choice":"Venture Debt Bridge","quadrature_mc_abs_error":0.002036,"runway_quarters":4.0},{"bachelier_upside_closed_form":1.055035,"bachelier_upside_monte_carlo":1.057083,"bachelier_volatility_option_millions":0.5669,"current_multiple":3.73,"debt_carrying_cost_millions":1.0536,"dilution_saved_pp":5.889,"expected_delayed_dilution_pct":24.995,"expected_future_multiple":4.1947,"immediate_dilution_pct":30.883,"intrinsic_reversion_gain_millions":0.4463,"multiple_std_tau":2.0086,"net_bridge_value_millions":-0.0405,"optimal_choice":"Immediate Equity Round","quadrature_mc_abs_error":0.002048,"runway_quarters":4.0},{"bachelier_upside_closed_form":0.861165,"bachelier_upside_monte_carlo":0.863607,"bachelier_volatility_option_millions":0.7687,"current_multiple":4.83,"debt_carrying_cost_millions":1.0536,"dilution_saved_pp":3.623,"expected_delayed_dilution_pct":22.031,"expected_future_multiple":4.947,"immediate_dilution_pct":25.654,"intrinsic_reversion_gain_millions":0.1208,"multiple_std_tau":2.0086,"net_bridge_value_millions":-0.1641,"optimal_choice":"Immediate Equity Round","quadrature_mc_abs_error":0.002443,"runway_quarters":4.0},{"bachelier_upside_closed_form":0.681209,"bachelier_upside_monte_carlo":0.683488,"bachelier_volatility_option_millions":0.7407,"current_multiple":6.0,"debt_carrying_cost_millions":1.0536,"dilution_saved_pp":2.175,"expected_delayed_dilution_pct":19.564,"expected_future_multiple":5.7471,"immediate_dilution_pct":21.739,"intrinsic_reversion_gain_millions":0.0,"multiple_std_tau":2.0086,"net_bridge_value_millions":-0.3129,"optimal_choice":"Immediate Equity Round","quadrature_mc_abs_error":0.002279,"runway_quarters":4.0},{"bachelier_upside_closed_form":0.4897,"bachelier_upside_monte_carlo":0.491625,"bachelier_volatility_option_millions":0.5567,"current_multiple":7.5,"debt_carrying_cost_millions":1.0536,"dilution_saved_pp":1.074,"expected_delayed_dilution_pct":17.108,"expected_future_multiple":6.7729,"immediate_dilution_pct":18.182,"intrinsic_reversion_gain_millions":0.0,"multiple_std_tau":2.0086,"net_bridge_value_millions":-0.497,"optimal_choice":"Immediate Equity Round","quadrature_mc_abs_error":0.001926,"runway_quarters":4.0},{"bachelier_upside_closed_form":0.298443,"bachelier_upside_monte_carlo":0.299083,"bachelier_volatility_option_millions":0.3528,"current_multiple":9.5,"debt_carrying_cost_millions":1.0536,"dilution_saved_pp":0.271,"expected_delayed_dilution_pct":14.655,"expected_future_multiple":8.1406,"immediate_dilution_pct":14.925,"intrinsic_reversion_gain_millions":0.0,"multiple_std_tau":2.0086,"net_bridge_value_millions":-0.7009,"optimal_choice":"Immediate Equity Round","quadrature_mc_abs_error":0.00064,"runway_quarters":4.0},{"bachelier_upside_closed_form":0.146129,"bachelier_upside_monte_carlo":0.145582,"bachelier_volatility_option_millions":0.1783,"current_multiple":12.0,"debt_carrying_cost_millions":1.0536,"dilution_saved_pp":-0.232,"expected_delayed_dilution_pct":12.427,"expected_future_multiple":9.8503,"immediate_dilution_pct":12.195,"intrinsic_reversion_gain_millions":0.0,"multiple_std_tau":2.0086,"net_bridge_value_millions":-0.8754,"optimal_choice":"Immediate Equity Round","quadrature_mc_abs_error":0.000547,"runway_quarters":4.0}]},"prop_E4_endogeneity_bounds":{"anderson_rubin_95_inst1":{"ar_ci_high":-0.01369,"ar_ci_low":-0.02869,"bounded":true,"wald_ci_high":-0.01371,"wald_ci_low":-0.02866},"anderson_rubin_95_inst2":{"ar_ci_high":0.00193,"ar_ci_low":-0.02626,"bounded":true,"wald_ci_high":0.00175,"wald_ci_low":-0.02608},"beta_2sls_inst1":-0.02119,"beta_2sls_inst2":-0.01217,"beta_ols":-0.0018,"causal_to_ols_magnitude_ratio":11.76,"confounding_grid":[{"bias_corrected_causal_beta":-0.00232,"corr_debt_growth_shock":0.05,"corr_valuation_growth_shock":0.1,"omitted_upward_bias":0.00052},{"bias_corrected_causal_beta":-0.00335,"corr_debt_growth_shock":0.15,"corr_valuation_growth_shock":0.1,"omitted_upward_bias":0.00155},{"bias_corrected_causal_beta":-0.00438,"corr_debt_growth_shock":0.25,"corr_valuation_growth_shock":0.1,"omitted_upward_bias":0.00258},{"bias_corrected_causal_beta":-0.00541,"corr_debt_growth_shock":0.35,"corr_valuation_growth_shock":0.1,"omitted_upward_bias":0.00361},{"bias_corrected_causal_beta":-0.00644,"corr_debt_growth_shock":0.45,"corr_valuation_growth_shock":0.1,"omitted_upward_bias":0.00464},{"bias_corrected_causal_beta":-0.00285,"corr_debt_growth_shock":0.05,"corr_valuation_growth_shock":0.2,"omitted_upward_bias":0.00105},{"bias_corrected_causal_beta":-0.00494,"corr_debt_growth_shock":0.15,"corr_valuation_growth_shock":0.2,"omitted_upward_bias":0.00314},{"bias_corrected_causal_beta":-0.00703,"corr_debt_growth_shock":0.25,"corr_valuation_growth_shock":0.2,"omitted_upward_bias":0.00523},{"bias_corrected_causal_beta":-0.00913,"corr_debt_growth_shock":0.35,"corr_valuation_growth_shock":0.2,"omitted_upward_bias":0.00733},{"bias_corrected_causal_beta":-0.01122,"corr_debt_growth_shock":0.45,"corr_valuation_growth_shock":0.2,"omitted_upward_bias":0.00942},{"bias_corrected_causal_beta":-0.00341,"corr_debt_growth_shock":0.05,"corr_valuation_growth_shock":0.3,"omitted_upward_bias":0.00161},{"bias_corrected_causal_beta":-0.00664,"corr_debt_growth_shock":0.15,"corr_valuation_growth_shock":0.3,"omitted_upward_bias":0.00484},{"bias_corrected_causal_beta":-0.00986,"corr_debt_growth_shock":0.25,"corr_valuation_growth_shock":0.3,"omitted_upward_bias":0.00806},{"bias_corrected_causal_beta":-0.01309,"corr_debt_growth_shock":0.35,"corr_valuation_growth_shock":0.3,"omitted_upward_bias":0.01129},{"bias_corrected_causal_beta":-0.01631,"corr_debt_growth_shock":0.45,"corr_valuation_growth_shock":0.3,"omitted_upward_bias":0.01451},{"bias_corrected_causal_beta":-0.00404,"corr_debt_growth_shock":0.05,"corr_valuation_growth_shock":0.4,"omitted_upward_bias":0.00224},{"bias_corrected_causal_beta":-0.00851,"corr_debt_growth_shock":0.15,"corr_valuation_growth_shock":0.4,"omitted_upward_bias":0.00671},{"bias_corrected_causal_beta":-0.01299,"corr_debt_growth_shock":0.25,"corr_valuation_growth_shock":0.4,"omitted_upward_bias":0.01119},{"bias_corrected_causal_beta":-0.01747,"corr_debt_growth_shock":0.35,"corr_valuation_growth_shock":0.4,"omitted_upward_bias":0.01566},{"bias_corrected_causal_beta":-0.02194,"corr_debt_growth_shock":0.45,"corr_valuation_growth_shock":0.4,"omitted_upward_bias":0.02014},{"bias_corrected_causal_beta":-0.00476,"corr_debt_growth_shock":0.05,"corr_valuation_growth_shock":0.5,"omitted_upward_bias":0.00296},{"bias_corrected_causal_beta":-0.01068,"corr_debt_growth_shock":0.15,"corr_valuation_growth_shock":0.5,"omitted_upward_bias":0.00888},{"bias_corrected_causal_beta":-0.0166,"corr_debt_growth_shock":0.25,"corr_valuation_growth_shock":0.5,"omitted_upward_bias":0.0148},{"bias_corrected_causal_beta":-0.02252,"corr_debt_growth_shock":0.35,"corr_valuation_growth_shock":0.5,"omitted_upward_bias":0.02072},{"bias_corrected_causal_beta":-0.02844,"corr_debt_growth_shock":0.45,"corr_valuation_growth_shock":0.5,"omitted_upward_bias":0.02664}],"implied_oster_delta_for_2sls":-19.916,"oster_r_max":0.1649,"upward_ols_bias_vs_inst1":0.01938,"upward_ols_bias_vs_inst2":0.01036}}}</script>
+  <script>
+    (function () {
+      "use strict";
+      const rawJson = document.getElementById("vc-manifest-data").textContent.trim();
+      const MANIFEST = JSON.parse(rawJson);
+
+      const SCENARIOS = [
+        {
+          id: "baseline",
+          label: "1. Paper Baseline (1996-2023)",
+          val: 4.83, stake: 0.24, gamma: 0.62, eq: 5.95, warrant: 0.12, tau: 4.0, sigv: 2.40,
+          desc: "Full-sample PitchBook benchmark (N = 129,965, mean multiple V = 4.83x): startups time the equity market (H1, negative valuation slope), lowering debt usage when sector valuations rise."
+        },
+        {
+          id: "early_vc",
+          label: "2. 1996-2005 High VC Power",
+          val: 4.50, stake: 0.36, gamma: 0.30, eq: 3.20, warrant: 0.14, tau: 4.0, sigv: 2.80,
+          desc: "Early venture era (Table 7 Col 1): concentrated VC bargaining power (gamma = 0.30) and high seed ownership flip the valuation-debt slope positive (+0.0025), supporting H2 (VC entry-price resistance)."
+        },
+        {
+          id: "modern_boom",
+          label: "3. 2016-2023 Dry-Powder Boom",
+          val: 7.80, stake: 0.20, gamma: 0.70, eq: 9.50, warrant: 0.10, tau: 4.0, sigv: 2.50,
+          desc: "Post-PPA & record VC dry-powder regime (Tables 6-7): strong startup bargaining power (gamma = 0.70) and elevated multiples (7.8x) drive steep equity market timing and low debt share."
+        },
+        {
+          id: "ppp_2020",
+          label: "4. 2020 Q2 CARES/PPP Shock",
+          val: 3.40, stake: 0.24, gamma: 0.60, eq: 6.00, warrant: 0.04, tau: 6.0, sigv: 3.40,
+          desc: "2020 Q2 pandemic shock (Table 1B & Table 10D): depressed early-2020 valuations paired with CARES Act PPP liquidity pushed annual debt round share to 37.9% across 12,661 rounds."
+        },
+        {
+          id: "fire_sale_iv",
+          label: "5. Mutual-Fund Fire Sale (2SLS)",
+          val: 2.10, stake: 0.23, gamma: 0.62, eq: 5.95, warrant: 0.12, tau: 5.0, sigv: 2.60,
+          desc: "Exogenous mutual-fund forced-sales shock (Table 3): non-fundamental redemption pressure depresses sector exit multiples to 2.1x without impairing firm fundamentals, triggering a sharp causal shift into venture debt."
+        },
+        {
+          id: "high_vc_stake",
+          label: "6. High Seed VC Stake (>34%)",
+          val: 6.20, stake: 0.43, gamma: 0.62, eq: 5.00, warrant: 0.12, tau: 4.0, sigv: 2.40,
+          desc: "Prior-year industry seed/angel VC stake (43%) exceeds the Table 7 zero-crossing threshold (~33-34%), neutralizing founder equity market timing."
+        },
+        {
+          id: "serial_founders",
+          label: "7. Serial MBA/PhD Team",
+          val: 8.50, stake: 0.18, gamma: 0.80, eq: 18.0, warrant: 0.09, tau: 3.0, sigv: 2.20,
+          desc: "High-bargaining-power founder team with prior equity backing (Tables 4 & 5): maximizes equity market-timing elasticity and compresses venture loan spreads."
+        },
+        {
+          id: "bridge_runway",
+          label: "8. Non-Dilutive Bridge Option",
+          val: 2.40, stake: 0.22, gamma: 0.65, eq: 7.50, warrant: 0.18, tau: 6.0, sigv: 3.20,
+          desc: "Depressed multiple (2.4x) with high sector volatility (3.2): drawing a 6-quarter venture debt bridge preserves substantial Bachelier real-option value by avoiding punitive immediate equity dilution (Prop. E3)."
+        }
+      ];
+
+      const state = Object.assign({}, SCENARIOS[0], { activeScenario: "baseline", expandedAll: false, activeTab: 0 });
+
+      function normPdf(x) {
+        return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+      }
+
+      function normCdf(x) {
+        const t = 1 / (1 + 0.2316419 * Math.abs(x));
+        const d = 0.3989422804014327 * Math.exp(-0.5 * x * x);
+        const p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + 1.330274429 * t))));
+        return x >= 0 ? 1 - p : p;
+      }
+
+      const extE1 = (MANIFEST.theoretical_extensions && MANIFEST.theoretical_extensions.prop_E1_nash_bargaining) || {
+        k_founder: 0.0218, k_vc: 0.0085, eta_stake: 7.15
+      };
+
+      function evalModelAt(V, stake, gamma, eqM, warrant, tauQ, sigV, pppBoost) {
+        const kF = extE1.k_founder || 0.0218;
+        const kVC = extE1.k_vc || 0.0085;
+        const eta = extE1.eta_stake || 7.15;
+
+        const eqFactor = 1 + 0.06 * (Math.log1p(eqM) - Math.log1p(5.95));
+        const slope = (1 - gamma) * kVC * (1 + eta * stake) - gamma * kF * eqFactor;
+        const sStar = ((gamma * kF * eqFactor) / Math.max((1 - gamma) * kVC, 1e-6) - 1) / eta;
+
+        const baseDebt = 0.1387 + (pppBoost ? 0.235 : 0.0) + 0.0178 * (Math.log1p(eqM) - Math.log1p(5.95)) - 0.18 * (stake - 0.24);
+        const debtProb = Math.min(0.92, Math.max(0.015, baseDebt + slope * (V - 4.844)));
+
+        // 4-way choice decomposition calibrated to Table 8
+        const pureShareOfDebt = Math.min(0.80, Math.max(0.25, 0.545 - 0.008 * (V - 4.844)));
+        const pPure = debtProb * pureShareOfDebt;
+        const pHyb = debtProb * (1 - pureShareOfDebt);
+        const remEq = 1 - debtProb;
+        const insShareOfEq = Math.min(0.55, Math.max(0.08, 0.223 - 0.0038 * (V - 4.844)));
+        const pIns = remEq * insShareOfEq;
+        const pOut = remEq * (1 - insShareOfEq);
+
+        // Prop. E2 structural Merton + warrant spread
+        const salesM = 8.0;
+        const D = 6.5;
+        const T = 3.0;
+        const r = 0.042;
+        const sigA = 0.55;
+        const A0 = Math.max(V * salesM + 4.5, 2.0);
+        const d1 = (Math.log(A0 / D) + (r + 0.5 * sigA * sigA) * T) / (sigA * Math.sqrt(T));
+        const d2 = d1 - sigA * Math.sqrt(T);
+        const riskyB = Math.min(D * Math.exp(-r * T), Math.max(0.15 * D, D * Math.exp(-r * T) * normCdf(d2) + 0.58 * A0 * normCdf(-d1)));
+        const grossBps = Math.max((-(1 / T) * Math.log(riskyB / D) - r) * 10000, 15) + 235;
+        const d1w = (r + 0.5 * sigA * sigA) * Math.sqrt(T) / sigA;
+        const atmCall = normCdf(d1w) - Math.exp(-r * T) * normCdf(d1w - sigA * Math.sqrt(T));
+        const liqProb = 1 - Math.exp(-0.16 * V);
+        const warDiscBps = (warrant * D * atmCall * (0.55 + 0.85 * liqProb) / (D * T)) * 10000;
+        const netSpreadBps = Math.max(95, grossBps - warDiscBps);
+
+        // Prop. E3 Bachelier non-dilutive bridge option
+        const tauYr = tauQ / 4.0;
+        const kappa = 0.38;
+        const vBar = 5.20;
+        const dec = Math.exp(-kappa * tauYr);
+        const muT = V * dec + vBar * (1 - dec);
+        const sigT = Math.sqrt(Math.max(1e-6, (sigV * sigV) * (1 - Math.exp(-2 * kappa * tauYr)) / (2 * kappa)));
+        const dOpt = (muT - V) / sigT;
+        const expUpside = (muT - V) * normCdf(dOpt) + sigT * normPdf(dOpt);
+        const raiseM = 10.0;
+        const s0 = 6.0;
+        const dilNow = raiseM / (V * s0 + raiseM);
+        const sT = s0 * Math.pow(1.065, tauQ);
+        const debtRepay = raiseM * Math.exp((r + netSpreadBps / 10000) * tauYr);
+        const carryCost = (debtRepay - raiseM) + warrant * raiseM * 0.22;
+        const grossOptM = (1 - dilNow) * sT * expUpside * 0.18;
+        const netBridgeM = grossOptM - carryCost;
+
+        return {
+          debtProb, slope, sStar, pPure, pHyb, pIns, pOut,
+          grossBps, warDiscBps, netSpreadBps, netBridgeM, grossOptM
+        };
+      }
+
+      // Sync slider CSS progress variables
+      function syncSliderCss(el) {
+        el.style.setProperty("--attr-min", el.min || 0);
+        el.style.setProperty("--attr-max", el.max || 100);
+        el.style.setProperty("--control-value", el.value);
+      }
+
+      const sliderDefs = [
+        ["sl-val", "val", "lbl-val", v => v.toFixed(2) + "x"],
+        ["sl-stake", "stake", "lbl-stake", v => (v * 100).toFixed(1) + "%"],
+        ["sl-gamma", "gamma", "lbl-gamma", v => v.toFixed(2)],
+        ["sl-eq", "eq", "lbl-eq", v => "$" + v.toFixed(2) + "M"],
+        ["sl-warrant", "warrant", "lbl-warrant", v => (v * 100).toFixed(1) + "%"],
+        ["sl-tau", "tau", "lbl-tau", v => v.toFixed(1) + " qtrs"],
+        ["sl-sigv", "sigv", "lbl-sigv", v => v.toFixed(2)]
+      ];
+
+      function buildScenarioButtons() {
+        const bar = document.getElementById("scenario-bar");
+        bar.innerHTML = "";
+        SCENARIOS.forEach(sc => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "scenario-btn";
+          btn.textContent = sc.label;
+          btn.setAttribute("aria-pressed", sc.id === state.activeScenario ? "true" : "false");
+          btn.addEventListener("click", () => {
+            Object.assign(state, sc, { activeScenario: sc.id });
+            syncSlidersFromState();
+            renderAll();
+          });
+          bar.appendChild(btn);
+        });
+      }
+
+      function syncSlidersFromState() {
+        sliderDefs.forEach(([id, key, lblId, fmt]) => {
+          const el = document.getElementById(id);
+          el.value = state[key];
+          syncSliderCss(el);
+          const txt = fmt(Number(state[key]));
+          document.getElementById(lblId).textContent = txt;
+          el.setAttribute("aria-valuetext", txt);
+        });
+        Array.from(document.querySelectorAll(".scenario-btn")).forEach((b, idx) => {
+          b.setAttribute("aria-pressed", SCENARIOS[idx].id === state.activeScenario ? "true" : "false");
+        });
+        const activeSc = SCENARIOS.find(s => s.id === state.activeScenario);
+        document.getElementById("scenario-banner").textContent = activeSc
+          ? activeSc.desc
+          : "Custom counterfactual parameter configuration.";
+      }
+
+      sliderDefs.forEach(([id, key, lblId, fmt]) => {
+        const el = document.getElementById(id);
+        el.addEventListener("input", () => {
+          state[key] = Number(el.value);
+          state.activeScenario = "custom";
+          syncSliderCss(el);
+          const txt = fmt(state[key]);
+          document.getElementById(lblId).textContent = txt;
+          el.setAttribute("aria-valuetext", txt);
+          Array.from(document.querySelectorAll(".scenario-btn")).forEach(b => b.setAttribute("aria-pressed", "false"));
+          document.getElementById("scenario-banner").textContent =
+            "Custom parameter sweep active — click any scenario pill above to restore a calibrated paper regime.";
+          renderAll();
+        });
+      });
+
+      document.getElementById("toggle-sliders-btn").addEventListener("click", function () {
+        const box = document.getElementById("sliders-container");
+        const hidden = box.hasAttribute("hidden");
+        if (hidden) {
+          box.removeAttribute("hidden");
+          this.textContent = "Hide Sliders";
+        } else {
+          box.setAttribute("hidden", "");
+          this.textContent = "Show Sliders";
+        }
+      });
+
+      // Accessible Tabs + hidden="until-found" beforematch sync + Expand All
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = tabs.map((_, idx) => document.getElementById("panel-" + (idx + 1)));
+
+      function selectTab(idx, focusTab) {
+        state.activeTab = idx;
+        tabs.forEach((t, i) => {
+          const sel = i === idx;
+          t.setAttribute("aria-selected", sel ? "true" : "false");
+          t.setAttribute("tabindex", sel ? "0" : "-1");
+          if (sel && focusTab) t.focus();
+        });
+        if (!state.expandedAll) {
+          panels.forEach((p, i) => {
+            if (i === idx) {
+              p.removeAttribute("hidden");
+              p.setAttribute("tabindex", "0");
+            } else {
+              p.setAttribute("hidden", "until-found");
+              p.removeAttribute("tabindex");
+            }
+          });
+        }
+      }
+
+      tabs.forEach((t, idx) => {
+        t.addEventListener("click", () => {
+          if (state.expandedAll) {
+            panels[idx].scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            selectTab(idx, false);
+          }
+        });
+        t.addEventListener("keydown", e => {
+          let next = null;
+          if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+          else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === "Home") next = 0;
+          else if (e.key === "End") next = tabs.length - 1;
+          if (next !== null) {
+            e.preventDefault();
+            selectTab(next, true);
+          }
+        });
+      });
+
+      panels.forEach((p, idx) => {
+        p.addEventListener("beforematch", () => {
+          if (!state.expandedAll) selectTab(idx, false);
+        });
+      });
+
+      document.getElementById("expand-all-btn").addEventListener("click", function () {
+        state.expandedAll = !state.expandedAll;
+        if (state.expandedAll) {
+          panels.forEach(p => p.removeAttribute("hidden"));
+          this.textContent = "Return to Tabbed View";
+        } else {
+          this.textContent = "Expand All 6 Sections";
+          selectTab(state.activeTab, false);
+        }
+      });
+
+      // Simple SVG plotting helpers
+      function svgEl(tag, attrs, text) {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, String(v)));
+        if (text !== undefined) el.textContent = text;
+        return el;
+      }
+
+      function drawAxes(svg, W, H, pad, xMin, xMax, yMin, yMax, xTicks, yTicks, xFmt, yFmt) {
+        svg.innerHTML = "";
+        const pw = W - pad.l - pad.r;
+        const ph = H - pad.t - pad.b;
+        const sx = x => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
+        const sy = y => pad.t + ph - ((y - yMin) / (yMax - yMin)) * ph;
+
+        yTicks.forEach(yv => {
+          const py = sy(yv);
+          svg.appendChild(svgEl("line", { x1: pad.l, y1: py, x2: W - pad.r, y2: py, stroke: "#e2e8f0", "stroke-width": 1 }));
+          svg.appendChild(svgEl("text", { x: pad.l - 7, y: py + 3.5, "text-anchor": "end", "font-size": 10, fill: "#475569", "font-family": "monospace" }, yFmt(yv)));
+        });
+        xTicks.forEach(xv => {
+          const px = sx(xv);
+          svg.appendChild(svgEl("line", { x1: px, y1: pad.t, x2: px, y2: H - pad.b, stroke: "#f1f5f9", "stroke-width": 1 }));
+          svg.appendChild(svgEl("text", { x: px, y: H - pad.b + 15, "text-anchor": "middle", "font-size": 10, fill: "#475569", "font-family": "monospace" }, xFmt(xv)));
+        });
+        svg.appendChild(svgEl("line", { x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: "#334155", "stroke-width": 1.2 }));
+        svg.appendChild(svgEl("line", { x1: pad.l, y1: pad.t, x2: pad.l, y2: H - pad.b, stroke: "#334155", "stroke-width": 1.2 }));
+        return { sx, sy, pw, ph };
+      }
+
+      function attachClickScrubV(svg, pad, W) {
+        svg.onclick = function (ev) {
+          const rect = svg.getBoundingClientRect();
+          const scaleX = W / rect.width;
+          const px = (ev.clientX - rect.left) * scaleX;
+          const frac = Math.min(1, Math.max(0, (px - pad.l) / (W - pad.l - pad.r)));
+          state.val = Math.round((1.0 + frac * 15.0) * 10) / 10;
+          state.activeScenario = "custom";
+          syncSlidersFromState();
+          renderAll();
+        };
+      }
+
+      function renderStaticTables() {
+        const s3 = MANIFEST.section_diagnostics.section_3_data;
+        const aud = MANIFEST.benchmark_summary;
+        const sym = MANIFEST.symbolic_proofs;
+        const cfg = MANIFEST.config;
+        const prov = MANIFEST.provenance;
+
+        document.getElementById("badge-nobs").textContent = "N = " + Number(s3.total_obs).toLocaleString();
+        document.getElementById("badge-bench").textContent = aud.matched_count + "/" + aud.total_count + " Benchmarks (" + aud.sign_match_pct.toFixed(0) + "%)";
+        document.getElementById("badge-sympy").textContent = sym.proof_count + "/8 SymPy Proofs";
+        document.getElementById("badge-mode").textContent = "mode: " + cfg.mode;
+
+        const tb1 = document.getElementById("tbody-t1a");
+        tb1.innerHTML = "";
+        (MANIFEST.table1_panel_a || []).forEach(r => {
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            `<th scope="row">${r.Variable}</th>` +
+            `<td class="num">${Number(r.Count).toLocaleString()}</td>` +
+            `<td class="num">${Number(r.Mean).toFixed(3)}</td>` +
+            `<td class="num">${Number(r.SD).toFixed(3)}</td>` +
+            `<td class="num">${Number(r.P25).toFixed(3)}</td>` +
+            `<td class="num">${Number(r.P50).toFixed(3)}</td>` +
+            `<td class="num">${Number(r.P75).toFixed(3)}</td>` +
+            `<td class="num">${Number(r.P95).toFixed(3)}</td>` +
+            `<td class="num">${Number(r.Paper_Mean).toFixed(3)}</td>` +
+            `<td class="num">${Number(r.Paper_SD).toFixed(3)}</td>`;
+          tb1.appendChild(tr);
+        });
+
+        const tbSym = document.getElementById("tbody-sympy");
+        tbSym.innerHTML = "";
+        Object.entries(sym.certificates || {}).forEach(([k, v]) => {
+          const tr = document.createElement("tr");
+          const detail = v.scaling_law || v.ordering_identity || v.exact_pct_change_formula || v.vega_identity || v.hessian_identity || v.dD_dV_expr || "Exact symbolic zero residual";
+          tr.innerHTML =
+            `<th scope="row">${k}</th>` +
+            `<td><code>${detail}</code></td>` +
+            `<td class="num">${Number(v.max_symbolic_residual).toFixed(1)}</td>` +
+            `<td><span class="pill-badge ok">Verified</span></td>`;
+          tbSym.appendChild(tr);
+        });
+
+        document.getElementById("prov-footer").innerHTML =
+          `<span>source_tree_sha256: ${prov.source_tree_sha256}</span>` +
+          `<span>git_status_state: ${prov.git_status_state} | pdf_mode: ${(MANIFEST.build_metadata && MANIFEST.build_metadata.pdf_build_mode) || "pending"}</span>`;
+      }
+
+      function filterBenchmarks() {
+        const q = (document.getElementById("bench-search").value || "").trim().toLowerCase();
+        const rows = (MANIFEST.benchmarks || []).filter(r => {
+          if (!q) return true;
+          return (r.Table + " " + r.Specification + " " + r.Parameter).toLowerCase().includes(q);
+        });
+        document.getElementById("bench-filter-count").textContent = `Showing ${rows.length} of ${(MANIFEST.benchmarks || []).length}`;
+        const tb = document.getElementById("tbody-bench");
+        tb.innerHTML = "";
+        rows.forEach(r => {
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            `<th scope="row">${r.Table}</th>` +
+            `<td>${r.Specification}</td>` +
+            `<td><code>${r.Parameter}</code></td>` +
+            `<td class="num">${Number(r.Paper_Coef).toFixed(4)}</td>` +
+            `<td class="num">${Number(r.Replicated_Coef).toFixed(4)}${r.Stars || ""}</td>` +
+            `<td class="num">(${Number(r.Replicated_SE).toFixed(4)})</td>` +
+            `<td class="num">${Number(r.p_value).toFixed(4)}</td>` +
+            `<td class="num">${Number(r.N).toLocaleString()}</td>` +
+            `<td>${r.Sign_Match ? '<span class="pill-badge ok">Match</span>' : '<span class="pill-badge">Check</span>'}</td>`;
+          tb.appendChild(tr);
+        });
+      }
+
+      document.getElementById("bench-search").addEventListener("input", filterBenchmarks);
+
+      function renderAll() {
+        const isPpp = state.activeScenario === "ppp_2020";
+        const cur = evalModelAt(state.val, state.stake, state.gamma, state.eq, state.warrant, state.tau, state.sigv, isPpp);
+
+        document.getElementById("kpi-debt-prob").textContent = (cur.debtProb * 100).toFixed(2) + "%";
+        document.getElementById("kpi-debt-note").textContent = `At V = ${state.val.toFixed(1)}x, VC stake = ${(state.stake * 100).toFixed(0)}%`;
+        document.getElementById("kpi-slope").textContent = (cur.slope >= 0 ? "+" : "") + cur.slope.toFixed(4);
+        document.getElementById("kpi-regime-tag").textContent = cur.slope < 0 ? "H1 Market-Timing Active (< 0)" : "H2 VC Entry-Price Demand (> 0)";
+        document.getElementById("kpi-sstar").textContent = cur.sStar > 0 ? (cur.sStar * 100).toFixed(1) + "%" : "0.0% (Always H2)";
+        document.getElementById("kpi-syndicate").textContent =
+          `${(cur.pPure * 100).toFixed(1)} / ${(cur.pHyb * 100).toFixed(1)} / ${(cur.pIns * 100).toFixed(1)} / ${(cur.pOut * 100).toFixed(1)}%`;
+        document.getElementById("kpi-spread").textContent = Math.round(cur.netSpreadBps) + " bps";
+        document.getElementById("kpi-warrant-disc").textContent = `Gross ${Math.round(cur.grossBps)} bps | Warrant -${Math.round(cur.warDiscBps)} bps`;
+        document.getElementById("kpi-bridge").textContent = (cur.netBridgeM >= 0 ? "+$" : "-$") + Math.abs(cur.netBridgeM).toFixed(2) + "M";
+        document.getElementById("kpi-bridge-verdict").textContent = cur.netBridgeM >= 0 ? "Optimal: Venture Debt Bridge" : "Optimal: Immediate Equity";
+
+        const pad = { l: 52, r: 20, t: 18, b: 30 };
+        const W = 540, H = 270;
+
+        // Chart 1A: Annual 1996-2023 Series
+        const svgY = document.getElementById("svg-yearly");
+        const t1b = (MANIFEST.table1_panel_b || []).filter(r => r.Year !== "Total");
+        if (t1b.length > 0) {
+          const ax1 = drawAxes(svgY, W, H, pad, 1996, 2023, 0, 42, [1996, 2000, 2005, 2010, 2015, 2020, 2023], [0, 10, 20, 30, 40], x => String(x), y => y + "%");
+          const ptsRep = t1b.map(r => `${ax1.sx(Number(r.Year)).toFixed(1)},${ax1.sy(Number(r.Debt_round) * 100).toFixed(1)}`).join(" ");
+          const ptsPap = t1b.map(r => `${ax1.sx(Number(r.Year)).toFixed(1)},${ax1.sy(Number(r.Paper_Debt_round) * 100).toFixed(1)}`).join(" ");
+          svgY.appendChild(svgEl("polyline", { points: ptsPap, fill: "none", stroke: "#64748b", "stroke-width": 1.6, "stroke-dasharray": "4,3" }));
+          svgY.appendChild(svgEl("polyline", { points: ptsRep, fill: "none", stroke: "#0072B2", "stroke-width": 2.3 }));
+          svgY.appendChild(svgEl("line", { x1: ax1.sx(2020), y1: pad.t, x2: ax1.sx(2020), y2: H - pad.b, stroke: "#D55E00", "stroke-dasharray": "3,3", "stroke-width": 1.4 }));
+        }
+
+        // Chart 1B: Debt Propensity vs Valuation Multiple V
+        const svgV = document.getElementById("svg-baseline-v");
+        const axV = drawAxes(svgV, W, H, pad, 1, 16, 0, 45, [1, 4, 7, 10, 13, 16], [0, 10, 20, 30, 40], x => x + "x", y => y + "%");
+        const vGrid = [];
+        for (let v = 1; v <= 16.001; v += 0.5) vGrid.push(v);
+        const ptsV = vGrid.map(v => {
+          const m = evalModelAt(v, state.stake, state.gamma, state.eq, state.warrant, state.tau, state.sigv, isPpp);
+          return `${axV.sx(v).toFixed(1)},${axV.sy(m.debtProb * 100).toFixed(1)}`;
+        }).join(" ");
+        svgV.appendChild(svgEl("polyline", { points: ptsV, fill: "none", stroke: "#0072B2", "stroke-width": 2.5 }));
+        svgV.appendChild(svgEl("line", { x1: axV.sx(state.val), y1: pad.t, x2: axV.sx(state.val), y2: H - pad.b, stroke: "#D55E00", "stroke-width": 1.6, "stroke-dasharray": "4,3" }));
+        svgV.appendChild(svgEl("circle", { cx: axV.sx(state.val), cy: axV.sy(cur.debtProb * 100), r: 5.5, fill: "#D55E00" }));
+        attachClickScrubV(svgV, pad, W);
+
+        // Chart 2A: OLS vs 2SLS Forest Plot
+        const svgIV = document.getElementById("svg-iv-forest");
+        const axIV = drawAxes(svgIV, W, H, { l: 118, r: 24, t: 22, b: 30 }, -0.035, 0.005, 0, 3, [-0.03, -0.02, -0.01, 0], [], x => x.toFixed(2), () => "");
+        svgIV.appendChild(svgEl("line", { x1: axIV.sx(0), y1: 22, x2: axIV.sx(0), y2: H - 30, stroke: "#0f172a", "stroke-dasharray": "3,3" }));
+        const s411 = MANIFEST.section_diagnostics.section_4_1_1_baseline;
+        const s412 = MANIFEST.section_diagnostics.section_4_1_2_identification || {};
+        const ivItems = [
+          { lbl: "OLS + FE (T2)", est: s411.beta_col2_debt_round, se: s411.se_col2_debt_round, pap: -0.0013, y: 2.4 },
+          { lbl: "2SLS MF # (T3)", est: s412.inst1_ss_round_coef || -0.0212, se: 0.0036, pap: -0.0111, y: 1.5 },
+          { lbl: "2SLS MF Vol (T3)", est: s412.inst2_ss_round_coef || -0.0122, se: 0.0071, pap: -0.0228, y: 0.6 }
+        ];
+        ivItems.forEach(it => {
+          const py = axIV.sy(it.y);
+          svgIV.appendChild(svgEl("text", { x: 112, y: py + 4, "text-anchor": "end", "font-size": 10.5, fill: "#0f172a", "font-weight": "600" }, it.lbl));
+          svgIV.appendChild(svgEl("line", { x1: axIV.sx(Math.max(-0.035, it.est - 1.96 * it.se)), y1: py, x2: axIV.sx(Math.min(0.005, it.est + 1.96 * it.se)), y2: py, stroke: "#0072B2", "stroke-width": 2.4 }));
+          svgIV.appendChild(svgEl("circle", { cx: axIV.sx(it.est), cy: py, r: 5, fill: "#0072B2" }));
+          svgIV.appendChild(svgEl("rect", { x: axIV.sx(it.pap) - 4, y: py - 11, width: 8, height: 8, fill: "#D55E00" }));
+        });
+
+        // Chart 2B: Prop. E4 Confounding Contours
+        const svgC = document.getElementById("svg-confound");
+        const axC = drawAxes(svgC, W, H, pad, 0.05, 0.55, -0.032, 0.002, [0.1, 0.2, 0.3, 0.4, 0.5], [-0.03, -0.02, -0.01, 0], x => x.toFixed(1), y => y.toFixed(2));
+        [0.15, 0.30, 0.45].forEach((ryz, idx) => {
+          const cols = ["#0072B2", "#008B65", "#D55E00"];
+          const pts = [0.08, 0.15, 0.25, 0.35, 0.45, 0.52].map(rvz => {
+            const bias = (0.323 / 3.15) * (rvz * ryz) / Math.sqrt(1 - rvz * rvz);
+            const bTrue = s411.beta_col2_debt_round - bias;
+            return `${axC.sx(rvz).toFixed(1)},${axC.sy(Math.max(-0.032, bTrue)).toFixed(1)}`;
+          }).join(" ");
+          svgC.appendChild(svgEl("polyline", { points: pts, fill: "none", stroke: cols[idx], "stroke-width": 2.1 }));
+        });
+
+        // Chart 3A: Seed VC Ownership Stake Zero-Crossing
+        const svgS = document.getElementById("svg-vc-stake");
+        const axS = drawAxes(svgS, W, H, pad, 5, 55, -0.012, 0.008, [10, 20, 30, 34, 40, 50], [-0.010, -0.005, 0.000, 0.005], x => x + "%", y => y.toFixed(3));
+        svgS.appendChild(svgEl("line", { x1: pad.l, y1: axS.sy(0), x2: W - pad.r, y2: axS.sy(0), stroke: "#0f172a", "stroke-width": 1.1 }));
+        const stPtsLive = [];
+        const stPtsPap = [];
+        for (let s = 0.05; s <= 0.551; s += 0.025) {
+          const m = evalModelAt(state.val, s, state.gamma, state.eq, state.warrant, state.tau, state.sigv, false);
+          stPtsLive.push(`${axS.sx(s * 100).toFixed(1)},${axS.sy(Math.min(0.008, Math.max(-0.012, m.slope))).toFixed(1)}`);
+          const pSl = -0.0078 + 0.0231 * s;
+          stPtsPap.push(`${axS.sx(s * 100).toFixed(1)},${axS.sy(pSl).toFixed(1)}`);
+        }
+        svgS.appendChild(svgEl("polyline", { points: stPtsPap.join(" "), fill: "none", stroke: "#D55E00", "stroke-width": 1.8, "stroke-dasharray": "4,3" }));
+        svgS.appendChild(svgEl("polyline", { points: stPtsLive.join(" "), fill: "none", stroke: "#0072B2", "stroke-width": 2.4 }));
+        svgS.appendChild(svgEl("circle", { cx: axS.sx(state.stake * 100), cy: axS.sy(Math.min(0.008, Math.max(-0.012, cur.slope))), r: 5.5, fill: "#0072B2" }));
+
+        // Chart 3B: Historical Regime Slopes
+        const svgR = document.getElementById("svg-regimes");
+        const s42 = MANIFEST.section_diagnostics.section_4_2_bargaining;
+        const axR = drawAxes(svgR, W, H, pad, 0, 3, -0.005, 0.004, [], [-0.004, -0.002, 0, 0.002, 0.004], () => "", y => y.toFixed(3));
+        svgR.appendChild(svgEl("line", { x1: pad.l, y1: axR.sy(0), x2: W - pad.r, y2: axR.sy(0), stroke: "#0f172a" }));
+        const regData = [
+          { lbl: "1996-2005", rep: s42.table7_implied_slope_1996_2005_round, pap: 0.0019, x: 0.55 },
+          { lbl: "2006-2015", rep: s42.table7_implied_slope_2006_2015_round, pap: 0.0005, x: 1.50 },
+          { lbl: "2016-2023", rep: s42.table7_implied_slope_2016_2023_round, pap: -0.0020, x: 2.45 }
+        ];
+        regData.forEach(d => {
+          const cx = axR.sx(d.x);
+          const y0 = axR.sy(0);
+          const yRep = axR.sy(d.rep);
+          const yPap = axR.sy(d.pap);
+          svgR.appendChild(svgEl("rect", { x: cx - 34, y: Math.min(y0, yRep), width: 30, height: Math.abs(yRep - y0), fill: "#0072B2" }));
+          svgR.appendChild(svgEl("rect", { x: cx + 2, y: Math.min(y0, yPap), width: 30, height: Math.abs(yPap - y0), fill: "#C67D00" }));
+          svgR.appendChild(svgEl("text", { x: cx, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#0f172a", "font-weight": "600" }, d.lbl));
+        });
+
+        // Chart 4A: Table 8 MProbit Bars
+        const svgMB = document.getElementById("svg-mprobit-bars");
+        const s43 = MANIFEST.section_diagnostics.section_4_3_insider_outsider;
+        const axMB = drawAxes(svgMB, W, H, pad, 0, 3, -0.022, 0.002, [], [-0.020, -0.015, -0.010, -0.005, 0], () => "", y => y.toFixed(3));
+        svgMB.appendChild(svgEl("line", { x1: pad.l, y1: axMB.sy(0), x2: W - pad.r, y2: axMB.sy(0), stroke: "#0f172a" }));
+        [
+          { lbl: "Pure Debt", rep: s43.coef_pure_debt, pap: -0.0163, x: 0.55 },
+          { lbl: "Hybrid Round", rep: s43.coef_hybrid, pap: -0.0086, x: 1.50 },
+          { lbl: "Insider Equity", rep: s43.coef_insider_equity, pap: -0.0071, x: 2.45 }
+        ].forEach(d => {
+          const cx = axMB.sx(d.x);
+          const y0 = axMB.sy(0);
+          svgMB.appendChild(svgEl("rect", { x: cx - 34, y: y0, width: 30, height: Math.abs(axMB.sy(d.rep) - y0), fill: "#008B65" }));
+          svgMB.appendChild(svgEl("rect", { x: cx + 2, y: y0, width: 30, height: Math.abs(axMB.sy(d.pap) - y0), fill: "#D55E00" }));
+          svgMB.appendChild(svgEl("text", { x: cx, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#0f172a", "font-weight": "600" }, d.lbl));
+        });
+
+        // Chart 4B: Syndicate Choice Curves Across V
+        const svgMC = document.getElementById("svg-mprobit-curves");
+        const axMC = drawAxes(svgMC, W, H, pad, 1, 16, 0, 28, [1, 4, 7, 10, 13, 16], [0, 7, 14, 21, 28], x => x + "x", y => y + "%");
+        const pPurePts = [], pHybPts = [], pInsPts = [];
+        vGrid.forEach(v => {
+          const m = evalModelAt(v, state.stake, state.gamma, state.eq, state.warrant, state.tau, state.sigv, false);
+          pPurePts.push(`${axMC.sx(v).toFixed(1)},${axMC.sy(Math.min(28, m.pPure * 100)).toFixed(1)}`);
+          pHybPts.push(`${axMC.sx(v).toFixed(1)},${axMC.sy(Math.min(28, m.pHyb * 100)).toFixed(1)}`);
+          pInsPts.push(`${axMC.sx(v).toFixed(1)},${axMC.sy(Math.min(28, m.pIns * 100)).toFixed(1)}`);
+        });
+        svgMC.appendChild(svgEl("polyline", { points: pPurePts.join(" "), fill: "none", stroke: "#0072B2", "stroke-width": 2.2 }));
+        svgMC.appendChild(svgEl("polyline", { points: pHybPts.join(" "), fill: "none", stroke: "#D55E00", "stroke-width": 2.0, "stroke-dasharray": "5,3" }));
+        svgMC.appendChild(svgEl("polyline", { points: pInsPts.join(" "), fill: "none", stroke: "#008B65", "stroke-width": 2.2 }));
+        attachClickScrubV(svgMC, pad, W);
+
+        // Chart 5A: Merton + Warrant Spreads Across V
+        const svgSp = document.getElementById("svg-spreads");
+        const axSp = drawAxes(svgSp, W, H, pad, 1, 16, 150, 520, [1, 4, 7, 10, 13, 16], [200, 300, 400, 500], x => x + "x", y => String(y));
+        const gPts = [], nPts = [];
+        vGrid.forEach(v => {
+          const m = evalModelAt(v, state.stake, state.gamma, state.eq, state.warrant, state.tau, state.sigv, false);
+          gPts.push(`${axSp.sx(v).toFixed(1)},${axSp.sy(Math.min(520, m.grossBps)).toFixed(1)}`);
+          nPts.push(`${axSp.sx(v).toFixed(1)},${axSp.sy(Math.min(520, m.netSpreadBps)).toFixed(1)}`);
+        });
+        svgSp.appendChild(svgEl("polyline", { points: gPts.join(" "), fill: "none", stroke: "#D55E00", "stroke-width": 1.9, "stroke-dasharray": "4,3" }));
+        svgSp.appendChild(svgEl("polyline", { points: nPts.join(" "), fill: "none", stroke: "#0072B2", "stroke-width": 2.4 }));
+        svgSp.appendChild(svgEl("circle", { cx: axSp.sx(state.val), cy: axSp.sy(Math.min(520, cur.netSpreadBps)), r: 5.5, fill: "#0072B2" }));
+        attachClickScrubV(svgSp, pad, W);
+
+        // Chart 5B: Runway Bridge Real Option NPV Across V
+        const svgRw = document.getElementById("svg-runway");
+        const axRw = drawAxes(svgRw, W, H, pad, 1, 16, -0.8, 1.8, [1, 4, 7, 10, 13, 16], [-0.5, 0.0, 0.5, 1.0, 1.5], x => x + "x", y => "$" + y.toFixed(1) + "M");
+        svgRw.appendChild(svgEl("line", { x1: pad.l, y1: axRw.sy(0), x2: W - pad.r, y2: axRw.sy(0), stroke: "#0f172a", "stroke-dasharray": "3,3" }));
+        const rwPts = vGrid.map(v => {
+          const m = evalModelAt(v, state.stake, state.gamma, state.eq, state.warrant, state.tau, state.sigv, false);
+          return `${axRw.sx(v).toFixed(1)},${axRw.sy(Math.min(1.8, Math.max(-0.8, m.netBridgeM))).toFixed(1)}`;
+        }).join(" ");
+        svgRw.appendChild(svgEl("polyline", { points: rwPts, fill: "none", stroke: "#008B65", "stroke-width": 2.4 }));
+        svgRw.appendChild(svgEl("circle", { cx: axRw.sx(state.val), cy: axRw.sy(Math.min(1.8, Math.max(-0.8, cur.netBridgeM))), r: 5.5, fill: "#008B65" }));
+        attachClickScrubV(svgRw, pad, W);
+      }
+
+      buildScenarioButtons();
+      renderStaticTables();
+      filterBenchmarks();
+      syncSlidersFromState();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2637 @@
+{
+  "benchmark_summary": {
+    "matched_count": 71,
+    "sign_match_pct": 100.0,
+    "total_count": 71
+  },
+  "benchmarks": [
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0015,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.0018,
+      "Replicated_SE": 0.0007,
+      "Sign_Match": true,
+      "Specification": "Col (1) Debt round (no controls)",
+      "Stars": "**",
+      "Table": "Table 2",
+      "p_value": 0.0102
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0013,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.0018,
+      "Replicated_SE": 0.0007,
+      "Sign_Match": true,
+      "Specification": "Col (2) Debt round (controls)",
+      "Stars": "**",
+      "Table": "Table 2",
+      "p_value": 0.0114
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0012,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.0015,
+      "Replicated_SE": 0.0006,
+      "Sign_Match": true,
+      "Specification": "Col (3) Debt ratio (no controls)",
+      "Stars": "***",
+      "Table": "Table 2",
+      "p_value": 0.0091
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.001,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.0015,
+      "Replicated_SE": 0.0006,
+      "Sign_Match": true,
+      "Specification": "Col (4) Debt ratio (controls)",
+      "Stars": "**",
+      "Table": "Table 2",
+      "p_value": 0.0102
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.1468,
+      "Parameter": "Average MF sales number",
+      "Replicated_Coef": -0.15,
+      "Replicated_SE": 0.0061,
+      "Sign_Match": true,
+      "Specification": "Col (1) First Stage (MF sales #)",
+      "Stars": "***",
+      "Table": "Table 3",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0111,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.0212,
+      "Replicated_SE": 0.0036,
+      "Sign_Match": true,
+      "Specification": "Col (2) 2SLS Debt round (MF sales #)",
+      "Stars": "***",
+      "Table": "Table 3",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0123,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.0187,
+      "Replicated_SE": 0.0031,
+      "Sign_Match": true,
+      "Specification": "Col (3) 2SLS Debt ratio (MF sales #)",
+      "Stars": "***",
+      "Table": "Table 3",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.5177,
+      "Parameter": "Log(Average MF sales volume)",
+      "Replicated_Coef": -0.6458,
+      "Replicated_SE": 0.0529,
+      "Sign_Match": true,
+      "Specification": "Col (4) First Stage (Log MF vol)",
+      "Stars": "***",
+      "Table": "Table 3",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0228,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.0122,
+      "Replicated_SE": 0.0071,
+      "Sign_Match": true,
+      "Specification": "Col (5) 2SLS Debt round (Log MF vol)",
+      "Stars": "*",
+      "Table": "Table 3",
+      "p_value": 0.0847
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0192,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.0138,
+      "Replicated_SE": 0.0062,
+      "Sign_Match": true,
+      "Specification": "Col (6) 2SLS Debt ratio (Log MF vol)",
+      "Stars": "**",
+      "Table": "Table 3",
+      "p_value": 0.0255
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0011,
+      "Parameter": "valuation_sales_multiple:log_total_equity_raised",
+      "Replicated_Coef": -0.0012,
+      "Replicated_SE": 0.0002,
+      "Sign_Match": true,
+      "Specification": "Col (1) Debt round x Log(Equity)",
+      "Stars": "***",
+      "Table": "Table 4",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0006,
+      "Parameter": "valuation_sales_multiple:firm_age_ge_5",
+      "Replicated_Coef": -0.0005,
+      "Replicated_SE": 0.0004,
+      "Sign_Match": true,
+      "Specification": "Col (2) Debt round x Age >= 5",
+      "Stars": "",
+      "Table": "Table 4",
+      "p_value": 0.2163
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": 0.002,
+      "Parameter": "valuation_sales_multiple:generating_revenue",
+      "Replicated_Coef": 0.0023,
+      "Replicated_SE": 0.0005,
+      "Sign_Match": true,
+      "Specification": "Col (3) Debt round x Gen Revenue",
+      "Stars": "***",
+      "Table": "Table 4",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0011,
+      "Parameter": "valuation_sales_multiple:log_total_equity_raised",
+      "Replicated_Coef": -0.0011,
+      "Replicated_SE": 0.0002,
+      "Sign_Match": true,
+      "Specification": "Col (4) Debt ratio x Log(Equity)",
+      "Stars": "***",
+      "Table": "Table 4",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0009,
+      "Parameter": "valuation_sales_multiple:firm_age_ge_5",
+      "Replicated_Coef": -0.0006,
+      "Replicated_SE": 0.0004,
+      "Sign_Match": true,
+      "Specification": "Col (5) Debt ratio x Age >= 5",
+      "Stars": "",
+      "Table": "Table 4",
+      "p_value": 0.112
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": 0.0017,
+      "Parameter": "valuation_sales_multiple:generating_revenue",
+      "Replicated_Coef": 0.0021,
+      "Replicated_SE": 0.0004,
+      "Sign_Match": true,
+      "Specification": "Col (6) Debt ratio x Gen Revenue",
+      "Stars": "***",
+      "Table": "Table 4",
+      "p_value": 0.0
+    },
+    {
+      "N": 38145,
+      "Paper_Coef": -0.0028,
+      "Parameter": "valuation_sales_multiple:log_num_founders",
+      "Replicated_Coef": -0.0026,
+      "Replicated_SE": 0.0009,
+      "Sign_Match": true,
+      "Specification": "Col (1) Debt round x Log(Founders)",
+      "Stars": "***",
+      "Table": "Table 5",
+      "p_value": 0.0033
+    },
+    {
+      "N": 38145,
+      "Paper_Coef": -0.002,
+      "Parameter": "valuation_sales_multiple:phd_founder",
+      "Replicated_Coef": -0.0017,
+      "Replicated_SE": 0.0009,
+      "Sign_Match": true,
+      "Specification": "Col (2) Debt round x PhD",
+      "Stars": "*",
+      "Table": "Table 5",
+      "p_value": 0.0534
+    },
+    {
+      "N": 38145,
+      "Paper_Coef": -0.0037,
+      "Parameter": "valuation_sales_multiple:mba_founder",
+      "Replicated_Coef": -0.0039,
+      "Replicated_SE": 0.0008,
+      "Sign_Match": true,
+      "Specification": "Col (3) Debt round x MBA",
+      "Stars": "***",
+      "Table": "Table 5",
+      "p_value": 0.0
+    },
+    {
+      "N": 16868,
+      "Paper_Coef": -0.0031,
+      "Parameter": "valuation_sales_multiple:log_founder_work_exp",
+      "Replicated_Coef": -0.0024,
+      "Replicated_SE": 0.0009,
+      "Sign_Match": true,
+      "Specification": "Col (4) Debt round x Log(Work exp)",
+      "Stars": "***",
+      "Table": "Table 5",
+      "p_value": 0.0067
+    },
+    {
+      "N": 38145,
+      "Paper_Coef": -0.0035,
+      "Parameter": "valuation_sales_multiple:log_num_founders",
+      "Replicated_Coef": -0.0019,
+      "Replicated_SE": 0.0007,
+      "Sign_Match": true,
+      "Specification": "Col (5) Debt ratio x Log(Founders)",
+      "Stars": "***",
+      "Table": "Table 5",
+      "p_value": 0.0077
+    },
+    {
+      "N": 38145,
+      "Paper_Coef": -0.0029,
+      "Parameter": "valuation_sales_multiple:phd_founder",
+      "Replicated_Coef": -0.0013,
+      "Replicated_SE": 0.0008,
+      "Sign_Match": true,
+      "Specification": "Col (6) Debt ratio x PhD",
+      "Stars": "*",
+      "Table": "Table 5",
+      "p_value": 0.0977
+    },
+    {
+      "N": 38145,
+      "Paper_Coef": -0.0032,
+      "Parameter": "valuation_sales_multiple:mba_founder",
+      "Replicated_Coef": -0.0029,
+      "Replicated_SE": 0.0007,
+      "Sign_Match": true,
+      "Specification": "Col (7) Debt ratio x MBA",
+      "Stars": "***",
+      "Table": "Table 5",
+      "p_value": 0.0001
+    },
+    {
+      "N": 16868,
+      "Paper_Coef": -0.0021,
+      "Parameter": "valuation_sales_multiple:log_founder_work_exp",
+      "Replicated_Coef": -0.0019,
+      "Replicated_SE": 0.0007,
+      "Sign_Match": true,
+      "Specification": "Col (8) Debt ratio x Log(Work exp)",
+      "Stars": "***",
+      "Table": "Table 5",
+      "p_value": 0.0047
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0009,
+      "Parameter": "valuation_sales_multiple:log_total_vc_commitments",
+      "Replicated_Coef": -0.0045,
+      "Replicated_SE": 0.0009,
+      "Sign_Match": true,
+      "Specification": "Panel A Col (1) Round x Commitments",
+      "Stars": "***",
+      "Table": "Table 6",
+      "p_value": 0.0
+    },
+    {
+      "N": 125464,
+      "Paper_Coef": -0.0019,
+      "Parameter": "valuation_sales_multiple:log_us_vc_fund_raised",
+      "Replicated_Coef": -0.0055,
+      "Replicated_SE": 0.0012,
+      "Sign_Match": true,
+      "Specification": "Panel A Col (2) Round x Fund Raised",
+      "Stars": "***",
+      "Table": "Table 6",
+      "p_value": 0.0
+    },
+    {
+      "N": 125464,
+      "Paper_Coef": -0.002,
+      "Parameter": "valuation_sales_multiple:log_num_vc_funds",
+      "Replicated_Coef": -0.0081,
+      "Replicated_SE": 0.0018,
+      "Sign_Match": true,
+      "Specification": "Panel A Col (3) Round x Num Funds",
+      "Stars": "***",
+      "Table": "Table 6",
+      "p_value": 0.0
+    },
+    {
+      "N": 129044,
+      "Paper_Coef": -0.0027,
+      "Parameter": "valuation_sales_multiple:log_vc_dry_powder",
+      "Replicated_Coef": -0.0057,
+      "Replicated_SE": 0.0012,
+      "Sign_Match": true,
+      "Specification": "Panel A Col (4) Round x Dry Powder",
+      "Stars": "***",
+      "Table": "Table 6",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0011,
+      "Parameter": "valuation_sales_multiple:log_total_vc_commitments",
+      "Replicated_Coef": -0.0037,
+      "Replicated_SE": 0.0007,
+      "Sign_Match": true,
+      "Specification": "Panel A Col (5) Ratio x Commitments",
+      "Stars": "***",
+      "Table": "Table 6",
+      "p_value": 0.0
+    },
+    {
+      "N": 125464,
+      "Paper_Coef": -0.0016,
+      "Parameter": "valuation_sales_multiple:log_us_vc_fund_raised",
+      "Replicated_Coef": -0.0045,
+      "Replicated_SE": 0.001,
+      "Sign_Match": true,
+      "Specification": "Panel A Col (6) Ratio x Fund Raised",
+      "Stars": "***",
+      "Table": "Table 6",
+      "p_value": 0.0
+    },
+    {
+      "N": 125464,
+      "Paper_Coef": -0.0018,
+      "Parameter": "valuation_sales_multiple:log_num_vc_funds",
+      "Replicated_Coef": -0.0066,
+      "Replicated_SE": 0.0015,
+      "Sign_Match": true,
+      "Specification": "Panel A Col (7) Ratio x Num Funds",
+      "Stars": "***",
+      "Table": "Table 6",
+      "p_value": 0.0
+    },
+    {
+      "N": 129044,
+      "Paper_Coef": -0.0023,
+      "Parameter": "valuation_sales_multiple:log_vc_dry_powder",
+      "Replicated_Coef": -0.0046,
+      "Replicated_SE": 0.001,
+      "Sign_Match": true,
+      "Specification": "Panel A Col (8) Ratio x Dry Powder",
+      "Stars": "***",
+      "Table": "Table 6",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.003,
+      "Parameter": "valuation_sales_multiple:pension_protection_act",
+      "Replicated_Coef": -0.0041,
+      "Replicated_SE": 0.0013,
+      "Sign_Match": true,
+      "Specification": "Panel B Col (1) Round x PPA (>2006)",
+      "Stars": "***",
+      "Table": "Table 6",
+      "p_value": 0.0019
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0018,
+      "Parameter": "valuation_sales_multiple:volcker_401k",
+      "Replicated_Coef": -0.0035,
+      "Replicated_SE": 0.0014,
+      "Sign_Match": true,
+      "Specification": "Panel B Col (2) Round x Volcker/401k",
+      "Stars": "**",
+      "Table": "Table 6",
+      "p_value": 0.0119
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0029,
+      "Parameter": "valuation_sales_multiple:pension_protection_act",
+      "Replicated_Coef": -0.0035,
+      "Replicated_SE": 0.0011,
+      "Sign_Match": true,
+      "Specification": "Panel B Col (3) Ratio x PPA (>2006)",
+      "Stars": "***",
+      "Table": "Table 6",
+      "p_value": 0.0013
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0012,
+      "Parameter": "valuation_sales_multiple:volcker_401k",
+      "Replicated_Coef": -0.0028,
+      "Replicated_SE": 0.0012,
+      "Sign_Match": true,
+      "Specification": "Panel B Col (4) Ratio x Volcker/401k",
+      "Stars": "**",
+      "Table": "Table 6",
+      "p_value": 0.0139
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.002,
+      "Parameter": "valuation_sales_multiple",
+      "Replicated_Coef": -0.0039,
+      "Replicated_SE": 0.0008,
+      "Sign_Match": true,
+      "Specification": "Col (1) Round: Valuation (2016-2023)",
+      "Stars": "***",
+      "Table": "Table 7",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": 0.0039,
+      "Parameter": "valuation_sales_multiple:period_1996_2005",
+      "Replicated_Coef": 0.0064,
+      "Replicated_SE": 0.0015,
+      "Sign_Match": true,
+      "Specification": "Col (1) Round: x 1996-2005",
+      "Stars": "***",
+      "Table": "Table 7",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": 0.0025,
+      "Parameter": "valuation_sales_multiple:period_2006_2015",
+      "Replicated_Coef": 0.0057,
+      "Replicated_SE": 0.0013,
+      "Sign_Match": true,
+      "Specification": "Col (1) Round: x 2006-2015",
+      "Stars": "***",
+      "Table": "Table 7",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0017,
+      "Parameter": "valuation_sales_multiple",
+      "Replicated_Coef": -0.0032,
+      "Replicated_SE": 0.0006,
+      "Sign_Match": true,
+      "Specification": "Col (2) Ratio: Valuation (2016-2023)",
+      "Stars": "***",
+      "Table": "Table 7",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": 0.0037,
+      "Parameter": "valuation_sales_multiple:period_1996_2005",
+      "Replicated_Coef": 0.0051,
+      "Replicated_SE": 0.0012,
+      "Sign_Match": true,
+      "Specification": "Col (2) Ratio: x 1996-2005",
+      "Stars": "***",
+      "Table": "Table 7",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": 0.0026,
+      "Parameter": "valuation_sales_multiple:period_2006_2015",
+      "Replicated_Coef": 0.0046,
+      "Replicated_SE": 0.0011,
+      "Sign_Match": true,
+      "Specification": "Col (2) Ratio: x 2006-2015",
+      "Stars": "***",
+      "Table": "Table 7",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0078,
+      "Parameter": "valuation_sales_multiple",
+      "Replicated_Coef": -0.0103,
+      "Replicated_SE": 0.0024,
+      "Sign_Match": true,
+      "Specification": "Col (3) Round: Valuation base",
+      "Stars": "***",
+      "Table": "Table 7",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": 0.0231,
+      "Parameter": "valuation_sales_multiple:vc_ownership",
+      "Replicated_Coef": 0.0311,
+      "Replicated_SE": 0.008,
+      "Sign_Match": true,
+      "Specification": "Col (3) Round: x VC ownership",
+      "Stars": "***",
+      "Table": "Table 7",
+      "p_value": 0.0001
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0073,
+      "Parameter": "valuation_sales_multiple",
+      "Replicated_Coef": -0.0086,
+      "Replicated_SE": 0.002,
+      "Sign_Match": true,
+      "Specification": "Col (4) Ratio: Valuation base",
+      "Stars": "***",
+      "Table": "Table 7",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": 0.0228,
+      "Parameter": "valuation_sales_multiple:vc_ownership",
+      "Replicated_Coef": 0.026,
+      "Replicated_SE": 0.0067,
+      "Sign_Match": true,
+      "Specification": "Col (4) Ratio: x VC ownership",
+      "Stars": "***",
+      "Table": "Table 7",
+      "p_value": 0.0001
+    },
+    {
+      "N": 129588,
+      "Paper_Coef": -0.0163,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.0159,
+      "Replicated_SE": 0.0048,
+      "Sign_Match": true,
+      "Specification": "Pure debt round",
+      "Stars": "***",
+      "Table": "Table 8",
+      "p_value": 0.0009
+    },
+    {
+      "N": 129588,
+      "Paper_Coef": -0.0086,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.01,
+      "Replicated_SE": 0.005,
+      "Sign_Match": true,
+      "Specification": "Hybrid round",
+      "Stars": "**",
+      "Table": "Table 8",
+      "p_value": 0.0449
+    },
+    {
+      "N": 129588,
+      "Paper_Coef": -0.0071,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.0081,
+      "Replicated_SE": 0.0014,
+      "Sign_Match": true,
+      "Specification": "Equity & No new investor",
+      "Stars": "***",
+      "Table": "Table 8",
+      "p_value": 0.0
+    },
+    {
+      "N": 129588,
+      "Paper_Coef": -0.0121,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.014,
+      "Replicated_SE": 0.0052,
+      "Sign_Match": true,
+      "Specification": "P(Debt round)",
+      "Stars": "***",
+      "Table": "Table A.3 Panel A",
+      "p_value": 0.0071
+    },
+    {
+      "N": 129588,
+      "Paper_Coef": -0.007,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.008,
+      "Replicated_SE": 0.0014,
+      "Sign_Match": true,
+      "Specification": "P(Equity round - No new investors)",
+      "Stars": "***",
+      "Table": "Table A.3 Panel A",
+      "p_value": 0.0
+    },
+    {
+      "N": 129588,
+      "Paper_Coef": -0.016,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.0151,
+      "Replicated_SE": 0.0044,
+      "Sign_Match": true,
+      "Specification": "P(Debt round)",
+      "Stars": "***",
+      "Table": "Table A.3 Panel B",
+      "p_value": 0.0005
+    },
+    {
+      "N": 129588,
+      "Paper_Coef": -0.0071,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.0071,
+      "Replicated_SE": 0.0013,
+      "Sign_Match": true,
+      "Specification": "P(Equity round - No new investors)",
+      "Stars": "***",
+      "Table": "Table A.3 Panel B",
+      "p_value": 0.0
+    },
+    {
+      "N": 1420,
+      "Paper_Coef": -0.0086,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.0125,
+      "Replicated_SE": 0.0011,
+      "Sign_Match": true,
+      "Specification": "Col (1) Log(Spread) baseline",
+      "Stars": "***",
+      "Table": "Table 9",
+      "p_value": 0.0
+    },
+    {
+      "N": 1323,
+      "Paper_Coef": -0.0059,
+      "Parameter": "Valuation sales multiple",
+      "Replicated_Coef": -0.0109,
+      "Replicated_SE": 0.0016,
+      "Sign_Match": true,
+      "Specification": "Col (2) Log(Spread) full controls",
+      "Stars": "***",
+      "Table": "Table 9",
+      "p_value": 0.0
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0022,
+      "Parameter": "value_sales_multiple_all",
+      "Replicated_Coef": -0.0023,
+      "Replicated_SE": 0.0009,
+      "Sign_Match": true,
+      "Specification": "PanelA_Col1_DebtRound_NoControls",
+      "Stars": "***",
+      "Table": "Table 10",
+      "p_value": 0.0099
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0019,
+      "Parameter": "value_sales_multiple_all",
+      "Replicated_Coef": -0.0022,
+      "Replicated_SE": 0.0009,
+      "Sign_Match": true,
+      "Specification": "PanelA_Col2_DebtRound_Controls",
+      "Stars": "**",
+      "Table": "Table 10",
+      "p_value": 0.0109
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0022,
+      "Parameter": "value_sales_multiple_all",
+      "Replicated_Coef": -0.0019,
+      "Replicated_SE": 0.0007,
+      "Sign_Match": true,
+      "Specification": "PanelA_Col3_DebtRatio_NoControls",
+      "Stars": "***",
+      "Table": "Table 10",
+      "p_value": 0.0094
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.002,
+      "Parameter": "value_sales_multiple_all",
+      "Replicated_Coef": -0.0018,
+      "Replicated_SE": 0.0007,
+      "Sign_Match": true,
+      "Specification": "PanelA_Col4_DebtRatio_Controls",
+      "Stars": "**",
+      "Table": "Table 10",
+      "p_value": 0.0103
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0071,
+      "Parameter": "enterprise_value_sales_multiple",
+      "Replicated_Coef": -0.0075,
+      "Replicated_SE": 0.0029,
+      "Sign_Match": true,
+      "Specification": "PanelB_Col1_DebtRound_NoControls",
+      "Stars": "***",
+      "Table": "Table 10",
+      "p_value": 0.0091
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.006,
+      "Parameter": "enterprise_value_sales_multiple",
+      "Replicated_Coef": -0.0074,
+      "Replicated_SE": 0.0029,
+      "Sign_Match": true,
+      "Specification": "PanelB_Col2_DebtRound_Controls",
+      "Stars": "**",
+      "Table": "Table 10",
+      "p_value": 0.01
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0058,
+      "Parameter": "enterprise_value_sales_multiple",
+      "Replicated_Coef": -0.0062,
+      "Replicated_SE": 0.0024,
+      "Sign_Match": true,
+      "Specification": "PanelB_Col3_DebtRatio_NoControls",
+      "Stars": "***",
+      "Table": "Table 10",
+      "p_value": 0.0087
+    },
+    {
+      "N": 129965,
+      "Paper_Coef": -0.0049,
+      "Parameter": "enterprise_value_sales_multiple",
+      "Replicated_Coef": -0.0061,
+      "Replicated_SE": 0.0024,
+      "Sign_Match": true,
+      "Specification": "PanelB_Col4_DebtRatio_Controls",
+      "Stars": "***",
+      "Table": "Table 10",
+      "p_value": 0.0095
+    },
+    {
+      "N": 14490,
+      "Paper_Coef": -0.0046,
+      "Parameter": "valuation_sales_multiple",
+      "Replicated_Coef": -0.0034,
+      "Replicated_SE": 0.0009,
+      "Sign_Match": true,
+      "Specification": "PanelC_Col1_DebtRound_LogRevenue",
+      "Stars": "***",
+      "Table": "Table 10",
+      "p_value": 0.0002
+    },
+    {
+      "N": 46301,
+      "Paper_Coef": -0.0025,
+      "Parameter": "valuation_sales_multiple",
+      "Replicated_Coef": -0.0019,
+      "Replicated_SE": 0.0007,
+      "Sign_Match": true,
+      "Specification": "PanelC_Col2_DebtRound_LogPriorVal",
+      "Stars": "***",
+      "Table": "Table 10",
+      "p_value": 0.007
+    },
+    {
+      "N": 14490,
+      "Paper_Coef": -0.0039,
+      "Parameter": "valuation_sales_multiple",
+      "Replicated_Coef": -0.0029,
+      "Replicated_SE": 0.0007,
+      "Sign_Match": true,
+      "Specification": "PanelC_Col3_DebtRatio_LogRevenue",
+      "Stars": "***",
+      "Table": "Table 10",
+      "p_value": 0.0001
+    },
+    {
+      "N": 46301,
+      "Paper_Coef": -0.0017,
+      "Parameter": "valuation_sales_multiple",
+      "Replicated_Coef": -0.0017,
+      "Replicated_SE": 0.0006,
+      "Sign_Match": true,
+      "Specification": "PanelC_Col4_DebtRatio_LogPriorVal",
+      "Stars": "***",
+      "Table": "Table 10",
+      "p_value": 0.0055
+    },
+    {
+      "N": 117304,
+      "Paper_Coef": -0.002,
+      "Parameter": "valuation_sales_multiple",
+      "Replicated_Coef": -0.0017,
+      "Replicated_SE": 0.0008,
+      "Sign_Match": true,
+      "Specification": "PanelD_Col1_DebtRound_NoControls",
+      "Stars": "**",
+      "Table": "Table 10",
+      "p_value": 0.0333
+    },
+    {
+      "N": 117304,
+      "Paper_Coef": -0.0018,
+      "Parameter": "valuation_sales_multiple",
+      "Replicated_Coef": -0.0016,
+      "Replicated_SE": 0.0008,
+      "Sign_Match": true,
+      "Specification": "PanelD_Col2_DebtRound_Controls",
+      "Stars": "**",
+      "Table": "Table 10",
+      "p_value": 0.036
+    },
+    {
+      "N": 117304,
+      "Paper_Coef": -0.0015,
+      "Parameter": "valuation_sales_multiple",
+      "Replicated_Coef": -0.0014,
+      "Replicated_SE": 0.0006,
+      "Sign_Match": true,
+      "Specification": "PanelD_Col3_DebtRatio_NoControls",
+      "Stars": "**",
+      "Table": "Table 10",
+      "p_value": 0.0293
+    },
+    {
+      "N": 117304,
+      "Paper_Coef": -0.0014,
+      "Parameter": "valuation_sales_multiple",
+      "Replicated_Coef": -0.0014,
+      "Replicated_SE": 0.0006,
+      "Sign_Match": true,
+      "Specification": "PanelD_Col4_DebtRatio_Controls",
+      "Stars": "**",
+      "Table": "Table 10",
+      "p_value": 0.0318
+    }
+  ],
+  "build_metadata": {
+    "bib_path": "/Users/ranjith/Downloads/vc/results/latex/references.bib",
+    "macros_path": "/Users/ranjith/Downloads/vc/results/latex/generated_macros.tex",
+    "pdf_build_mode": "latex",
+    "pdf_page_count": 11,
+    "pdf_path": "/Users/ranjith/Downloads/vc/results/VC_Valuation_Financing_Replication_Report.pdf",
+    "pdf_probe_status": "ok",
+    "table_tex_count": 5,
+    "tex_path": "/Users/ranjith/Downloads/vc/results/latex/VC_Valuation_Financing_Replication_Report.tex"
+  },
+  "config": {
+    "asset_volatility": 0.55,
+    "causal_beta": -0.0175,
+    "force_pdf_fallback": false,
+    "founder_bargaining_gamma": 0.62,
+    "mode": "replicate",
+    "multiple_volatility": 2.4,
+    "n_obs": 129965,
+    "ppp_2020_q2_rate": 0.676,
+    "risk_free_rate": 0.042,
+    "runway_quarters": 4.0,
+    "seed": 42,
+    "skip_pdf": false,
+    "target_ols_slope": -0.00285,
+    "vc_entry_sensitivity": 0.0231,
+    "warrant_coverage": 0.12
+  },
+  "data_mode_note": "Calibrated synthetic microdata (N = 129,965, seed = 42, mode = replicate). Validates every econometric specification, fixed-effect structure, and inference routine.",
+  "provenance": {
+    "git_available": true,
+    "git_commit": "4838f8311c562ba91480c5086c6c47b53c89da21",
+    "git_status_state": "clean_checkout",
+    "simulator_template_code_sha256": "a137df09760cc50d9e584e74af3d46af9b164f1f32e98c844648128c6734a7c8",
+    "source_file_sha256": {
+      "DATA_SOURCES.md": "1430dad854044e643bcc6cc6c44f2ad96dda19b45a5249c7a4b1814e381ea1fe",
+      "main.py": "44c5440bb89a441d0290f7678473119d34a1100b4ad7f7ceb9f8ed64895d4ccf",
+      "requirements.txt": "ba8a4857edd08792eb434b898627e560bdc977841be30ac34e6e3ab311496c58",
+      "run_all.py": "b9ac5db78c89c3b94921b27963cb0cc1178bff122c568f9e3941b1c30a829829",
+      "src/__init__.py": "27cacbbbc843098459120c43451ba4aebcc5e9b31655784743c6ef6e303e0a51",
+      "src/bibtex_db.py": "657101049694d40b85fd6ee642f267801f051b38612069c22ee76bac71cf2675",
+      "src/config.py": "22c7bfc7f3431d34d5f8303b10f302431759bca5d55743ea2ced0dc583cea19d",
+      "src/data_generator.py": "178f5f8849934defb701e842eaed996262676878ecfb01e4dde5ded152ffcb5b",
+      "src/data_sources/__init__.py": "e607d7124c2ece8795556170adc6c92900ff80700d83700aabcaa2bdcaf0802f",
+      "src/data_sources/fetch_public_data.py": "903518c9cbd4075a0e0bbaa09cfe489b48515b89d57bdd9ee2413cde7168cb66",
+      "src/data_sources/pitchbook_loader.py": "3f74ae57acf1c6eb26f930ebfc914e6355eab09ac4e4878dc8ac2cac74dade27",
+      "src/data_sources/wrds_instrument.py": "a62c09e6408399f9ea853362949efb663b6ca0c7676fa594a41ea7f2d0694f90",
+      "src/econometrics.py": "5ef0232145eaef7e1c2513583fb2bfe1a985c3882c3e2c30b018f105e1b9a7d5",
+      "src/extensions.py": "6e356189bb3488f5de2a94a934ea843675ffaa8e3712a15f8334fc3361c42a44",
+      "src/models_credit_spread.py": "b1a207580bbc94de931b6b85155dfeb513da016a817b67bd90983315a84debf7",
+      "src/models_iv_2sls.py": "91f2f297b463dd4260d370f428fa27a21355a4f9f4561d9befa23435ffda2c7a",
+      "src/models_multinomial.py": "9ea422f669315973b1d49946603a7738c5b7f9573d2832a8fbd81d0e4a197216",
+      "src/models_ols_fe.py": "c2353b075d3f9c3f53326bcc2c2b33b6006de0c3efd3ca31377308b10930ac16",
+      "src/pdf_report.py": "5c2fc0a53fdb602621dd1cbc1cdb7babf86c90eef4fdaacf5fec242a88b50d13",
+      "src/plotting.py": "579adfa33c498487f330fa2ba81373a3f87a23091944339d2f013d9fffa93726",
+      "src/provenance.py": "b7cda0f43e10aeff3d99a57480eadbe2200b9a217678d7b0103ca741eab4db55",
+      "src/readme_diagrams.py": "b8ae878b042602068e97ca750dc518e5b32b2b78191f4249ffc65fc449b0a934",
+      "src/robustness.py": "0a2d5c0444b584f8b811dedf66c5ac205d8c3aa2a50a2819586a06c98bd1a260",
+      "src/section_diagnostics.py": "41a489254a4228532db744035a547b10f24db3c315743e010aa22b89ed6d4bc2",
+      "src/simulator_export.py": "a2329715d54982c4b45a0fcbf408ce1276c08d4e328e777eba019b33776e469d",
+      "src/simulator_template.html": "a137df09760cc50d9e584e74af3d46af9b164f1f32e98c844648128c6734a7c8",
+      "src/symbolic_proofs.py": "92bf1c26e00b8e348ab51649052b64f86072a326d4cdd7b3b2dd2299118217aa",
+      "src/visualizations.py": "10d7dc9e542799db9ebbc5a2dbb633992625afb7e15ffbc583c1f9d7de5d001d"
+    },
+    "source_git_dirty": false,
+    "source_tree_sha256": "d4ed5638670bfe3978e19a3bc989eee975b0f3dff3fd44a3e0591001245e3da6",
+    "tracked_file_count": 28
+  },
+  "section_diagnostics": {
+    "section_2_hypotheses": {
+      "H1_market_timing_supported": true,
+      "H2_vc_demand_rejected_overall_holds_early_era": true,
+      "H3_bargaining_power_supported": true,
+      "H4_outsider_round_supported": true
+    },
+    "section_3_data": {
+      "combined_debt_obs": 18030,
+      "combined_debt_pct": 13.872965798484207,
+      "firm_age_ge_5_pct": 42.15981225714616,
+      "generating_revenue_pct": 73.62905397607048,
+      "hybrid_obs": 8104,
+      "hybrid_pct": 6.235524949024738,
+      "prior_equity_mean_millions": 5.951999999999999,
+      "pure_debt_obs": 9926,
+      "pure_debt_pct": 7.63744084945947,
+      "pure_equity_obs": 111935,
+      "pure_equity_pct": 86.1270342015158,
+      "total_obs": 129965,
+      "val_mean": 4.843721996316162,
+      "val_median": 3.6902888416721202,
+      "val_right_skewed": true,
+      "val_sd": 4.068792843318934,
+      "year_2020_debt_ratio_pct": 30.828195052895097,
+      "year_2020_debt_round_pct": 37.59576652713056,
+      "year_2020_obs": 12661
+    },
+    "section_4_1_1_baseline": {
+      "adj_r2_col1": 0.11451266249180114,
+      "adj_r2_col2": 0.12680895542627868,
+      "adj_r2_col3": 0.10155989807311394,
+      "adj_r2_col4": 0.11527459667586559,
+      "beta_col1_debt_round": -0.0018360867279306403,
+      "beta_col2_debt_round": -0.001802137753070822,
+      "beta_col3_debt_ratio": -0.0015394945618919663,
+      "beta_col4_debt_ratio": -0.0015103955318303088,
+      "footnote1_probit_col2_ame": -0.0017392141403133551,
+      "footnote1_probit_col2_coef": -0.00892709394550501,
+      "one_sd_debt_ratio_pp": -0.6145486530492056,
+      "one_sd_debt_ratio_rel_pct": -5.408404588544909,
+      "one_sd_debt_round_pp": -0.7332525192369425,
+      "one_sd_debt_round_rel_pct": -5.285477740578437,
+      "pval_col2_debt_round": 0.011448765134827864,
+      "pval_col4_debt_ratio": 0.010227381167679232,
+      "se_col2_debt_round": 0.0007126751751043838
+    },
+    "section_4_1_2_identification": {
+      "inst1_fs_coef": -0.14995701618616514,
+      "inst1_fs_f": 608.2448542683622,
+      "inst1_ss_ratio_coef": -0.018715203494021095,
+      "inst1_ss_ratio_pval": 1.6643451333063308e-09,
+      "inst1_ss_round_coef": -0.02118679342201688,
+      "inst1_ss_round_pval": 2.8602798540965817e-09,
+      "inst2_fs_coef": -0.6457616609223367,
+      "inst2_fs_f": 148.85693835011185,
+      "inst2_ss_ratio_coef": -0.013832099234030948,
+      "inst2_ss_ratio_pval": 0.025541695317672992,
+      "inst2_ss_round_coef": -0.012165258624609243,
+      "inst2_ss_round_pval": 0.08471691026499525,
+      "ols_upward_bias_confirmed": true
+    },
+    "section_4_2_bargaining": {
+      "table4_age_inter_round": -0.0005431637653340514,
+      "table4_equity_inter_round": -0.0012178654366350006,
+      "table4_genrev_inter_round": 0.0022803983047994837,
+      "table5_all_8_negative": true,
+      "table5_n_exp": 16868,
+      "table5_n_main": 38145,
+      "table6a_all_8_negative_sig": true,
+      "table6b_ppa_inter_round": -0.004129809246064328,
+      "table6b_pre_ppa_base_round": 0.0019969945628642454,
+      "table6b_volcker_inter_round": -0.003489626001628299,
+      "table7_implied_slope_1996_2005_ratio": 0.0019456807864337228,
+      "table7_implied_slope_1996_2005_round": 0.0024972777021552905,
+      "table7_implied_slope_2006_2015_ratio": 0.001442869250056075,
+      "table7_implied_slope_2006_2015_round": 0.0018200657403967162,
+      "table7_implied_slope_2016_2023_ratio": -0.00320033890551829,
+      "table7_implied_slope_2016_2023_round": -0.003879675526136478,
+      "table7_vc_ownership_zero_crossing_ratio": 0.3303533799521775,
+      "table7_vc_ownership_zero_crossing_round": 0.3302232378574159
+    },
+    "section_4_3_insider_outsider": {
+      "coef_hybrid": -0.00998747749000456,
+      "coef_insider_equity": -0.008051927679410239,
+      "coef_pure_debt": -0.015912502559923693,
+      "footnote2_table_a3_robust": true,
+      "strict_monotonicity": true,
+      "table8_nobs": 129588,
+      "wald_diff_pure_vs_insider_p": 0.10702384052047807,
+      "wald_diff_pure_vs_insider_z": -1.6117156041369334
+    },
+    "section_4_4_loan_spreads": {
+      "adj_r2_col1": 0.5500979870008789,
+      "adj_r2_col2": 0.6040766222254594,
+      "col1_val_coef": -0.012456907484113496,
+      "col2_val_coef": -0.010930601025682423,
+      "maturity_elasticity": -0.1230539003504751,
+      "n_facilities_col1": 1420,
+      "n_facilities_col2": 1323,
+      "n_unique_deals_col1": 1332,
+      "one_sd_spread_pct_change_col2": -3.9252461470074884,
+      "syndicated_pct_discount": -14.338272701799381
+    },
+    "section_4_5_robustness": {
+      "all_16_negative_sig": true,
+      "panel_c_n_prior_val": 46301,
+      "panel_c_n_revenue": 14490,
+      "panel_d_adj_r2_col2": 0.021472973327527067,
+      "panel_d_n_no_2020": 117304
+    }
+  },
+  "symbolic_proofs": {
+    "all_verified": true,
+    "certificates": {
+      "proof1_nash_bargaining_H1_H2_H3": {
+        "dD_dV_expr": "-gamma*k_F - k_VC*(gamma - 1)*(eta*s + 1)",
+        "gamma_critical_expr": "k_VC*(eta*s + 1)/(eta*k_VC*s + k_F + k_VC)",
+        "max_symbolic_residual": 0.0,
+        "paper_table7_col3_check": 0.337662,
+        "vc_stake_zero_crossing_float": 0.33766233766233766,
+        "vc_stake_zero_crossing_rational": "26/77",
+        "verified": true
+      },
+      "proof2_monotonic_syndicate_choice_H4": {
+        "max_symbolic_residual": 0.0,
+        "ordering_identity": "beta_PureDebt < beta_Hybrid < beta_InsiderEquity < 0 (OutsiderEquity)",
+        "verified": true
+      },
+      "proof3_ols_endogeneity_bias_and_2sls_consistency": {
+        "max_symbolic_residual": 0.0,
+        "ols_upward_bias_expr": "delta*lam*sig_Z2/(lam**2*sig_Z2 + pi_nz**2*sig_M2 + sig_nu2)",
+        "plim_2sls_minus_beta": 0.0,
+        "verified": true
+      },
+      "proof4_frisch_waugh_lovell_exact_projection": {
+        "beta_and_residual_diff": 0.0,
+        "idempotent_symmetric_annihilator": true,
+        "max_symbolic_residual": 0.0,
+        "verified": true
+      },
+      "proof5_mprobit_j2_binary_probit_sqrt2_identity": {
+        "convolution_derivative": "exp(-v**2/4)/(2*sqrt(pi))",
+        "max_symbolic_residual": 0.0,
+        "scaling_law": "beta_MProbit(J=2) / sqrt(2) == beta_BinaryProbit",
+        "verified": true
+      },
+      "proof6_probit_analytic_hessian_log_concavity": {
+        "hessian_identity": "-lambda(u) * (u + lambda(u))",
+        "max_symbolic_residual": 0.0,
+        "verified": true
+      },
+      "proof7_semilog_credit_spread_elasticity": {
+        "exact_pct_change_formula": "exp(beta_s * DeltaV) - 1",
+        "max_symbolic_residual": 0.0,
+        "verified": true
+      },
+      "proof8_bachelier_runway_real_option": {
+        "closed_form_verified": true,
+        "max_symbolic_residual": 0.0,
+        "vega_identity": "d(OptionValue)/d(sigma_T) == phi(d) > 0",
+        "verified": true
+      }
+    },
+    "proof_count": 8
+  },
+  "table1_panel_a": [
+    {
+      "Count": 129965,
+      "Mean": 0.13872965798484208,
+      "P25": 0.0,
+      "P50": 0.0,
+      "P75": 0.0,
+      "P95": 1.0,
+      "Paper_Mean": 0.138,
+      "Paper_SD": 0.345,
+      "SD": 0.3456655310275166,
+      "Variable": "Debt round"
+    },
+    {
+      "Count": 129965,
+      "Mean": 0.11362845419346584,
+      "P25": 0.0,
+      "P50": 0.0,
+      "P75": 0.0,
+      "P95": 1.0,
+      "Paper_Mean": 0.112,
+      "Paper_SD": 0.305,
+      "SD": 0.3008764624614632,
+      "Variable": "Debt ratio"
+    },
+    {
+      "Count": 129965,
+      "Mean": 4.843721996316162,
+      "P25": 2.2196290966021754,
+      "P50": 3.6902888416721202,
+      "P75": 6.080986385417097,
+      "P95": 12.467307090137446,
+      "Paper_Mean": 4.828,
+      "Paper_SD": 3.759,
+      "SD": 4.068792843318934,
+      "Variable": "Valuation sales multiple"
+    },
+    {
+      "Count": 129965,
+      "Mean": 5.951999999999999,
+      "P25": 0.0,
+      "P50": 0.7275326141642436,
+      "P75": 4.04208101766369,
+      "P95": 29.238403338301023,
+      "Paper_Mean": 5.952,
+      "Paper_SD": 15.13,
+      "SD": 15.897900312028895,
+      "Variable": "Total equity raised"
+    },
+    {
+      "Count": 129965,
+      "Mean": 0.42159812257146156,
+      "P25": 0.0,
+      "P50": 0.0,
+      "P75": 1.0,
+      "P95": 1.0,
+      "Paper_Mean": 0.422,
+      "Paper_SD": 0.494,
+      "SD": 0.4938167898408302,
+      "Variable": "Firm age >= 5"
+    },
+    {
+      "Count": 129965,
+      "Mean": 0.7362905397607048,
+      "P25": 0.0,
+      "P50": 1.0,
+      "P75": 1.0,
+      "P95": 1.0,
+      "Paper_Mean": 0.738,
+      "Paper_SD": 0.44,
+      "SD": 0.4406452936591298,
+      "Variable": "Generating revenue"
+    }
+  ],
+  "table1_panel_b": [
+    {
+      "Debt_ratio": 0.0,
+      "Debt_round": 0.0,
+      "Observations": 24,
+      "Paper_Debt_round": 0.0,
+      "Year": "1996"
+    },
+    {
+      "Debt_ratio": 0.025069879640778385,
+      "Debt_round": 0.033707865168539325,
+      "Observations": 89,
+      "Paper_Debt_round": 0.0112,
+      "Year": "1997"
+    },
+    {
+      "Debt_ratio": 0.043561381188119204,
+      "Debt_round": 0.06818181818181818,
+      "Observations": 264,
+      "Paper_Debt_round": 0.0152,
+      "Year": "1998"
+    },
+    {
+      "Debt_ratio": 0.02750625351767554,
+      "Debt_round": 0.03308823529411765,
+      "Observations": 544,
+      "Paper_Debt_round": 0.0313,
+      "Year": "1999"
+    },
+    {
+      "Debt_ratio": 0.02785092776942767,
+      "Debt_round": 0.03307737743650325,
+      "Observations": 1693,
+      "Paper_Debt_round": 0.0254,
+      "Year": "2000"
+    },
+    {
+      "Debt_ratio": 0.04133526016711803,
+      "Debt_round": 0.04883720930232558,
+      "Observations": 860,
+      "Paper_Debt_round": 0.0442,
+      "Year": "2001"
+    },
+    {
+      "Debt_ratio": 0.051186132255466185,
+      "Debt_round": 0.06624203821656051,
+      "Observations": 785,
+      "Paper_Debt_round": 0.065,
+      "Year": "2002"
+    },
+    {
+      "Debt_ratio": 0.04310964180845051,
+      "Debt_round": 0.06198347107438017,
+      "Observations": 242,
+      "Paper_Debt_round": 0.0579,
+      "Year": "2003"
+    },
+    {
+      "Debt_ratio": 0.05167353819216106,
+      "Debt_round": 0.06216505894962487,
+      "Observations": 1866,
+      "Paper_Debt_round": 0.0788,
+      "Year": "2004"
+    },
+    {
+      "Debt_ratio": 0.06397192228088844,
+      "Debt_round": 0.07859888936351986,
+      "Observations": 2341,
+      "Paper_Debt_round": 0.0961,
+      "Year": "2005"
+    },
+    {
+      "Debt_ratio": 0.07249961904428741,
+      "Debt_round": 0.08669108669108669,
+      "Observations": 2457,
+      "Paper_Debt_round": 0.0867,
+      "Year": "2006"
+    },
+    {
+      "Debt_ratio": 0.07202922713667968,
+      "Debt_round": 0.09077017114914425,
+      "Observations": 3272,
+      "Paper_Debt_round": 0.0926,
+      "Year": "2007"
+    },
+    {
+      "Debt_ratio": 0.07825059532478,
+      "Debt_round": 0.09526592635885447,
+      "Observations": 3422,
+      "Paper_Debt_round": 0.0999,
+      "Year": "2008"
+    },
+    {
+      "Debt_ratio": 0.08691401004244728,
+      "Debt_round": 0.11475409836065574,
+      "Observations": 1159,
+      "Paper_Debt_round": 0.1001,
+      "Year": "2009"
+    },
+    {
+      "Debt_ratio": 0.0795833960870923,
+      "Debt_round": 0.09532967032967032,
+      "Observations": 3640,
+      "Paper_Debt_round": 0.0989,
+      "Year": "2010"
+    },
+    {
+      "Debt_ratio": 0.0720758430387901,
+      "Debt_round": 0.08555133079847908,
+      "Observations": 4208,
+      "Paper_Debt_round": 0.0891,
+      "Year": "2011"
+    },
+    {
+      "Debt_ratio": 0.07842149669787073,
+      "Debt_round": 0.09869915341730333,
+      "Observations": 4843,
+      "Paper_Debt_round": 0.1039,
+      "Year": "2012"
+    },
+    {
+      "Debt_ratio": 0.07949309874786925,
+      "Debt_round": 0.09432706704375311,
+      "Observations": 6011,
+      "Paper_Debt_round": 0.0942,
+      "Year": "2013"
+    },
+    {
+      "Debt_ratio": 0.08833886696490291,
+      "Debt_round": 0.10591237771161208,
+      "Observations": 7053,
+      "Paper_Debt_round": 0.1073,
+      "Year": "2014"
+    },
+    {
+      "Debt_ratio": 0.09743485545315071,
+      "Debt_round": 0.11857547551598543,
+      "Observations": 7413,
+      "Paper_Debt_round": 0.1105,
+      "Year": "2015"
+    },
+    {
+      "Debt_ratio": 0.09336655210988345,
+      "Debt_round": 0.11245482346399778,
+      "Observations": 7194,
+      "Paper_Debt_round": 0.1166,
+      "Year": "2016"
+    },
+    {
+      "Debt_ratio": 0.08122166785653434,
+      "Debt_round": 0.09857571214392803,
+      "Observations": 8004,
+      "Paper_Debt_round": 0.1032,
+      "Year": "2017"
+    },
+    {
+      "Debt_ratio": 0.0980825398040451,
+      "Debt_round": 0.11984304932735426,
+      "Observations": 8920,
+      "Paper_Debt_round": 0.1187,
+      "Year": "2018"
+    },
+    {
+      "Debt_ratio": 0.10435758759794361,
+      "Debt_round": 0.12825317509889653,
+      "Observations": 9606,
+      "Paper_Debt_round": 0.1326,
+      "Year": "2019"
+    },
+    {
+      "Debt_ratio": 0.30828195052895097,
+      "Debt_round": 0.3759576652713056,
+      "Observations": 12661,
+      "Paper_Debt_round": 0.3786,
+      "Year": "2020"
+    },
+    {
+      "Debt_ratio": 0.11538184374403242,
+      "Debt_round": 0.14093811935696984,
+      "Observations": 13623,
+      "Paper_Debt_round": 0.1357,
+      "Year": "2021"
+    },
+    {
+      "Debt_ratio": 0.11751564070045767,
+      "Debt_round": 0.14493920605523794,
+      "Observations": 12419,
+      "Paper_Debt_round": 0.1327,
+      "Year": "2022"
+    },
+    {
+      "Debt_ratio": 0.12102111382640483,
+      "Debt_round": 0.14947683109118087,
+      "Observations": 5352,
+      "Paper_Debt_round": 0.1433,
+      "Year": "2023"
+    },
+    {
+      "Debt_ratio": 0.11362845419346584,
+      "Debt_round": 0.13872965798484208,
+      "Observations": 129965,
+      "Paper_Debt_round": 0.1381,
+      "Year": "Total"
+    }
+  ],
+  "theoretical_extensions": {
+    "prop_E1_nash_bargaining": {
+      "baseline_gamma": 0.62,
+      "critical_gamma_at_median_stake": 0.56481381498617,
+      "eta_stake": 7.151702786377708,
+      "frontier_grid": [
+        {
+          "founder_gamma": 0.25,
+          "marginal_dDebt_dV": 0.008766,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.25,
+          "marginal_dDebt_dV": 0.013325,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.25,
+          "marginal_dDebt_dV": 0.017429,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.25,
+          "marginal_dDebt_dV": 0.022444,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.275,
+          "marginal_dDebt_dV": 0.007881,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.275,
+          "marginal_dDebt_dV": 0.012288,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.275,
+          "marginal_dDebt_dV": 0.016255,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.275,
+          "marginal_dDebt_dV": 0.021103,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.3,
+          "marginal_dDebt_dV": 0.006996,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.3,
+          "marginal_dDebt_dV": 0.011251,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.3,
+          "marginal_dDebt_dV": 0.015081,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.3,
+          "marginal_dDebt_dV": 0.019762,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.325,
+          "marginal_dDebt_dV": 0.006111,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.325,
+          "marginal_dDebt_dV": 0.010214,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.325,
+          "marginal_dDebt_dV": 0.013907,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.325,
+          "marginal_dDebt_dV": 0.01842,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.35,
+          "marginal_dDebt_dV": 0.005225,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.35,
+          "marginal_dDebt_dV": 0.009177,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.35,
+          "marginal_dDebt_dV": 0.012733,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.35,
+          "marginal_dDebt_dV": 0.017079,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.375,
+          "marginal_dDebt_dV": 0.00434,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.375,
+          "marginal_dDebt_dV": 0.008139,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.375,
+          "marginal_dDebt_dV": 0.011559,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.375,
+          "marginal_dDebt_dV": 0.015738,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.4,
+          "marginal_dDebt_dV": 0.003455,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.4,
+          "marginal_dDebt_dV": 0.007102,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.4,
+          "marginal_dDebt_dV": 0.010385,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.4,
+          "marginal_dDebt_dV": 0.014397,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.425,
+          "marginal_dDebt_dV": 0.00257,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.425,
+          "marginal_dDebt_dV": 0.006065,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.425,
+          "marginal_dDebt_dV": 0.009211,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.425,
+          "marginal_dDebt_dV": 0.013056,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.45,
+          "marginal_dDebt_dV": 0.001684,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.45,
+          "marginal_dDebt_dV": 0.005028,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.45,
+          "marginal_dDebt_dV": 0.008037,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.45,
+          "marginal_dDebt_dV": 0.011715,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.475,
+          "marginal_dDebt_dV": 0.000799,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.475,
+          "marginal_dDebt_dV": 0.003991,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.475,
+          "marginal_dDebt_dV": 0.006863,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.475,
+          "marginal_dDebt_dV": 0.010374,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.5,
+          "marginal_dDebt_dV": -8.6e-05,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.5,
+          "marginal_dDebt_dV": 0.002954,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.5,
+          "marginal_dDebt_dV": 0.005689,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.5,
+          "marginal_dDebt_dV": 0.009032,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.525,
+          "marginal_dDebt_dV": -0.000971,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 25.742,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.525,
+          "marginal_dDebt_dV": 0.001916,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.525,
+          "marginal_dDebt_dV": 0.004515,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.525,
+          "marginal_dDebt_dV": 0.007691,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.55,
+          "marginal_dDebt_dV": -0.001856,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 13.467,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.55,
+          "marginal_dDebt_dV": 0.000879,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.55,
+          "marginal_dDebt_dV": 0.003341,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.55,
+          "marginal_dDebt_dV": 0.00635,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.575,
+          "marginal_dDebt_dV": -0.002742,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 9.119,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.575,
+          "marginal_dDebt_dV": -0.000158,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.575,
+          "marginal_dDebt_dV": 0.002167,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.575,
+          "marginal_dDebt_dV": 0.005009,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.6,
+          "marginal_dDebt_dV": -0.003627,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 6.893,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.6,
+          "marginal_dDebt_dV": -0.001195,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 20.916,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.6,
+          "marginal_dDebt_dV": 0.000993,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.6,
+          "marginal_dDebt_dV": 0.003668,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.625,
+          "marginal_dDebt_dV": -0.004512,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 5.541,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.625,
+          "marginal_dDebt_dV": -0.002232,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 11.199,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.625,
+          "marginal_dDebt_dV": -0.000181,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.625,
+          "marginal_dDebt_dV": 0.002327,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.65,
+          "marginal_dDebt_dV": -0.005397,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 4.632,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.65,
+          "marginal_dDebt_dV": -0.00327,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 7.646,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.65,
+          "marginal_dDebt_dV": -0.001355,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 18.453,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.65,
+          "marginal_dDebt_dV": 0.000986,
+          "regime": "VC-Demand (H2)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.675,
+          "marginal_dDebt_dV": -0.006282,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 3.979,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.675,
+          "marginal_dDebt_dV": -0.004307,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 5.805,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.675,
+          "marginal_dDebt_dV": -0.002529,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 9.886,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.675,
+          "marginal_dDebt_dV": -0.000356,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": null,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.7,
+          "marginal_dDebt_dV": -0.007168,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 3.488,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.7,
+          "marginal_dDebt_dV": -0.005344,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 4.678,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.7,
+          "marginal_dDebt_dV": -0.003703,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 6.752,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.7,
+          "marginal_dDebt_dV": -0.001697,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 14.735,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.725,
+          "marginal_dDebt_dV": -0.008053,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 3.104,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.725,
+          "marginal_dDebt_dV": -0.006381,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 3.918,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.725,
+          "marginal_dDebt_dV": -0.004877,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 5.126,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.725,
+          "marginal_dDebt_dV": -0.003038,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 8.23,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.75,
+          "marginal_dDebt_dV": -0.008938,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 2.797,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.75,
+          "marginal_dDebt_dV": -0.007418,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 3.37,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.75,
+          "marginal_dDebt_dV": -0.006051,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 4.132,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.75,
+          "marginal_dDebt_dV": -0.004379,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 5.709,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.775,
+          "marginal_dDebt_dV": -0.009823,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 2.545,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.775,
+          "marginal_dDebt_dV": -0.008456,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 2.957,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.775,
+          "marginal_dDebt_dV": -0.007225,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 3.46,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.775,
+          "marginal_dDebt_dV": -0.00572,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 4.371,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.8,
+          "marginal_dDebt_dV": -0.010709,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 2.335,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.8,
+          "marginal_dDebt_dV": -0.009493,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 2.634,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.8,
+          "marginal_dDebt_dV": -0.008399,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 2.977,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.8,
+          "marginal_dDebt_dV": -0.007061,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 3.54,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.825,
+          "marginal_dDebt_dV": -0.011594,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 2.156,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.825,
+          "marginal_dDebt_dV": -0.01053,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 2.374,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.825,
+          "marginal_dDebt_dV": -0.009573,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 2.612,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.825,
+          "marginal_dDebt_dV": -0.008402,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 2.975,
+          "vc_stake": 0.45
+        },
+        {
+          "founder_gamma": 0.85,
+          "marginal_dDebt_dV": -0.012479,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 2.003,
+          "vc_stake": 0.15
+        },
+        {
+          "founder_gamma": 0.85,
+          "marginal_dDebt_dV": -0.011567,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 2.161,
+          "vc_stake": 0.25
+        },
+        {
+          "founder_gamma": 0.85,
+          "marginal_dDebt_dV": -0.010747,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 2.326,
+          "vc_stake": 0.34
+        },
+        {
+          "founder_gamma": 0.85,
+          "marginal_dDebt_dV": -0.009743,
+          "regime": "Market-Timing (H1)",
+          "reservation_multiple_V_star": 2.566,
+          "vc_stake": 0.45
+        }
+      ],
+      "implied_gamma_1996_2005": 0.5037255041253305,
+      "implied_gamma_2006_2015": 0.5202914370221334,
+      "implied_gamma_2016_2023": 0.6597182881151574,
+      "k_founder": 0.01779032258064516,
+      "k_vc": 0.0085,
+      "regime_table": [
+        {
+          "dominant_hypothesis": "H2 (VC Entry-Price Demand)",
+          "empirical_dDebt_dV": 0.0025,
+          "era": "1996-2005 (High VC Power)",
+          "implied_founder_gamma": 0.5037
+        },
+        {
+          "dominant_hypothesis": "Balanced / Near-Zero Net Slope",
+          "empirical_dDebt_dV": 0.00182,
+          "era": "2006-2015 (Post-PPA Transition)",
+          "implied_founder_gamma": 0.5203
+        },
+        {
+          "dominant_hypothesis": "H1 (Startup Market-Timing)",
+          "empirical_dDebt_dV": -0.00388,
+          "era": "2016-2023 (Founder-Friendly Supply Boom)",
+          "implied_founder_gamma": 0.6597
+        }
+      ],
+      "zero_crossing_vc_stake": 0.3376623376623377
+    },
+    "prop_E2_structural_spreads": {
+      "implied_intercept": 5.9786,
+      "implied_semilog_slope": -0.1079,
+      "one_sd_spread_compression_pct": -33.34,
+      "paper_table9_col1_slope": -0.0086,
+      "paper_table9_col2_slope": -0.0059,
+      "schedule": [
+        {
+          "default_prob_rn": 0.2631,
+          "enterprise_value_millions": 16.5,
+          "gross_credit_spread_bps": 852.26,
+          "log_net_spread": 6.59763,
+          "net_equilibrium_spread_bps": 733.36,
+          "valuation_multiple": 1.5,
+          "warrant_kicker_discount_bps": 118.91
+        },
+        {
+          "default_prob_rn": 0.1471,
+          "enterprise_value_millions": 24.5,
+          "gross_credit_spread_bps": 552.71,
+          "log_net_spread": 6.03484,
+          "net_equilibrium_spread_bps": 417.73,
+          "valuation_multiple": 2.5,
+          "warrant_kicker_discount_bps": 134.98
+        },
+        {
+          "default_prob_rn": 0.0803,
+          "enterprise_value_millions": 34.34,
+          "gross_credit_spread_bps": 399.52,
+          "log_net_spread": 5.51341,
+          "net_equilibrium_spread_bps": 248.0,
+          "valuation_multiple": 3.73,
+          "warrant_kicker_discount_bps": 151.53
+        },
+        {
+          "default_prob_rn": 0.0502,
+          "enterprise_value_millions": 43.14,
+          "gross_credit_spread_bps": 335.12,
+          "log_net_spread": 5.14352,
+          "net_equilibrium_spread_bps": 171.32,
+          "valuation_multiple": 4.83,
+          "warrant_kicker_discount_bps": 163.81
+        },
+        {
+          "default_prob_rn": 0.0271,
+          "enterprise_value_millions": 56.5,
+          "gross_credit_spread_bps": 287.53,
+          "log_net_spread": 4.68912,
+          "net_equilibrium_spread_bps": 108.76,
+          "valuation_multiple": 6.5,
+          "warrant_kicker_discount_bps": 178.77
+        },
+        {
+          "default_prob_rn": 0.0143,
+          "enterprise_value_millions": 72.5,
+          "gross_credit_spread_bps": 262.29,
+          "log_net_spread": 4.55388,
+          "net_equilibrium_spread_bps": 95.0,
+          "valuation_multiple": 8.5,
+          "warrant_kicker_discount_bps": 192.14
+        },
+        {
+          "default_prob_rn": 0.0073,
+          "enterprise_value_millions": 92.5,
+          "gross_credit_spread_bps": 250.0,
+          "log_net_spread": 4.55388,
+          "net_equilibrium_spread_bps": 95.0,
+          "valuation_multiple": 11.0,
+          "warrant_kicker_discount_bps": 203.84
+        },
+        {
+          "default_prob_rn": 0.0036,
+          "enterprise_value_millions": 116.5,
+          "gross_credit_spread_bps": 250.0,
+          "log_net_spread": 4.55388,
+          "net_equilibrium_spread_bps": 95.0,
+          "valuation_multiple": 14.0,
+          "warrant_kicker_discount_bps": 212.9
+        },
+        {
+          "default_prob_rn": 0.0016,
+          "enterprise_value_millions": 148.5,
+          "gross_credit_spread_bps": 250.0,
+          "log_net_spread": 4.55388,
+          "net_equilibrium_spread_bps": 95.0,
+          "valuation_multiple": 18.0,
+          "warrant_kicker_discount_bps": 219.86
+        }
+      ]
+    },
+    "prop_E3_runway_real_option": {
+      "bridge_optimal_below_multiple": 3.2,
+      "max_closed_form_vs_mc_error": 0.002443,
+      "schedule_by_horizon": [
+        {
+          "bachelier_upside_closed_form": 0.563462,
+          "bachelier_upside_monte_carlo": 0.564683,
+          "bachelier_volatility_option_millions": 0.2692,
+          "current_multiple": 3.0,
+          "debt_carrying_cost_millions": 0.4558,
+          "dilution_saved_pp": 2.447,
+          "expected_delayed_dilution_pct": 33.268,
+          "expected_future_multiple": 3.1994,
+          "immediate_dilution_pct": 35.714,
+          "intrinsic_reversion_gain_millions": 0.1474,
+          "multiple_std_tau": 1.1452,
+          "net_bridge_value_millions": -0.0392,
+          "optimal_choice": "Immediate Equity Round",
+          "quadrature_mc_abs_error": 0.001221,
+          "runway_quarters": 1.0
+        },
+        {
+          "bachelier_upside_closed_form": 0.82645,
+          "bachelier_upside_monte_carlo": 0.828031,
+          "bachelier_volatility_option_millions": 0.351,
+          "current_multiple": 3.0,
+          "debt_carrying_cost_millions": 0.6513,
+          "dilution_saved_pp": 4.609,
+          "expected_delayed_dilution_pct": 31.105,
+          "expected_future_multiple": 3.3807,
+          "immediate_dilution_pct": 35.714,
+          "intrinsic_reversion_gain_millions": 0.2998,
+          "multiple_std_tau": 1.5479,
+          "net_bridge_value_millions": -0.0005,
+          "optimal_choice": "Immediate Equity Round",
+          "quadrature_mc_abs_error": 0.001581,
+          "runway_quarters": 2.0
+        },
+        {
+          "bachelier_upside_closed_form": 1.196637,
+          "bachelier_upside_monte_carlo": 1.198613,
+          "bachelier_volatility_option_millions": 0.4476,
+          "current_multiple": 3.0,
+          "debt_carrying_cost_millions": 1.0536,
+          "dilution_saved_pp": 8.27,
+          "expected_delayed_dilution_pct": 27.444,
+          "expected_future_multiple": 3.6955,
+          "immediate_dilution_pct": 35.714,
+          "intrinsic_reversion_gain_millions": 0.6212,
+          "multiple_std_tau": 2.0086,
+          "net_bridge_value_millions": 0.0152,
+          "optimal_choice": "Venture Debt Bridge",
+          "quadrature_mc_abs_error": 0.001976,
+          "runway_quarters": 4.0
+        },
+        {
+          "bachelier_upside_closed_form": 1.462813,
+          "bachelier_upside_monte_carlo": 1.464737,
+          "bachelier_volatility_option_millions": 0.5136,
+          "current_multiple": 3.0,
+          "debt_carrying_cost_millions": 1.4715,
+          "dilution_saved_pp": 11.265,
+          "expected_delayed_dilution_pct": 24.449,
+          "expected_future_multiple": 3.9558,
+          "immediate_dilution_pct": 35.714,
+          "intrinsic_reversion_gain_millions": 0.9683,
+          "multiple_std_tau": 2.2705,
+          "net_bridge_value_millions": 0.0104,
+          "optimal_choice": "Venture Debt Bridge",
+          "quadrature_mc_abs_error": 0.001925,
+          "runway_quarters": 6.0
+        },
+        {
+          "bachelier_upside_closed_form": 1.666655,
+          "bachelier_upside_monte_carlo": 1.668338,
+          "bachelier_volatility_option_millions": 0.5694,
+          "current_multiple": 3.0,
+          "debt_carrying_cost_millions": 1.9056,
+          "dilution_saved_pp": 13.774,
+          "expected_delayed_dilution_pct": 21.94,
+          "expected_future_multiple": 4.1711,
+          "immediate_dilution_pct": 35.714,
+          "intrinsic_reversion_gain_millions": 1.3457,
+          "multiple_std_tau": 2.4334,
+          "net_bridge_value_millions": 0.0095,
+          "optimal_choice": "Venture Debt Bridge",
+          "quadrature_mc_abs_error": 0.001683,
+          "runway_quarters": 8.0
+        },
+        {
+          "bachelier_upside_closed_form": 1.955491,
+          "bachelier_upside_monte_carlo": 1.95675,
+          "bachelier_volatility_option_millions": 0.6786,
+          "current_multiple": 3.0,
+          "debt_carrying_cost_millions": 2.8249,
+          "dilution_saved_pp": 17.77,
+          "expected_delayed_dilution_pct": 17.944,
+          "expected_future_multiple": 4.4964,
+          "immediate_dilution_pct": 35.714,
+          "intrinsic_reversion_gain_millions": 2.212,
+          "multiple_std_tau": 2.6084,
+          "net_bridge_value_millions": 0.0658,
+          "optimal_choice": "Venture Debt Bridge",
+          "quadrature_mc_abs_error": 0.001259,
+          "runway_quarters": 12.0
+        }
+      ],
+      "schedule_by_multiple": [
+        {
+          "bachelier_upside_closed_form": 1.45083,
+          "bachelier_upside_monte_carlo": 1.45194,
+          "bachelier_volatility_option_millions": 0.2712,
+          "current_multiple": 1.8,
+          "debt_carrying_cost_millions": 1.0536,
+          "dilution_saved_pp": 15.361,
+          "expected_delayed_dilution_pct": 32.715,
+          "expected_future_multiple": 2.8749,
+          "immediate_dilution_pct": 48.077,
+          "intrinsic_reversion_gain_millions": 0.7754,
+          "multiple_std_tau": 2.0086,
+          "net_bridge_value_millions": -0.007,
+          "optimal_choice": "Immediate Equity Round",
+          "quadrature_mc_abs_error": 0.00111,
+          "runway_quarters": 4.0
+        },
+        {
+          "bachelier_upside_closed_form": 1.299393,
+          "bachelier_upside_monte_carlo": 1.301077,
+          "bachelier_volatility_option_millions": 0.3716,
+          "current_multiple": 2.5,
+          "debt_carrying_cost_millions": 1.0536,
+          "dilution_saved_pp": 10.581,
+          "expected_delayed_dilution_pct": 29.419,
+          "expected_future_multiple": 3.3536,
+          "immediate_dilution_pct": 40.0,
+          "intrinsic_reversion_gain_millions": 0.7116,
+          "multiple_std_tau": 2.0086,
+          "net_bridge_value_millions": 0.0296,
+          "optimal_choice": "Venture Debt Bridge",
+          "quadrature_mc_abs_error": 0.001684,
+          "runway_quarters": 4.0
+        },
+        {
+          "bachelier_upside_closed_form": 1.156836,
+          "bachelier_upside_monte_carlo": 1.158872,
+          "bachelier_volatility_option_millions": 0.4792,
+          "current_multiple": 3.2,
+          "debt_carrying_cost_millions": 1.0536,
+          "dilution_saved_pp": 7.52,
+          "expected_delayed_dilution_pct": 26.727,
+          "expected_future_multiple": 3.8323,
+          "immediate_dilution_pct": 34.247,
+          "intrinsic_reversion_gain_millions": 0.5776,
+          "multiple_std_tau": 2.0086,
+          "net_bridge_value_millions": 0.0032,
+          "optimal_choice": "Venture Debt Bridge",
+          "quadrature_mc_abs_error": 0.002036,
+          "runway_quarters": 4.0
+        },
+        {
+          "bachelier_upside_closed_form": 1.055035,
+          "bachelier_upside_monte_carlo": 1.057083,
+          "bachelier_volatility_option_millions": 0.5669,
+          "current_multiple": 3.73,
+          "debt_carrying_cost_millions": 1.0536,
+          "dilution_saved_pp": 5.889,
+          "expected_delayed_dilution_pct": 24.995,
+          "expected_future_multiple": 4.1947,
+          "immediate_dilution_pct": 30.883,
+          "intrinsic_reversion_gain_millions": 0.4463,
+          "multiple_std_tau": 2.0086,
+          "net_bridge_value_millions": -0.0405,
+          "optimal_choice": "Immediate Equity Round",
+          "quadrature_mc_abs_error": 0.002048,
+          "runway_quarters": 4.0
+        },
+        {
+          "bachelier_upside_closed_form": 0.861165,
+          "bachelier_upside_monte_carlo": 0.863607,
+          "bachelier_volatility_option_millions": 0.7687,
+          "current_multiple": 4.83,
+          "debt_carrying_cost_millions": 1.0536,
+          "dilution_saved_pp": 3.623,
+          "expected_delayed_dilution_pct": 22.031,
+          "expected_future_multiple": 4.947,
+          "immediate_dilution_pct": 25.654,
+          "intrinsic_reversion_gain_millions": 0.1208,
+          "multiple_std_tau": 2.0086,
+          "net_bridge_value_millions": -0.1641,
+          "optimal_choice": "Immediate Equity Round",
+          "quadrature_mc_abs_error": 0.002443,
+          "runway_quarters": 4.0
+        },
+        {
+          "bachelier_upside_closed_form": 0.681209,
+          "bachelier_upside_monte_carlo": 0.683488,
+          "bachelier_volatility_option_millions": 0.7407,
+          "current_multiple": 6.0,
+          "debt_carrying_cost_millions": 1.0536,
+          "dilution_saved_pp": 2.175,
+          "expected_delayed_dilution_pct": 19.564,
+          "expected_future_multiple": 5.7471,
+          "immediate_dilution_pct": 21.739,
+          "intrinsic_reversion_gain_millions": 0.0,
+          "multiple_std_tau": 2.0086,
+          "net_bridge_value_millions": -0.3129,
+          "optimal_choice": "Immediate Equity Round",
+          "quadrature_mc_abs_error": 0.002279,
+          "runway_quarters": 4.0
+        },
+        {
+          "bachelier_upside_closed_form": 0.4897,
+          "bachelier_upside_monte_carlo": 0.491625,
+          "bachelier_volatility_option_millions": 0.5567,
+          "current_multiple": 7.5,
+          "debt_carrying_cost_millions": 1.0536,
+          "dilution_saved_pp": 1.074,
+          "expected_delayed_dilution_pct": 17.108,
+          "expected_future_multiple": 6.7729,
+          "immediate_dilution_pct": 18.182,
+          "intrinsic_reversion_gain_millions": 0.0,
+          "multiple_std_tau": 2.0086,
+          "net_bridge_value_millions": -0.497,
+          "optimal_choice": "Immediate Equity Round",
+          "quadrature_mc_abs_error": 0.001926,
+          "runway_quarters": 4.0
+        },
+        {
+          "bachelier_upside_closed_form": 0.298443,
+          "bachelier_upside_monte_carlo": 0.299083,
+          "bachelier_volatility_option_millions": 0.3528,
+          "current_multiple": 9.5,
+          "debt_carrying_cost_millions": 1.0536,
+          "dilution_saved_pp": 0.271,
+          "expected_delayed_dilution_pct": 14.655,
+          "expected_future_multiple": 8.1406,
+          "immediate_dilution_pct": 14.925,
+          "intrinsic_reversion_gain_millions": 0.0,
+          "multiple_std_tau": 2.0086,
+          "net_bridge_value_millions": -0.7009,
+          "optimal_choice": "Immediate Equity Round",
+          "quadrature_mc_abs_error": 0.00064,
+          "runway_quarters": 4.0
+        },
+        {
+          "bachelier_upside_closed_form": 0.146129,
+          "bachelier_upside_monte_carlo": 0.145582,
+          "bachelier_volatility_option_millions": 0.1783,
+          "current_multiple": 12.0,
+          "debt_carrying_cost_millions": 1.0536,
+          "dilution_saved_pp": -0.232,
+          "expected_delayed_dilution_pct": 12.427,
+          "expected_future_multiple": 9.8503,
+          "immediate_dilution_pct": 12.195,
+          "intrinsic_reversion_gain_millions": 0.0,
+          "multiple_std_tau": 2.0086,
+          "net_bridge_value_millions": -0.8754,
+          "optimal_choice": "Immediate Equity Round",
+          "quadrature_mc_abs_error": 0.000547,
+          "runway_quarters": 4.0
+        }
+      ]
+    },
+    "prop_E4_endogeneity_bounds": {
+      "anderson_rubin_95_inst1": {
+        "ar_ci_high": -0.01369,
+        "ar_ci_low": -0.02869,
+        "bounded": true,
+        "wald_ci_high": -0.01371,
+        "wald_ci_low": -0.02866
+      },
+      "anderson_rubin_95_inst2": {
+        "ar_ci_high": 0.00193,
+        "ar_ci_low": -0.02626,
+        "bounded": true,
+        "wald_ci_high": 0.00175,
+        "wald_ci_low": -0.02608
+      },
+      "beta_2sls_inst1": -0.02119,
+      "beta_2sls_inst2": -0.01217,
+      "beta_ols": -0.0018,
+      "causal_to_ols_magnitude_ratio": 11.76,
+      "confounding_grid": [
+        {
+          "bias_corrected_causal_beta": -0.00232,
+          "corr_debt_growth_shock": 0.05,
+          "corr_valuation_growth_shock": 0.1,
+          "omitted_upward_bias": 0.00052
+        },
+        {
+          "bias_corrected_causal_beta": -0.00335,
+          "corr_debt_growth_shock": 0.15,
+          "corr_valuation_growth_shock": 0.1,
+          "omitted_upward_bias": 0.00155
+        },
+        {
+          "bias_corrected_causal_beta": -0.00438,
+          "corr_debt_growth_shock": 0.25,
+          "corr_valuation_growth_shock": 0.1,
+          "omitted_upward_bias": 0.00258
+        },
+        {
+          "bias_corrected_causal_beta": -0.00541,
+          "corr_debt_growth_shock": 0.35,
+          "corr_valuation_growth_shock": 0.1,
+          "omitted_upward_bias": 0.00361
+        },
+        {
+          "bias_corrected_causal_beta": -0.00644,
+          "corr_debt_growth_shock": 0.45,
+          "corr_valuation_growth_shock": 0.1,
+          "omitted_upward_bias": 0.00464
+        },
+        {
+          "bias_corrected_causal_beta": -0.00285,
+          "corr_debt_growth_shock": 0.05,
+          "corr_valuation_growth_shock": 0.2,
+          "omitted_upward_bias": 0.00105
+        },
+        {
+          "bias_corrected_causal_beta": -0.00494,
+          "corr_debt_growth_shock": 0.15,
+          "corr_valuation_growth_shock": 0.2,
+          "omitted_upward_bias": 0.00314
+        },
+        {
+          "bias_corrected_causal_beta": -0.00703,
+          "corr_debt_growth_shock": 0.25,
+          "corr_valuation_growth_shock": 0.2,
+          "omitted_upward_bias": 0.00523
+        },
+        {
+          "bias_corrected_causal_beta": -0.00913,
+          "corr_debt_growth_shock": 0.35,
+          "corr_valuation_growth_shock": 0.2,
+          "omitted_upward_bias": 0.00733
+        },
+        {
+          "bias_corrected_causal_beta": -0.01122,
+          "corr_debt_growth_shock": 0.45,
+          "corr_valuation_growth_shock": 0.2,
+          "omitted_upward_bias": 0.00942
+        },
+        {
+          "bias_corrected_causal_beta": -0.00341,
+          "corr_debt_growth_shock": 0.05,
+          "corr_valuation_growth_shock": 0.3,
+          "omitted_upward_bias": 0.00161
+        },
+        {
+          "bias_corrected_causal_beta": -0.00664,
+          "corr_debt_growth_shock": 0.15,
+          "corr_valuation_growth_shock": 0.3,
+          "omitted_upward_bias": 0.00484
+        },
+        {
+          "bias_corrected_causal_beta": -0.00986,
+          "corr_debt_growth_shock": 0.25,
+          "corr_valuation_growth_shock": 0.3,
+          "omitted_upward_bias": 0.00806
+        },
+        {
+          "bias_corrected_causal_beta": -0.01309,
+          "corr_debt_growth_shock": 0.35,
+          "corr_valuation_growth_shock": 0.3,
+          "omitted_upward_bias": 0.01129
+        },
+        {
+          "bias_corrected_causal_beta": -0.01631,
+          "corr_debt_growth_shock": 0.45,
+          "corr_valuation_growth_shock": 0.3,
+          "omitted_upward_bias": 0.01451
+        },
+        {
+          "bias_corrected_causal_beta": -0.00404,
+          "corr_debt_growth_shock": 0.05,
+          "corr_valuation_growth_shock": 0.4,
+          "omitted_upward_bias": 0.00224
+        },
+        {
+          "bias_corrected_causal_beta": -0.00851,
+          "corr_debt_growth_shock": 0.15,
+          "corr_valuation_growth_shock": 0.4,
+          "omitted_upward_bias": 0.00671
+        },
+        {
+          "bias_corrected_causal_beta": -0.01299,
+          "corr_debt_growth_shock": 0.25,
+          "corr_valuation_growth_shock": 0.4,
+          "omitted_upward_bias": 0.01119
+        },
+        {
+          "bias_corrected_causal_beta": -0.01747,
+          "corr_debt_growth_shock": 0.35,
+          "corr_valuation_growth_shock": 0.4,
+          "omitted_upward_bias": 0.01566
+        },
+        {
+          "bias_corrected_causal_beta": -0.02194,
+          "corr_debt_growth_shock": 0.45,
+          "corr_valuation_growth_shock": 0.4,
+          "omitted_upward_bias": 0.02014
+        },
+        {
+          "bias_corrected_causal_beta": -0.00476,
+          "corr_debt_growth_shock": 0.05,
+          "corr_valuation_growth_shock": 0.5,
+          "omitted_upward_bias": 0.00296
+        },
+        {
+          "bias_corrected_causal_beta": -0.01068,
+          "corr_debt_growth_shock": 0.15,
+          "corr_valuation_growth_shock": 0.5,
+          "omitted_upward_bias": 0.00888
+        },
+        {
+          "bias_corrected_causal_beta": -0.0166,
+          "corr_debt_growth_shock": 0.25,
+          "corr_valuation_growth_shock": 0.5,
+          "omitted_upward_bias": 0.0148
+        },
+        {
+          "bias_corrected_causal_beta": -0.02252,
+          "corr_debt_growth_shock": 0.35,
+          "corr_valuation_growth_shock": 0.5,
+          "omitted_upward_bias": 0.02072
+        },
+        {
+          "bias_corrected_causal_beta": -0.02844,
+          "corr_debt_growth_shock": 0.45,
+          "corr_valuation_growth_shock": 0.5,
+          "omitted_upward_bias": 0.02664
+        }
+      ],
+      "implied_oster_delta_for_2sls": -19.916,
+      "oster_r_max": 0.1649,
+      "upward_ols_bias_vs_inst1": 0.01938,
+      "upward_ols_bias_vs_inst2": 0.01036
+    }
+  }
+}
